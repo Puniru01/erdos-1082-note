@@ -2,7 +2,7 @@
 
 **Puniru · Version 1 · 2026 年 12 月 16 日**　[English summary](#english-summary) · [复现步骤](REPRODUCE.md) · [核验范围](VALIDATION.md) · [文献与贡献](THIRD_PARTY.md)
 
-[Szemerédi 的问题](https://www.erdosproblems.com/1082)问，平面上 $n\ge 2$ 个互异点，若无三点共线，是否至少确定 $\lfloor n/2\rfloor$ 个不同距离？记点集为 $P$，$D=D(P)$ 为所有无序点对产生的不同正欧氏距离总数。允许内点，也允许任意多个点共圆。正 $n$ 边形在 $n\ge3$ 时达到这一界。
+[Szemerédi 的问题](https://www.erdosproblems.com/1082)问，平面上 $n\ge 2$ 个互异点，若无三点共线，是否至少确定 $\lfloor n/2\rfloor$ 个不同距离？记点集为 $P$，用 $D=D(P)$ 表示所有无序点对产生的不同正欧氏距离总数。允许内点，也允许任意多个点共圆。正 $n$ 边形在 $n\ge3$ 时达到这一界。
 
 本仓库只讨论第一个问题 (i)。五篇研究笔记给出四组部分结果，另附一篇[充分大阶工作稿](working-paper/large-orders/Asymptotic.pdf)，欢迎[独立核查](working-paper/large-orders/REVIEW.md)。**这里尚未解决全阶问题。**
 
