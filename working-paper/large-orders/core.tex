@@ -1,0 +1,68 @@
+\section{A dense subset with controlled distance multiplicities}\label{sec:core}
+
+Let the initial sets have order~$N\to\infty$, no three collinear points, and at most~$\rho_0 N$ positive distances. Fix~$\rho_0<\kappa_0<1$. For a subset~$S$ let~$a_{xd}(S)$ count targets in~$S$ at distance~$d>0$ from~$x$. Write~$m_d(S)$ for the number of unordered pairs in~$S$ of length~$d$. Use the initial palette throughout, allowing zero entries. For every target pair the perpendicular bisector contains at most two pins. Consequently
+\begin{equation}\label{eq:base-energy}
+ \sum_{x\in S,d} a_{xd}(S)^2
+ \le 3|S|(|S|-1)\,,\qquad
+ \sum_d(2m_d(S))^2\le 3|S|^3\,.
+\end{equation}
+The second estimate follows by Cauchy--Schwarz. In particular, any~$o(N)$ labels carry~$o(N^2)$ edges.
+
+\begin{lemma}\label{lem:core}
+After passage to a subsequence there are subsets~$P$ of size~$n\gg N$ satisfying the following assertions with a constant~$C$ depending only on the two fixed parameters. We suppress~$P$ from the multiplicities.
+\begin{enumerate}
+\item $D(P)\le Cn$ and~$\sum_d a_{xd}^2\le Cn$ for every~$x\in P$.
+\item For each fixed~$\delta>0$, uniformly in~$x\in P$,
+\begin{equation}\label{eq:rare}
+ \sum_{d:m_d\le\delta n} a_{xd}\le C\sqrt\delta\, n
+\end{equation}
+for all sufficiently large~$n$.
+\item For every fixed~$\epsilon>0$ there exists~$\delta>0$ such that, eventually, for every~$A\subseteq P$,
+\begin{equation}\label{eq:delete}
+ \#\{d:m_d\ge\epsilon n,\ m_d(P\setminus A)\le\delta n\}
+ \le \kappa_0 |A|+\epsilon n\,.
+\end{equation}
+\end{enumerate}
+In particular the number of distances occurring at least~$\epsilon n$ times is at most~$(\kappa_0+\epsilon)n$ for large~$n$. The remaining distances carry at most~$C\epsilon n^2$ edges.
+\end{lemma}
+
+\begin{proof}
+Fix a nonprincipal ultrafilter on the indices and denote its limit by~$\lim_*$. A set in the following selection argument is a sequence of subsets modulo this ultrafilter. Write~$s(S)=\lim_*|S|/N$. Count distances of positive limiting normalized multiplicity by
+\begin{equation*}
+ d_*(S)=\lim_{\delta\downarrow0}\lim_* \frac{1}{N}\#\{d:m_d(S)\ge\delta N\}\,.
+\end{equation*}
+The order of limits matters. With~$\tau=(\kappa_0-\rho_0)/10$ define the increasing set function
+\begin{equation*}
+ \Phi(S)=d_*(S)+
+ \tau\lim_*\left(\frac{1}{N}\sum_d\sqrt{\frac{m_d(S)}{N}}
+ +\frac{1}{N^2}\sum_{x\in S,d} a_{xd}(S)^2\right)\,.
+\end{equation*}
+On the initial sets~$\Phi\le\rho_0+\tau(\sqrt{\rho_0/2}+3)<\kappa_0-\tau$ by~\eqref{eq:base-energy} and Cauchy--Schwarz. Set~$\Psi(S)=\Phi(S)-\kappa_0 s(S)$.
+
+We can choose~$S$ with~$\Psi(S)\le-\tau$ and~$\Psi(T)\ge\Psi(S)$ for every~$T\subseteq S$. Indeed, start with the full sequence and successively choose a subset~$S_{i+1}$ of~$S_i$ with~$\Psi$ nonincreasing and within~$2^{-i}$ of the infimum on subsets of~$S_i$. We can make the representatives nested by taking finite intersections. There is a diagonal sequence~$S$ contained modulo the ultrafilter in each~$S_i$, with~$s(S)=\lim_i s(S_i)$. To see this, at index~$j$ take the largest~$i\le j$ for which the normalized sizes of the first~$i$ sets differ from their respective limits by at most~$1/i$, using the initial set if necessary. This index tends to infinity along the ultrafilter. Monotonicity gives~$\Psi(S)\le\lim_i\Psi(S_i)$, whereas every subset of~$S$ has value at least that limit. In particular~$s(S)\ge\tau/\kappa_0 $.
+
+Each of the three terms of~$\Phi$ can decrease by at most~$\kappa_0 s(A)$ on deleting~$A\subseteq S$. For the last term the decrease is at least~$\tau N^{-2}\sum_{x\in A,d}a_{xd}(S)^2$ in the limit. For the middle term use~$\sqrt m-\sqrt{m-h}\ge h/(2\sqrt m)$ for~$0<h\le m$, counting a lost edge at most twice by its endpoints. This gives a decrease at least
+\begin{equation*}
+ \frac{\tau}{4}\lim_*\frac{1}{N^2}
+ \sum_{x\in A}\sum_{y\in S\setminus\{x\}}
+ \sqrt{\frac{N}{m_{|x-y|}(S)}}\,.
+\end{equation*}
+Delete all rows where either row sum (the sum of squares or the sum of reciprocal square roots above) exceeds~$10N/\tau$. Each bad set has size~$o(N)$ along the ultrafilter, as otherwise deleting it contradicts the respective bound. Denote the remaining sets by~$P$. Their normalized sizes have the same limit, and~$\Psi(P)\le\Psi(S)$, so~$P$ has the same minimality property.
+
+The row square sum can only decrease. For each fixed~$\delta>0$, distances with~$m_d(P)\le\delta n$ and~$m_d(S)>2\delta n$ number~$o(N)$, since only~$o(N^2)$ edges have been removed. Cauchy--Schwarz bounds their contribution in every retained row by~$o(N)$. All other distances on the left of~\eqref{eq:rare} contribute at most~$(10N/\tau)\sqrt{2\delta n/N}$ by the reciprocal square root bound. This proves the first two assertions along the ultrafilter.
+
+If the third failed for some~$\epsilon$, diagonal selection of offending subsets with~$\delta$ tending to zero would give a deletion~$A$ with
+\begin{equation*}
+ d_*(P)-d_*(P\setminus A)\ge\kappa_0 s(A)+\epsilon s(P)\,.
+\end{equation*}
+Indeed each offending label is lost at every sufficiently small fixed threshold in units of~$N$, and no new label can enter. This contradicts minimality. Finally impose the assertions on a countable set of dyadic thresholds tending to zero, taking an ordinary subsequence on which each holds eventually. Monotonicity, with a fixed enlargement of~$C$ in~\eqref{eq:rare}, gives the stated form.
+\end{proof}
+
+We use the expression \emph{effective number of labels} on the scale~$n$ for the limiting count in the definition of~$d_*$ with normalizer~$n$ in both places. All uses can equivalently be made with~\eqref{eq:delete}. In particular if~$|A|/n\to a$ and a varying collection of labels has only~$o(n^2)$ edges in~$P\setminus A$, then for every fixed~$\epsilon>0$ the labels in this collection of multiplicity at least~$\epsilon n$ number at most~$(\kappa_0 a+o(1))n$. Apply~\eqref{eq:delete} first with any fixed smaller threshold and then let that threshold decrease. This conclusion persists on every subsequence.
+
+\paragraph{Selected triangles.}
+In each positive layer of size at least two choose one directed cycle through its targets, using both directions for a two-element layer. Let~$\mathcal I$ consist of the triples~$(x,i,j)$ where~$i\to j$ is a selected edge at~$x$. Each ordered pair in any two positions has at most two completions, by the cycle rule and the perpendicular bisector bound. In particular a pair of vertices belongs to at most six distinct wedges after forgetting the order of the two leaves. Each pin has at least~$(1-\kappa_0)n/2$ selected triples for all large~$n$. Indeed the singleton layers have at most~$(\kappa_0 +\epsilon)n+C\sqrt\epsilon\,n$ targets by~\eqref{eq:rare} and~\eqref{eq:delete}, and we can fix~$\epsilon$ sufficiently small since~$\kappa_0<1$. Thus
+\begin{equation*}
+ (1-\kappa_0)n^2/2\le|\mathcal I|\le n(n-1)\,.
+\end{equation*}
+Each repeated leg occurs as the first leg of a selected triple. We will only average heights over this fixed family.

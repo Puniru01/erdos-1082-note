@@ -1,0 +1,17 @@
+# External catalogue acquired by reproduction/prepare.py
+/reproduction/through23/finite/proof18/L7.json
+# Replays and local builds
+/reproduction/rich_circle/tmp/
+/reproduction/through23/finite/reproduction_*/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.toc
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.exe
+.DS_Store
+Thumbs.db

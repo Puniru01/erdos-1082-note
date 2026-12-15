@@ -1,0 +1,23 @@
+\section{Realizations and notation}\label{sec:setup}
+
+Apply Lemma~\ref{lem:core}. From now on~$n$ is the size of the retained set~$P$, so the maximum population of any circle is~$O(n^{7/8})$. This remains true on every subset of fixed positive relative size, in terms of the size of the subset. As in Wang~\cite[Section 3]{Wang}, we use transfer over real closed fields to choose algebraic coordinates. Normalize two specified sites to~$0,1$ in the complex plane by a similarity. In the defining sign conditions include all comparisons of squared lengths, noncollision and noncollinearity, and the signs, \emph{including zeros}, of all four-point circle determinants. Hence every realization considered below has exactly the same concyclic subsets, the same rows of multiplicities and the same labels. Fix the cycles before varying the realization.
+
+Write~$z_i=x_i+\mathrm i y_i$ and~$w_i=x_i-\mathrm i y_i$. Use a number field containing the coordinates, their conjugates and~$\mathrm i$, with the usual absolute values extending those of~$\mathbb Q$ and weights~$w_v$ given by local degree divided by global degree. The letter~$v$ indexes places. Let~$h$ denote the absolute logarithmic Weil height. Put
+\begin{align*}
+ Z_v&=\max_{i,j}|z_i-z_j|_v\,,&
+ W_v&=\max_{i,j}|w_i-w_j|_v\,,\\
+ H&=\sum_v w_v\log Z_v=\sum_v w_v\log W_v\,,&
+ B&=\frac{1}{|\mathcal I|}\sum_{I\in\mathcal I} h(\lambda_I)\,,\\
+ \lambda_{(a,i,j)}&=\frac{z_i-z_a}{z_j-z_a}=\frac{w_j-w_a}{w_i-w_a}\,,&
+ l_v(i,j)&=-\log\max\left(\frac{|z_i-z_j|_v}{Z_v},\frac{|w_i-w_j|_v}{W_v}\right)\,.
+\end{align*}
+The equality in~$H$ follows by conjugation, enlarging the field to a normal closure if necessary. Choose a realization within one unit of the infimum of~$H$ for each pattern. Existence follows from~$Z_v\ge1$. We allow unbounded field degree. Use~$l_v(i,i)=+\infty$.
+
+Let~$B_v(i,t)=\{j:l_v(i,j)\ge t\}$, let~$\Delta_v(t)$ be the largest relative size of such a ball, and set
+\begin{equation*}
+ T_v(\delta)=\sup\big(\{t>0:\Delta_v(t)\ge\delta\}\cup\{0\}\big)\,,
+ \qquad A_\delta=\sum_v w_v T_v(\delta)\,.
+\end{equation*}
+We use these only for~$\delta n>1$. The finite-place sums have finite support for each realization. Separately rescaling the two coordinate arrays to diameter one makes~$e^{-l_v}$ their joint distance in the maximum metric. Their product of differences, written with~$Q(Z,W)=ZW$, is a fixed multiple of the image of the squared physical distance, hence is determined by its label. At a finite place both arrays may be taken integral by translating one site to zero and dividing by diameter-attaining differences. Use~$\nu=-\log|\cdot|_v$. At infinity the arrays lie in a fixed bounded box under the same convention.
+
+Throughout,~$F(n)=(\log n)^{1/8}$ and~$L(n)=\exp(c F(n))$ for a sufficiently small absolute~$c>0$ which may be decreased a bounded number of times. We use natural logarithms for heights and entropy unless stated otherwise.

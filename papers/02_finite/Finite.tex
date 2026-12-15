@@ -1,0 +1,2269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{19,72,101}
+\usepackage[colorlinks=true,linkcolor=links,urlcolor=links,citecolor=links]{hyperref}
+\usepackage{longtable}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\lab}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cv}{\mathop{\rm cov}}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\ang}{^\circ}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\title{Distinct distances with no three collinear points\\[3pt]
+\large A computer-assisted bound through twenty-three points}
+\author{Puniru}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Puniru},pdftitle={Distinct distances with no three collinear points - A computer-assisted bound through twenty-three points},pdfsubject={Erdos 1082(i) - Research note - Version 1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a planar set $P$ of $2\le n\le23$ distinct points with no three
+collinear, we prove $D(P)\ge\lfloor n/2\rfloor$, where $D$ counts all
+distinct positive distances in the set. In particular the largest sizes
+for eight, nine and ten distances are $17,19,21$, respectively.
+The proof uses a diameter-cover result from the companion paper, exact
+rank tables on selected convex subsets, and arithmetic over the rationals
+and number fields. One intermediate result is that a set with at most
+ten distances containing twelve points with at most seven distances has
+size at most sixteen. We reconstruct the required seven-point pattern
+cover from two points. The supplied computation needs no completeness
+assumption on a published distance-set catalogue.
+\end{abstract}
+\tableofcontents
+
+\section{Statement and reduction}
+
+Let $D(P)$ count the distinct positive distances among \emph{all} pairs
+of a finite planar set $P$. Every set considered below has distinct
+points and no three collinear. We allow interior points and impose no
+upper bound on the number of points on a circle. A \emph{colour} is a
+squared distance. A pattern records just the equality classes of the
+edges of a complete graph, whereas a rank table orders those classes
+by increasing distance. The upper triangle of any table is read in
+lexicographic order of the pairs $i<j$, starting with vertex 0.
+Algebraic colours are usually numbered from 0, geometric ranks from 1.
+
+\begin{theorem}\label{thm:main}
+If $2\le |P|\le23$, then $D(P)\ge\floor{|P|/2}$.
+Equivalently, for each $1\le k\le10$ the maximum size of a set with
+at most $k$ distances is $2k+1$.
+\end{theorem}
+
+It suffices to exclude $2k+2$ points with at most $k$ distances, since
+the distance bound is inherited by subsets. Regular $(2k+1)$-gons
+give equality in the maximum-size assertion. We will prove the following
+additional assertion.
+\begin{theorem}\label{thm:twelve}
+If $D(P)\le10$ and some twelve points of $P$ have at most seven
+distances, then $|P|\le16$.
+\end{theorem}
+The bound is attained by the vertices and centre of a regular $15$-gon.
+It has no antipodal pair of vertices, so including the centre is legal.
+
+For a set $V$ let $\tau(V)$ be the minimum vertex cover size of its
+diameter graph. Write $(a,b)$ for a requirement of exactly $a$ points and
+at most $b$ distances. Write $\mathcal H(V)$ for the condition that
+every seven points of $V$ determine at least seven distances.
+A \emph{seed} is a seven-point subset with at most six distances.
+When using $\mathcal H$ we specify the set on which it has been proved.
+
+We use three results from the companion paper \cite{Diameter}, with the
+labels of its \LaTeX\ source given for clarity.
+\begin{enumerate}
+\item The diameter selection lemma (\lab{lem:cover}) says that
+$\tau(V)\ge l\ge2$ supplies either $l$ disjoint diameter edges or a cycle
+of $2l-1$ diameter edges. In convex order on the chosen endpoints the
+edges are the chords of step $m$, where there are $2m$ or $2m+1$
+endpoints. If there is no such matching the odd cycle can be taken
+with the remaining vertices isolated in the diameter graph.
+\item The cover bound (\lab{cor:three}) gives $\tau(P)\le k-3$ for a
+$(2k+2,k)$ counterexample when $k\ge8$.
+\item The rich-circle theorem (\lab{thm:rich}) implies $|P|\le2k+1$
+if $D(P)\le k$ and at least $t$ points lie on one circle with $t\ge12$
+and $t>(4k+2)/3$.
+\end{enumerate}
+All other circle and endpoint tests used below are described here.
+We use Kneser's theorem for finite subsets of an abelian group
+\cite{Kneser}.
+
+The sequence of reductions is displayed below. An arrow induced by a
+cover of size $d$ deletes that cover, discards any excess vertices, and
+lowers the distance bound by one. Each set in a row is a subset of the
+preceding one.
+\[
+\begin{array}{ccccc}
+(18,8)&\longrightarrow &(12,7)\\
+(20,9)&\longrightarrow &(14,8)&\longrightarrow(10,7)\\
+(22,10)&\longrightarrow &(16,9)&\longrightarrow(12,8)
+    &\longrightarrow(9,7).
+\end{array}
+\]
+The second and third rows require separate arguments excluding a seed
+in the \emph{second} set. The condition $\mathcal H$ then passes to the
+right. The first arrow in the last row needs a further saving of one
+vertex over the companion cover bound. The first row follows immediately
+from Theorem~\ref{thm:twelve}. We include all smaller orders below.
+
+The proof is computer assisted. We specify the tests, the exhaustive
+loops and the stopping conditions. The programs and output files are
+part of the proof. Counts include algebraic components and repeated
+tables and are not counts of real similarity classes. File names without
+directory prefixes are relative to the directories listed in
+Section~\ref{sec:repro}. We use neither decimal comparisons nor a
+numerical zero tolerance in any exclusion.
+
+\section{Finite geometric tests}\label{sec:fans}
+
+\subsection{Diameter endpoints}
+The endpoints are exposed vertices, by the supporting disc of radius
+the diameter about the other endpoint. Two disjoint diameter edges cross,
+since the sum of the diagonals of a strictly convex quadrilateral exceeds
+the sum of either pair of opposite sides. In particular all convexity
+tests below are restricted to selected endpoints.
+
+Suppose the endpoints in cyclic order are $v_0,\ldots,v_{n-1}$ with
+$n=2m$ or $2m+1$. From each vertex, in each direction, chord lengths
+strictly increase through step $m-1$. Indeed, for $0<j<q<m$ the
+diameter from $v_q$ to $v_{q+m}$ ends on the arc after $v_q$ and before
+$v_0$. Its endpoint is on the $v_j$ side, possibly on the boundary, of
+the perpendicular bisector of $v_jv_q$. That bisector crosses the convex
+boundary once between $v_j,v_q$ and once on the complementary arc.
+Thus $v_0$ lies strictly on the $v_j$ side. In the odd case the increase
+continues to step $m$, since a chord of the odd diameter cycle would
+give an even cycle. An even cycle is impossible by alternation across an
+edge, as in the diameter selection lemma. In the even case step $m-1$
+\emph{may} already be a diameter.
+
+Use ranks $1,\ldots,K$ with
+$K=m+s-1+(n\bmod 2)$. Assign the largest rank $K$ to all step-$m$
+chords. A shortest chord is a side, so rotate the indices to give
+$R(0,1)=1$. Gaps are permitted among other ranks. For $1\le q<m$,
+\[
+ q\le R(i,i+q)\le q+s.
+\]
+Along nested arcs of length less than $m$ with a common endpoint the
+ranks increase strictly. Both bounds follow by counting the preceding
+and following chords. The code \lab{fans.c} fills pairs $a<d$ in
+increasing $d$, within each $d$ in decreasing $a$. It tries every
+integer in these bounds subject to the comparisons with already assigned
+chords. To state the wrap-around rule explicitly, for $t=d-a>m$ and
+$q=n-t<m$ the arcs through 0 are the shorter ones. When $q+1<m$
+the ranks at $(a+1,d),(a,d-1)$ give strict upper bounds and, for $a>0$,
+the rank at $(0,a)$ gives a strict lower bound. When $d=n-1$ and
+$a>n-m$, the rank at $(a,0)$ gives a strict upper bound as well.
+These rules use only the nested arcs just proved.
+
+\paragraph{Congruence.}
+For a base $ab$ and two further vertices $c,d$, the five ranks on
+$ab,ac,bc,ad,bd$ and the relative side of $c,d$ with respect to $ab$
+determine the sixth length, by two triangle congruences. Hence the
+sixth rank must be the same on any occurrence of the same data in the
+table. Equal pairs of radii on the same side would coincide. We test
+every quadruple as soon as its edges have been filled. The dictionary
+is local to one branch and uses the complete key, allowing interchange
+of the base endpoints and of the other two vertices.
+
+\paragraph{An additional inequality.}
+For a cyclically ordered convex quadruple use the four side ranks
+followed by the \emph{negatives} of its diagonal ranks. Two such
+six-tuples, allowing all cyclic changes of origin and reversal, cannot
+be comparable coordinatewise with at least one strict inequality.
+Indeed the intersection of the diagonals of the larger tuple supplies
+an affine dependence with nonzero coefficients $\lambda_i$ of
+alternating signs and sum zero. For any quadruple $w_i$,
+\[
+ \sum_{i<j}\lambda_i\lambda_j|w_i-w_j|^2
+   =-\left|\sum_i\lambda_iw_i\right|^2\le0.
+\]
+The sum is zero on the larger tuple and would strictly increase on the
+smaller one. The implementation uses $K-R$ for a negative rank and a
+guard bit per field for the coordinatewise comparison.
+
+\paragraph{Circularity.}
+If a convex quadrilateral has equal diagonals and one pair of opposite
+sides equal, triangle congruence makes it cyclic. For example, when
+$AB=CD$ and $AC=BD$, triangles $ABC,DCB$ give equal angles at $B,C$,
+and triangles $ABD,DCA$ give equal angles at $A,D$. Hence opposite angles
+are supplementary. Merge the resulting circular sets whenever they
+share at least three vertices. A table is called \emph{marked} if
+this proves all its vertices concyclic. No inference of noncircularity
+is made from failure to mark.
+
+The following are the complete output counts from \lab{fan_tables.py}.
+The last row uses only the arc and congruence restrictions. In all other
+rows the additional inequality is used, and every newly completed
+seven-set must see at least seven ranks. A column pair gives the number
+of labelled tables and the number left unmarked, before any orbit
+reduction.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$K$&$s$&$n$ odd&tables&unmarked&$n$ even&tables (unmarked)\\
+\midrule
+7&4&7&77&77&8&332 (190)\\
+7&3&9&0&0&10&66 (0)\\
+7&2&11&0&0&12&8 (0)\\
+8&5&7&624&624&8&7,793 (6,393)\\
+8&4&9&2&2&10&565 (2)\\
+9&5&9&80&80&10&3,122 (88)\\
+9&4&11&0&0&12&304 (3)\\
+10&4&13&70&0&14&12,061 (72)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=7,\ldots,10$ an independent search using a different order of
+chord assignment and uncompressed inequality comparisons checks all
+ten exported lists, including the circularity flags.
+
+\subsection{Circular subsets and reused chords}\label{sec:reuse}
+For $t$ points on a unit circle let $B$ be the set of angles in
+$\R/(2\pi\Z)$. If $q$ chord lengths occur, $|B-B|\in\{2q,2q+1\}$.
+Let $H$ be the translation stabilizer of $B-B$, $h=|H|$. Kneser's
+inequality gives
+\begin{equation}\label{eq:kneser}
+ (2\ceil{t/h}-1)h\le 2|B+H|-h\le |B-B|,\qquad h\mid |B-B|.
+\end{equation}
+If $B-B=H$, the points belong to a regular $h$-gon and realize all
+its chords. More generally, suppose the points belong to such a polygon,
+and a point $p$ of radius $r\notin\{0,1\}$ sees two of them at the same
+distance. Its ray is on a reflection axis. The cosines of the unsigned
+angles $\theta$ from this ray are on a common grid with
+$\theta=(j+\eta)2\pi/h$, $\eta\in\{0,1/2\}$. At least $\ceil{t/2}$
+different distances are seen. In a set of at most $k$ distances at least
+$L=\ceil{t/2}-k+q$ of these must be old chord lengths.
+
+The number of such reuses is at most each integer $b\ge2$ coprime to
+$h$. For completeness let $X=2\cos\theta$, $Y=2\cos(2\pi l/h)$ for
+a reused chord. Then $Y=1-r^2+rX$. Two distinct reuses put $r$ in
+$\Q(\zeta_h)$, or $\Q(\zeta_{2h})$ in the half-grid case for even $h$.
+The cyclotomic automorphism of exponent $b$ sends $Y$ to $T_b(Y)$
+and $X$ to $\epsilon T_b(X)$ for a common sign $\epsilon$, where
+$T_j(z+z^{-1})=z^j+z^{-j}$. For odd $h$ use
+$\zeta_{2h}=-\zeta_h^{(h+1)/2}$ to see the sign. Writing $r'$ for the
+image of $r$, the polynomial
+\[
+ T_b(1-r^2+rX)-(1-(r')^2)-\epsilon r'T_b(X)
+\]
+vanishes at every reused $X$. The recurrence $T_0=2,T_1=X$,
+$T_{j+1}=XT_j-T_{j-1}$ gives coefficient $br^{b-1}(1-r^2)\ne0$
+at $X^{b-1}$. The asserted bound follows.
+
+Two useful refinements for even $h$ are $2$ reuses at $h=14$ and
+$4$ at $h=18$. In \lab{field_checks.py} use respectively $p=197,37$.
+Take an element $g$ of order $2h$ modulo $p$ and list the pairwise
+distinct $x_j=g^j+g^{-j}$, $0\le j\le h$. For $e=0,1$ and
+$u=2,\ldots,p-2$, count the indices $i\equiv e\bmod2$ such that
+$1-u^2+u x_i$ lies in $\{x_2,x_4,\ldots,x_h\}$. The maxima are
+$2,4$. Indeed two reuses determine $r$ as a quotient of differences
+whose denominator stays nonzero. Its residue cannot be zero since
+the chord cosines stay distinct. Residues $\pm1$ would lift to
+$Y=\pm X$ in every match by distinctness and $x_{h-i}=-x_i$, and
+then to $r=\pm1$ by subtraction.
+
+\section{Arithmetic of a pattern}\label{sec:arith}
+
+We give the common algorithms in some detail because the searches will
+use several different numbers of old points and possible colours.
+
+\subsection{The cubic space and its necessary restrictions}\label{sec:cubic}
+
+Write $x_0,\ldots,x_{q-1}$ for distinct nonzero squared lengths and
+$D_{ij}$ for the corresponding entries of a pattern on $m$ points,
+with $D_{ii}=0$. Let $M_d$ be the column of degree-$d$ monomials in
+nondecreasing index order. Form twice the Gram matrix, based at vertex 0,
+\[
+ G_{ij}=D_{0i}+D_{0j}-D_{ij}\qquad(1\le i,j<m).
+\]
+All $3$-row by $3$-column minors must vanish. Taking just one of a
+transposed pair gives a matrix $A$ of integer coefficients with
+$\binom{q+2}{3}$ columns, and the relation $A M_3=0$.
+Write $M_3=N\alpha$ with $N$ a full column basis of $\ker A$.
+
+If $F$ is any known nonzero homogeneous quantity of degree $3-d$,
+select and combine rows of $N$ to form $E$ with
+$E\alpha=F M_d$. For every left relation $CE=0$ we then have
+$CM_d=0$. Multiply by every monomial of degree $3-d$ and use the
+corresponding rows of $N$ to obtain new linear restrictions on
+$\alpha$. Update $N$ by multiplying it on the right by a full kernel
+basis for these restrictions. The factors used are chosen among
+$x_i$, $x_i-x_j$, $x_0^2$ and
+\[
+ H(U,V,Z)=4UV-(U+V-Z)^2,
+\]
+where $U,V,Z$ are the colours of any triangle. This $H$ is sixteen
+times the squared area, so all these cancellations are valid.
+We refer to repetition to a fixed dimension as \emph{saturation}.
+One may stop earlier, use just some left relations, or use a subset
+of the minors. A zero space excludes the pattern, as does any
+identically zero monomial coordinate.
+
+\subsection{Recovering finitely many distance tables}\label{sec:finite}
+
+Normalize by $x_0=1$. Let $Y_j\alpha=x_j M_2$ and suppose
+$Y_0$ has full column rank $r$. Take the same $r$ rows of all $Y_j$
+giving matrices $W_j$ with $W_0$ invertible. A real solution gives
+$T_j\alpha=x_j\alpha$ for $T_j=W_0^{-1}W_j$. Write $v$ for the
+row of $N$ representing $x_0^3$. Try rational weights $a_j$ until
+\[
+ T=\sum_j a_jT_j,\qquad
+ B=\begin{pmatrix}v\\ vT\\ \vdots\\ vT^{r-1}\end{pmatrix}
+\]
+has $\det B\ne0$. Then $t=\sum_j a_jx_j$ is an eigenvalue of $T$,
+and $B\alpha=(1,t,\ldots,t^{r-1})^\top$. The rows for $x_0^2x_j$
+give the colours as polynomials in $t$. This argument requires neither
+simple eigenvalues nor commuting multiplication matrices on the
+whole space. If a rank test fails, the pattern is unresolved and
+requires further work.
+
+The characteristic polynomial is factored over $\Q$. For each
+irreducible factor $f$ we work in $\Q[t]/(f)$, checking the colours,
+triangle areas and all entries reconstructed using the first triangle.
+An irreducible component stands for all its embeddings. Keeping complex
+or non-Euclidean components can only enlarge a necessary list. Where
+signs are tested, \lab{real.py} starts the negative-remainder sequence
+with $f,f'w\bmod f$ for nonzero $w$ in the field. The decrease in
+sign changes from $-\infty$ to $+\infty$ is the sum of the signs of
+$w$ over real roots of $f$. At a zero of an intermediate remainder
+its two neighbours have opposite signs, and at a simple root of $f$
+the sign-change decrease is $\operatorname{sign} w$. Comparison
+with $w=1$ counts the positive cases. Requiring several inequalities
+to be possible separately, even at different embeddings, is a safe
+relaxation.
+
+\subsection{Adding points over a fixed field}\label{sec:extend}
+
+Suppose $m$ anchors are fixed, $L$ is their set of $q$ colours, and
+$b$ new colours are allowed. A spoke is a squared distance from a new
+point to an anchor. If $m\ge2b+3$, each new point is a circumcentre
+of an anchor triangle or has three old-colour spokes. In the absence of
+a triple of equal spokes the new colours occupy at most $2b$ positions,
+so even the first $2b+3$ positions suffice to find the old triple.
+
+For ordered anchors $i,j,k$, put $U=D_{ij}$, $V=D_{ik}$,
+$Z=D_{jk}$, $W=U+V-Z$ and $H=H(U,V,Z)$. For assigned spokes
+$a,y,z\in L$, put $A=U+a-y$, $B=V+a-z$. In the basis
+$p_j-p_i,p_k-p_i$ the coordinates of the new point relative to $p_i$
+and the consistency test are
+\begin{equation}\label{eq:three}
+ e=(2VA-WB)/H,\qquad f=(2UB-WA)/H,\qquad
+ VA^2+UB^2-WAB=Ha.
+\end{equation}
+For a circumcentre set $A=U$, $B=V$, $a=UVZ/H$.
+The spoke to anchor $h$ is
+\[
+ a+D_{ih}-e(U+D_{ih}-D_{jh})-f(V+D_{ih}-D_{kh}).
+\]
+We test every triple, with the allowed prefix restriction only for old
+assignments, and discard coincidences, collinearities and excess
+colours. Three fixed spokes identify the point uniquely. For two
+candidates compute their distance from the coordinate differences in
+one common basis. Enumerate subsets by adjoining one candidate at a
+time in index order. At each step require all new triangles to be
+nondegenerate and the union of all colours to stay within budget.
+The procedure \lab{cliques} in \lab{extension.py} tests these
+conditions on the entire partial set. Pairwise compatibility alone
+need not suffice. We call this procedure \emph{extension} below.
+
+When fewer anchors are available we use perpendicular bisectors.
+For $p_0=0$ in the basis $p_1,p_2$ put
+$A_i=D_{0i}+D_{01}-D_{1i}$, $B_i=D_{0i}+D_{02}-D_{2i}$.
+The difference of two spokes $d_i-d_j=\delta$ gives the line
+\begin{equation}\label{eq:line}
+ (A_j-A_i)e+(B_j-B_i)f=D_{0j}-D_{0i}+\delta.
+\end{equation}
+Two independent lines determine a point. For a line and one fixed
+spoke, write the point affinely in a parameter $u$ and solve the
+quadratic norm condition $u^2+a u+b=0$. The leading coefficient
+before normalization is positive in every real realization. Use
+the repeated root directly if the discriminant vanishes. Otherwise
+form the algebra over the old field $\Q[t]/(f)$ given by this
+quadratic. To include split quadratics, seek an integer $c$ such that
+$1,w,\ldots,w^{2\deg f-1}$ for $w=u+ct$ are independent over $\Q$.
+The inverse change of basis represents $w^{2\deg f},u,t$ in this basis.
+Check the identities, factor the polynomial for $w$, and use every
+component. The search aborts on failure to find a basis.
+The same construction works with any square-free polynomial over a
+number field, replacing $2\deg f$ by the product of degrees.
+
+\subsection{Checking an integer kernel}\label{sec:kernel}
+
+The larger enumerations use a fast certificate for an integer matrix.
+A set of $r$ pivots modulo a prime implies rational rank at least $r$.
+For each free column try to recover a rational kernel vector and clear
+denominators. Verify each vector against the \emph{integer} matrix,
+and require a nonzero diagonal minor on the free columns. If the
+number of vectors plus $r$ is the number of columns, this proves
+completeness. A failed recovery does not justify exclusion. The
+programs either keep the pattern or omit the corresponding optional
+restriction. If one needs only a rank lower bound or a single exact
+relation, the appropriate one-sided check suffices.
+
+For \lab{filter61.c} and its enlarged version \lab{endfilter.c}
+the prime is $2^{61}-1$, with inverses checked by multiplication.
+A minor has at most $6\cdot3^3=162$ signed unit terms before collection.
+Reconstructed entries are bounded by $2^{52}$ in absolute value.
+After combining at most nine entries to project by the factors above,
+the entries have absolute value less than $2^{56}$. Even at 165
+columns a dot product is less than $165\cdot2^{56}\cdot2^{52}<2^{116}$.
+Modular products are below $2^{122}$. The code uses signed or unsigned
+128-bit arithmetic for these large operations.
+
+\section{An independently generated pattern cover}\label{sec:cover}
+
+The file \lab{L7.json} from \cite{Catalogue} gives fixed identifiers
+for 4,667 seven-point patterns. We now show that it covers all the
+required seven-point seeds. This also produces the six-point lists
+needed in Section~\ref{sec:nine}.
+
+For a pair $i,j$ call $k$ a witness if $D_{ik}=D_{jk}$. A pair has
+at most two witnesses, since all lie on the same perpendicular
+bisector. Start with the unique two-point pattern. Add each next
+vertex by assigning the new spokes successively any used colour or the
+next unused colour, up to six colours. Reject a third witness. Remove
+duplicates by the following canonicalization. For each vertex sort
+the triples consisting of the total multiplicity of an incident edge
+colour and its degrees at the two ends, with the given vertex first.
+Order vertices by these signatures, permute freely within each tied
+class, renumber colours in order of first appearance and take the
+lexicographically least word. The signatures are invariant and equal
+output words give actual relabellings. Hashes are used for indexing,
+with full keys compared. Up to seven points each colour fits in three
+bits, so 21 edges fit in 63 bits. The six incident signatures can be
+encoded as six base-$1100$ digits in 64 bits.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Number of vertices&3&4&5&6\\
+\midrule
+Patterns after witness and orbit tests&3&25&1,027&740,491\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On six points apply one round of Section~\ref{sec:cubic} with the
+integer certificate of Section~\ref{sec:kernel}, using the 55
+independent-index choices of a minor up to transposition.
+This excludes 711,858 patterns and retains 28,633 including 5,510
+initial reconstruction failures. The counts with $3,4,5,6$ colours are
+$5,59,1367,27202$. There are no patterns with fewer colours.
+
+To obtain seven points, delete one vertex in all possible ways from
+every retained six-point pattern. Order the remaining five vertices
+in all $5!$ ways and retain all orders attaining the smallest
+first-appearance word. Record that word and the five spokes to the
+deleted vertex, continuing the colour numbering. There are 226,221
+different records. Now fix one retained six-point pattern and one
+minimal order on its first five vertices. Attach a matching recorded
+suffix as the spokes of vertex seven to the first five. Assign any
+new suffix colours injectively to unused names among the six, and
+try all six colours on the last edge. Test the remaining five deletions
+for membership in the six-point list, and impose the witness test.
+This covers every actual pattern, since deleting vertex six in the
+desired ordering gives a second retained six-set and every minimizing
+order of its five common vertices was recorded.
+
+The $115,863,750$ joins give $83,089$ passes and $13,991$ canonical
+words. Of these $2,134$ are in the catalogue. For each of the $11,857$
+others, exact rational saturation with the 210 minor rows gives
+dimension zero. This proves the cover. The programs are
+\lab{generate.c}, \lab{filter61.c}, \lab{lift7.c} and
+\lab{coverage.py} in \lab{upstream7}.
+
+\subsection{Solving the seven-point patterns}
+
+Of all 4,667 catalogue entries, 2,735 give zero dimension in
+Section~\ref{sec:cubic}, 1,887 can be treated by
+Section~\ref{sec:finite}, and 45 require parametrization. All 1,932
+nonzero cases also occur among the 2,134 words recovered by the
+independent search. Six components of finite patterns fail substitution.
+The following components remain.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Colours&Finite patterns&Components&Sum of degrees\\
+\midrule
+3&1&1&3\\
+4&6&6&15\\
+5&113&114&270\\
+6&1,767&1,827&5,084\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For 39 of the remaining patterns the rows representing $x_0^2x_j$ have
+rank three. Choose three independent colours $Y=(x_0,x_a,x_b)$,
+and express the others linearly in them. The six rows $x_0Y_iY_j$
+have rank five and give a nonsingular homogeneous conic $F(Y)=0$.
+In each case \lab{curves.py} finds a rational point $P$. Taking
+$Q$ in a complementary two-space gives the parametrization
+\[
+ Y\sim F(Q)P-(F(P+Q)-F(Q))Q.
+\]
+It is the second intersection with $PQ$, including $P$ for the tangent
+direction. Use $Q_0+tQ_1$ and the exceptional direction $Q_1$.
+Every exceptional direction fails a colour, area or substitution check.
+A common nonzero scale of the squared lengths is immaterial for the
+homogeneous tests. The next six patterns are described separately,
+with zero-based catalogue indices.
+
+\paragraph{Patterns 417 and 715.}
+In 417 the cyclic order $0,1,5,6,2$ is distance preserving on these
+five points, so they form a regular pentagon, possibly in star order.
+A distance-preserving permutation of a spanning set extends uniquely
+to an isometry, by any noncollinear triple. With centre zero and radius
+one, point 3 is on the symmetry axis through 5 since it is equidistant
+from 0 and 2. Reflection fixing 0 and exchanging $1,2$ as well as
+$5,6$ and $3,4$ gives $p_3=t p_5,p_4=t p_6$. A half-turn fixing a
+vertex and swapping two others would contradict noncollinearity.
+For $u^2+u-1=0$ the ordered colour list is
+\[
+ (2-u,\ 1+t^2-t(u^2-2),\ 4-u^2,\ 1+t^2-tu,\ t^2(2-u),\ (1-t)^2).
+\]
+In 715 the path $5,2,0,1,3,4$ has constant one-, two- and three-step
+lengths, separately. Consecutive signed turns have size $\pm\theta$,
+$0<\theta<\pi$. The squared three-step length in units of the squared
+one-step length is $3+4\cos\theta+2\cos(\delta_1+\delta_2)$ for the
+two turns. The signs therefore agree throughout or alternate throughout.
+Alternation puts path positions one, three and five on a line.
+The path is thus a rotation orbit. Equality of the four-step and
+three-step chords gives $\cos4\theta=\cos3\theta$, yielding a regular
+heptagon missing one vertex. Point 6 is equidistant from 0 and 1
+and lies on the radial line through the missing vertex. With signed
+radius $t$, $u^3+u^2-2u-1=0$, $v=u^2-2$ and $w=uv-u$ the list is
+\[
+ (2-u,\ 2-v,\ 2-w,\ 1+t^2-tw,\ 1+t^2-tv,\ 1+t^2-tu).
+\]
+These are the two nonrational coefficient fields used in this search.
+
+\paragraph{Pattern 4516.}
+Point 6 is the centre of the other six, with equal chords along
+$0,5,3,2,4,1$. A step cannot immediately reverse, so the step angle
+is constant. With radius one the first five colours are $2-T_j(t)$
+for $j=5,3,2,4,1$ and the last is 1.
+
+\paragraph{Patterns 502 and 567.}
+Reflection fixes vertex 0 and exchanges $1,2$, $3,4$ and $5,6$.
+Take the pairs as $(A,\pm a),(B,\pm b),(C,\pm1)$ with 0 at
+the origin, using signed $a,b$. The three vertical lengths are
+different. Subtracting the distances squared to pairs of mirror
+points in the table gives respectively
+\[
+ x_2/4=1-ab=b^2+a=a^2+b,\qquad
+ x_5/4=1+ab=b^2-a=a^2+b.
+\]
+Thus $b=1+\epsilon a$ with $\epsilon=-1,+1$, respectively.
+In both cases
+\[
+ (A-B)^2=3,\qquad (A-C)^2=3b^2,\qquad (B-C)^2=3a^2.
+\]
+Choose $A-B=\sqrt3$, write $C=\sqrt3 s$, and subtract the last
+two identities to get $A=\sqrt3(s+b)$, $B=\sqrt3(s+\epsilon a)$.
+The squared distance from 0 to 5 gives $3s^2=4a^2+da+3$ with
+$d=-4,8$. As $a\ne0$ set $s=1+ta$, giving
+$a=(d-6t)/(3t^2-4)$. The denominator and numerator cannot vanish
+together. Clear the common squared denominator.
+
+\paragraph{Pattern 4408.}
+Reflection fixes 2, now the origin, and exchanges $0,1$, $3,4$ and
+$5,6$. Take the pairs as $(A,\pm a),(B,\pm1),(C,\pm t)$.
+Subtracting the mirror distances in the table gives
+\[
+ a=1-t^2,\quad x_0=4a^2,\quad x_2=4t^2,\quad x_3=4,\quad
+ x_4=x_1+4t,\quad x_5=x_4+4at .
+\]
+With $x=x_1$ one has $A^2=x-a^2$, $C^2=4-t^2$ and
+$(A-C)^2=x+4t-(a-t)^2$. Substitution in
+$4A^2C^2=(A^2+C^2-(A-C)^2)^2$ gives
+$(t+2)(4(t-1)^2+(t-2)x)=0$. Since $C=0$ would put $2,5,6$ on
+a line, $|t|<2$ and $x=4(t-1)^2/(2-t)$.
+
+For each of the 45 lists \lab{curves.py} and \lab{cyclo.py}
+check reconstruction of all 21 entries identically. There are
+eight five-colour and 37 six-colour lists.
+
+\subsection{Specializations of a one-parameter list}\label{sec:sieve}
+
+A test over the rational function field alone would miss extra points
+at exceptional parameters. Here is the specialization algorithm common
+to the seeded branches. Work in $F[t]$, over $\Q$ or one of the two
+cyclotomic fields above. Mark as invalid the roots of the old colours,
+their pairwise differences, or any old triangle area polynomial.
+Each possible new point is described by a fixed old triangle and old
+spokes, by a circumcentre or, when specified below, by two independent
+lines. Use \eqref{eq:three} or Cramer's rule to get a common denominator
+$H'$ for its seven spokes $R_i/H'$ and a polynomial equation $E=0$
+for the required norm. For a circumcentre $E$ is identically zero.
+An intersection of two bisectors needs no prescribed norm. When a line
+prescribes an old difference, check one old spoke as well as that
+difference. If a further reflection is required, check its equation too.
+
+For each description the following alternatives cover all possibilities.
+\begin{enumerate}
+\item A nonidentically zero required equation gives a finite root set.
+If the equations are identities but $b+1$ distinct new values occur
+generically, take any such $b+1$ values. A possible parameter makes two
+of them equal or one equal to an old value. Keep the roots of all of
+these nonzero differences.
+\item If the generic assignment fits the budget, keep it unless it
+is identically coincident or collinear. Identify descriptions with the
+same three rational-function spokes, using a fixed triple of anchors.
+Any zero of a denominator capable of changing a case is treated
+separately. For triangle descriptions such roots are already invalid.
+For the two-line tests one can use an independent description at the
+special value, or account for the coincident lines in the residual
+axis test below. When generic descriptions are deduplicated, the
+denominators of the chosen representatives are included in the
+exception list.
+\item For finite root sets take the square-free part and remove invalid
+roots by gcd. A condition $P(t)=0$ splits the current polynomial $g$
+into $\gcd(g,P)$ and its quotient. In this way assign each spoke in
+turn to any matching previous value or to a new value, and test areas.
+Descriptions can be deduplicated by preferring the first available old
+triple, then the first equal triple, then independent line descriptions
+where applicable. All old triples are tried when this preference is
+used. The canonical description at a valid parameter is present either
+among the generic descriptions or on its own finite root set.
+\item Partition the retained root sets by gcd or factorization and
+gather all descriptions valid in each part. If $j$ distinct points
+are needed, the number of generic descriptions plus the specialized
+ones in that part must be at least $j$. Any unconditional exception
+is checked regardless of this count.
+\item Also enumerate the $j$-subsets of generic candidates, adding
+one point at a time with a common coordinate basis. At the first
+colour conflict keep all roots of differences among $b+1$ new
+values or between those values and old ones, as in item 1, before
+abandoning the branch. For any generic combination that survives,
+perform the further checks specified below. This step covers a
+specialization using only generic points even when no individual
+spoke description changed.
+\end{enumerate}
+Recover the number fields of the finite possibilities as in
+Section~\ref{sec:extend}, and check the resulting exact tables.
+Zero polynomials impose no root restriction. All tests for coincidence
+and collinearity are homogeneous after the indicated denominator is
+cleared.
+
+\section{Twelve points with at most seven distances}\label{sec:twelve}
+
+Let $S$ have type $(12,7)$. If $\mathcal H(S)$ holds, every colour
+has cover number at least six. Apply Section~\ref{sec:fans} with
+$K=7$, $s=2$. The eleven-cycle gives no table. The eight marked
+matching tables are checked up to cyclic shift and reversal by
+\lab{fan_tables.py}. Five agree with the ranks on a regular $14$-gon
+minus vertices $1,8$, and three with a regular $15$-gon minus
+$1,6,11$.
+
+These ranks determine the geometry. In the first table corresponding
+opposite sides in each two pairs of matched diameters are equal, so
+the matched chords share a midpoint. A semicircle consists of five
+short gaps of equal size and one longer gap. The long gap has the chord
+of two short gaps and both arcs are less than a semicircle, so its
+angle is twice the short one. In the second table translation by four
+indices preserves distance and hence is a rotation of order three.
+The four equilateral orbits have the same side length and common
+centre. A third of a circle now consists of three equal short gaps and
+one double gap, by the same chord equality. This gives the claimed
+models. They are represented by the recurrence $2-T_j(u)$ for the
+squared chords, with $u^3-u^2-2u+1=0$ or
+$u^4-u^3-4u^2+4u+1=0$, respectively.
+The program \lab{seedless.py} also checks the matching by a separate
+layer-by-layer mask enumeration. It finds $1,276,466$ labelled rank
+tables in $53,997$ dihedral orbits before the congruence test and
+just these two orbits afterwards.
+
+Suppose instead that a seed occurs and choose one with the largest
+number $q$ of colours among seeds. For $q=5,6$, $7\ge2(7-q)+3$.
+Request five extensions under a total budget of seven. No family
+admits a generic five-point extension in Section~\ref{sec:sieve}.
+The following are the counts from \lab{verify.py}.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+&Fixed patterns&Specialized families\\
+\midrule
+Number-field components&1,941&554\\
+Sum of degrees&5,354&1,128\\
+Maximum number of single points&19&18\\
+Components yielding twelve points&161&47\\
+Twelve-point tables with repetitions&463&182\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $q=3$ deleting any vertex still leaves three old colours. If a
+new point gives one, two or three new colours, delete an old vertex
+retaining a new colour, contradicting maximality of $q$. Four new
+colours give a singleton, whose deletion retains the other three.
+There is no old-only extension. For $q=4$, each deletion retains at least
+three old colours, and at least five deletions retain all four, as
+checked from the six patterns. One or two new colours thus contradict
+maximality by a deletion retaining all four and at least one new one.
+With three new colours a singleton could be removed, again contradicting
+maximality. Every point not using just old colours must therefore use
+the same three new colours, each at least twice.
+
+The search \lab{axis.py} tests all intersections of distinct
+perpendicular bisectors of the 21 old pairs. None passes the last
+conditions and all seven single-vertex replacements. Hence the repeated
+pairs must have a common bisector, and a triple repetition is impossible.
+Three mirror pairs remain, with the unmatched anchor receiving an old
+spoke. On the common axis use that old spoke to obtain
+$u^2+\alpha u+\beta=0$ as in Section~\ref{sec:extend}. All other
+spokes are affine in $u$. Delete roots that give zero or a collision of
+the three new colours with one another or with an old one.
+All these points share the sum $s=s_0+s_1u$ of the three new squared
+distances, so
+\[
+ s^2+(\alpha s_1-2s_0)s+s_0^2-\alpha s_0s_1+\beta s_1^2=0 .
+\]
+Count known single roots, intersections of distinct monic quadratics
+and double roots explicitly in the old field. Any other value has
+multiplicity at most the number of copies of one monic quadratic.
+This gives the following upper bounds.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Pattern&17&363&761&880&1874&3701\\
+\midrule
+Old-only points&1&1&2&2&1&0\\
+Axes&1&5&3&3&1&1\\
+Additional points sharing $s$&1&2&2&2&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The required five additions are impossible.
+
+\begin{proof}[Proof of Theorem~\ref{thm:twelve}]
+The preceding cases cover $463+182+2=647$ twelve-point tables.
+Of these 122 have six colours and 525 have seven. With a budget of
+ten, $12\ge2(10-q)+3$ holds in both cases. Reconstruct all tables and
+apply Section~\ref{sec:extend} once more, now to a single point.
+In \lab{extend12.py} the counts with zero, two and four candidates are
+respectively $190,400,57$. No other count occurs. Hence at most four
+points can be added, even ignoring mutual compatibility.
+\end{proof}
+
+\subsection{The orders through nineteen}
+
+Four equidistant points cannot occur, since the two possible third
+vertices of an equilateral triangle on a fixed edge are at distance
+$\sqrt3$ times that edge. The six-point cover excludes two colours.
+For seven anchors of at most four colours, the seven finite components
+above give no additional point at a budget of three and at most two at
+a budget of four (\lab{below18.py}). This excludes the orders eight
+and ten at the corresponding budgets. The twelve-point counts exclude
+five colours.
+
+For use at orders fourteen and sixteen, \lab{shapes12.py} separates
+the 647 tables as follows. For each triple compute its circumcentre,
+squared radius $R$ and all entries on its circle. With at least eleven
+on the circle, any remaining point is checked to have all squared
+distances to them equal to $R$. For a fixed circular point $i$,
+$T_h(2-D_{ij}/R)=2$ for all circular $j$ verifies containment in a
+regular $h$-gon. The table counts on such polygons without the centre
+for $h=12,13,14,15$ are $28,84,85,57$, and with the centre for
+$h=11,13$ they are $10,231$. Of the others, 35 contain opposite
+nonzero squared distances, impossible over the reals. For the
+remaining $61+34+22$ records the program exhibits an equality of
+all 66 normalized entries with one of three reference tables over
+the quadratic fields given by
+\[
+ x^2-8x+4,\quad x^2-12x+12,\quad x^2-7x+4.
+\]
+The tables are defined by the twelve coordinate pairs in
+\lab{shapes12.py}, function \lab{vertices}, interpreted as
+$(u/2,v/(2\sqrt3))$. To check the correspondence, scale the entry of
+multiplicity 18 in the first case, or 15 in the other two, to one.
+Try each scaled entry as $x$ and search all vertex identifications
+preserving incident value counts, verifying every matched entry.
+Each of these reference tables has zero single-point candidates even
+at budget ten.
+
+Consequently if $|P|=2k+2$ with $k=6$ or 7 and $D(P)\le k$, each
+twelve-subset is on a circle with its optional centre. Two such subsets
+share at least eight vertices, hence at least six points on both
+circles. All the circles coincide. For the set $B$ of circular angles
+we have $|B|\ge2k+1$ and $|B-B|\le2k+1$. Translating to $0\in B$
+gives $B=B-B$, a subgroup of order $2k+1$. Its polygon realizes all
+$k$ chords and none equals the radius, since $6\nmid(2k+1)$.
+The necessary centre gives a contradiction. Finally for $k=8$ the
+companion cover bound leaves at least thirteen points with seven or
+fewer distances. Any twelve contradict Theorem~\ref{thm:twelve}.
+This proves Theorem~\ref{thm:main} through nineteen.
+
+\section{Eliminating seven-point seeds at the next two orders}\label{sec:seeded}
+
+\begin{proposition}\label{prop:seeded}
+Suppose $S\subset P$ has one of the two sets of bounds
+\[
+\begin{array}{c|cc}
+ &S&P\\ \hline
+ \mathrm{I}&(14,8)&(20,9)\\
+ \mathrm{II}&(16,9)&(22,10).
+\end{array}
+\]
+Then $\mathcal H(S)$ holds.
+\end{proposition}
+
+Choose a seed $K\subset S$ with $q$ maximal and let $b$ be the allowed
+number of further colours in $S$. A new point $x$ using $s$ new
+colours must pass the following replacement test. None of the
+seven sets obtained by replacing one vertex of $K$ by $x$ can have
+between $q+1$ and 6 colours. For $q\le5$ at least three vertices can
+each be deleted while keeping all old colours. The counts of finite
+components and parametrized patterns with $3,4,5,6,7$ such deletions
+are $(1,11,31,34,45)$
+for $q=5$, $(0,0,1,1,4)$ for $q=4$ and $(0,0,0,0,1)$ for $q=3$,
+where the five-colour row includes 114 components of 113 fixed
+patterns and eight parametrized patterns. Pattern 3085 contributes
+two components with seven such deletions. These counts are checked by
+\lab{audit_small.py}. If $s>0$, one deletion retains a new spoke,
+so $q+s\ge7$.
+
+For an eight-point table with $q+s\ge7$ use the following tests.
+In I extend to fourteen with eight colours and then to twenty with
+nine. In II eight or more colours permit a direct extension test to
+twenty-two with ten. With seven colours, first find all single-point
+candidates at budget nine. If enough are found, adjoin one, and
+from those nine anchors test extension to twenty-two at budget ten.
+At each call the bound $m\ge2b+3$ of Section~\ref{sec:extend} holds.
+New points of the larger set need not pass the replacement test
+unless known to be in $S$.
+
+\subsection{The purely finite part and residual axes}
+
+For $q=6$ in I the elementary triple test applies immediately.
+The 1,827 components give 15 fourteen-point records with no further
+point at budget nine. The 37 families, by Section~\ref{sec:sieve}
+with seven required additions and two new colours, give no generic
+extension and 1,581 specialized components. These yield 304
+fourteen-point records, each with at most four further candidates.
+This excludes all six-colour seeds in I
+(\lab{extend14.py}, \lab{curves14.py}).
+
+For the other cases take as determined points those given by three
+old spokes, circumcentres, and intersections of two different
+bisectors. Every remaining point has at most two old spokes and each
+new colour occurs at most twice. Hence at least $5-b$ repeated new
+pairs occur. If present, all their bisectors coincide. Call the full
+set of anchor pairs reflected by this axis $G$. The pairs are disjoint,
+so $|G|\le3$. The axis has capacity at most $2-u$ with $u$ old points
+already on it. Summing capacities can only overcount.
+
+When $|G|=5-b>0$ there must be exactly two old spokes on unmatched
+anchors. Try their two colours and intersect their difference line
+\eqref{eq:line} with the axis. Independent lines give another
+determined point. We may check one prescribed old distance immediately,
+or retain the larger list until the full spoke test.
+In the coincident case the segment of the two old anchors need only be
+parallel to the mirrored segments. It need not be a mirror pair.
+A weaker test may count the entire capacity whenever these directions
+are parallel, or count the axis without using the difference line.
+All remaining points with an old spoke are found by intersecting the
+axis with the corresponding circle. It suffices to try one representative
+of each mirror pair and every unmatched anchor. With $b=5$ two old
+spokes may occur without a repeated pair, in which case use their
+difference line and either of the circles.
+
+If $a$ is the resulting sum of capacities, at least $|S|-7-a$ of the
+determined points must coexist. When all added points are determined
+we can enumerate the entire extension. Otherwise it suffices to try one
+undetermined point if the resulting eight-point set is eligible for the
+triple test. In particular at $b=3$ an undetermined point has at
+least five new spokes, uses all three new colours, and has an old
+spoke since $7>2b$. At $b=4,5$, after testing the determined points
+and points with old spokes there can remain old-only points and points
+with no old spoke. The latter need at least $7-b$ mirror pairs.
+
+The following are the fixed-table searches.
+\begin{itemize}
+\item In I at $q=5$, of 114 components only indices
+$1261,2021,2214,3394,3895,4004$ require the residual-axis test.
+None permits the two nested sizes. At $q=4$ the tests for a point
+having both old and new spokes exclude all such additions. They
+also exclude determined additions using only new colours.
+See \lab{small14.py} and \lab{line_extension.py}.
+\item In II at $q=6$ the code \lab{fixed.py} uses the weaker capacity
+test, counting every axis with at least two mirror pairs. The first
+triangle area test rejects 196 of the 1,827 components, 281 proceed
+to axis tests, and 5,445 axis positions pass to the extension step.
+No counterexample results.
+\item In II at $q=4,5$ there are 120 components, 109 passing the
+first triangle area test, and 68 reaching the full extension checks.
+There are 5,675 calls on eight-point tables and 405 on nine-point
+tables. The only remaining possibilities are the old-only and
+no-old-spoke cases described below. See \lab{small.py}.
+\end{itemize}
+
+\subsection{Axes in one-parameter families}\label{sec:axes}
+
+For the eight five-colour families in I, and the 37 six-colour and
+eight five-colour families in II, use
+Section~\ref{sec:sieve} on the determined points. We specify the
+additional exceptional sets and the lower bound on the number of
+determined points required.
+
+Write a line \eqref{eq:line} as a triple of polynomial coefficients.
+For coincident lines all three two-row minors of the two triples must
+vanish. If they do not all vanish identically save the roots of the
+gcd of all nonzero minors as unconditional exceptions. In II compare
+all distinct bisector groups and also the shifted difference lines
+for groups of the minimum size $5-b$. In I with $q=5$, bound the
+number of triple-pair axes directly by all pairings of six anchors
+whose simultaneous swaps preserve the six-point pattern. Count each
+with capacity two less the number of fixed old points on the axis.
+For two-pair axes use the coincidence test on both bisectors and
+the shifted old difference line, saving all exceptional roots. If
+the two unmatched old spokes are equal they give a third mirror
+pair, already counted. At the other parameters this supplies a
+uniform capacity bound. In particular a shifted line has not been
+mistaken for a bisector.
+
+For a determined point with two line constraints, solve by determinants
+using their squared determinant as denominator for the spokes. A zero
+determinant either gives no solution or makes the lines coincide,
+as accounted for above. In case II, for a finite root set prefer a
+triple of old spokes, then an equal triple, then the first two
+distinct axes, then the minimum group and its two old spokes.
+Otherwise count the point against the residual capacity.
+In case I we allow repeated descriptions in upper bounds.
+A generic point violating the replacement test
+can be removed after saving every root at which its colour partition
+could change.
+
+For I at $q=5$ the following numbers are the capacity bound, the number
+of usable generic descriptions and the number of special components
+sent for a fixed-table check in \lab{five14.py}.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Index&1&104&583&693&750&1672&3702&3746\\
+\midrule
+Capacity&3&1&2&0&0&0&2&0\\
+Generic points&15&8&9&13&7&7&6&6\\
+Components&88&98&103&257&58&59&61&148\\
+\bottomrule
+\end{tabular}
+\end{center}
+No generic combination of $7-a$ points survives. The residual-axis
+checks in family 1 produce 252 fourteen-point records, with only
+two further candidates each. The other cases fail the required
+capacity or extension test.
+
+\paragraph{A common-set improvement for II.}
+In family 4608 at $q=6$, an undetermined point on a three-pair axis
+has four groups of equal spokes. Exactly one group is old, since two
+old groups would account for at least three old spokes. In five-colour
+families at $b=4$, an undetermined point on a one-pair axis has two
+old spokes, leaving four new groups. In either situation the new groups
+use all $b$ available new colours. Two such points must therefore
+have the same power sums of their new colour values.
+
+On an axis write the old-spoke equation as $Ay^2+By+C=0$ in a
+linear coordinate $y$. Reducing powers of $y$, any one of the first
+$b$ power sums is $(s+wy)/h$, with polynomial coefficients in the
+family parameter. Include as unconditional exceptions the zeros of
+the leading coefficient and of the parametrization denominators.
+Each power sum $z$ satisfies
+\[
+ Ah^2z^2+(Bw-2As)hz+As^2-Bsw+Cw^2=0 .
+\]
+Thus for each pair of assignments the corresponding two quadratics
+in $z$ must have zero resultant for each power. For distinct points
+with identical assignments on the same axis each $w$ must vanish.
+Take the gcd of all nonzero necessary polynomials, recording the roots
+as exceptions. Outside them allow a pair of positions only if some
+assignments passed identically. Allocate $2-u$ slots per axis and
+enumerate pairwise compatible subsets of slots to bound the number
+of points. Axes not subjected to this test retain their full capacity.
+This is implemented by \lab{moments.py} and \lab{five_axes.py}.
+
+For 4608 the capacity falls from eight to four. For five-colour
+families the counts are
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Index&1&104&583&693&750&1672&3702&3746\\
+\midrule
+Before the power sums&3&6&7&4&8&8&9&6\\
+After the power sums&3&4&5&4&2&2&5&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+We now need $9-a$ determined points in II. Only 551 at $q=6$ and
+583 at $q=5$ admit generic combinations, five and one respectively.
+All give eleven points already using nine colours. Try every one of
+the $9^3$ triples of spokes to the first three anchors. For each other
+spoke require the product of its differences from the old colours to
+vanish, keeping all exceptional roots and all colour collisions.
+At most one generic addition occurs, insufficient for sixteen.
+For finite parameters recover all required candidates, test
+coexistence, then use the triple test on the resulting set or
+restart the entire fixed-table test. In family 4408 the 1,106
+eleven-point checks go directly to twenty-two at budget ten since
+$11\ge2(10-6)+3$. For the five-colour families there are 10,897
+finite root groups and 61 calls to the full fixed-table procedure.
+No unresolved case remains. See \lab{six_families.py} and
+\lab{five_families.py}.
+
+\subsection{Finishing the small-colour cases}\label{sec:polygons}
+
+\paragraph{Three colours.}
+Pattern 758 is a regular heptagon, verified by the recurrence in
+Section~\ref{sec:twelve}. No old-only point can be added, and
+$s=1,2,3,4$ is excluded exactly as for twelve points. A repeated
+spoke would put the point on a symmetry axis, giving at most four
+distinct spokes. Thus all seven spokes differ. For $s=5$ there are
+two old spokes, and the two-circle tests in I and II exclude this
+case.
+
+It remains in II to consider nine points all using six identical
+new colours and one old colour each. Take the heptagon radius one.
+For an added point put $R=|x|^2$ and $T=1+R$. The vertex sum is zero
+and the matrix of second moments is $(7/2)I$, giving
+\[
+ \sum d_j=7T,\qquad \sum d_j^2=7(T^2+2R).
+\]
+Different old colours $a,b$ for two points give
+$T-T'=(a-b)/7$ and $T+T'+2=a+b$, fixing a radius. If all use the
+same old colour then all radii agree. Rotating their old anchors to
+$p_0$ gives at most two positions by circle intersection. Two of
+the nine points therefore differ by a nontrivial heptagon rotation,
+and their mutual squared distance $R\ell$, $\ell\in L$, is either
+old or one of the seven spokes of the first point.
+
+With $a_j=2\cos(2\pi j/7)$, write $x=u p_0+v p_1$ relative to the
+centre. The old spoke $d_0=a$ gives
+\[
+ R=a-1+2u+a_1v,\qquad d_j=1+R-a_j u-a_{j-1}v .
+\]
+Both the fixed-radius and the $R\ell$ conditions now give nontrivial
+linear equations, checked explicitly over $a_1^3+a_1^2-2a_1-1=0$.
+Intersect with $R=u^2+v^2+a_1uv$. The 69 extension calls in
+\lab{heptagon.py} exclude all the resulting choices.
+
+\paragraph{No old spoke.}
+Let $e$ count old-only candidates and $a$ the total capacity of axes
+with at least $7-b$ mirror pairs. For $q=4$ in I and $q=4,5$ in II
+only the following cases can have $e+a\ge |S|-7$.
+Adjoining all $e$ old-only points gives the indicated full regular
+polygon, by exact circle and recurrence checks in \lab{octagon.py}
+and \lab{audit_small.py}.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Index&$q$&$e$&$a$ in I&$a$ in II&Polygon order\\
+\midrule
+1261&5&3&--&6&10\\
+4004&5&4&--&5&11\\
+363&4&1&9&9&8\\
+761, 880&4&2&5&11&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first two rows in II and the last row in I every old-only
+candidate is necessary. Each seven-subset of the completed polygon
+retains all old colours, since it intersects all its translates in
+the cyclic group. A point previously using only new colours cannot
+have an old spoke to a restored vertex. Otherwise reselect seven
+polygon vertices including that vertex and an original one. This
+gives a mixture of old and new spokes, excluded for every such seed
+by the preceding searches. But then at most four new distances are
+available to the whole polygon. A noncentral point sees at least five
+and the centre could not have supplied the original four new values.
+
+For 363, $K$ is an octagon missing one vertex. Its four edge-bisector
+axes have two slots each. The vertex axes have only one free slot
+between them, also used if the old-only point is restored. Thus at
+least six added points in I and eight in II lie on the edge axes.
+At radius $r>0$ their new colours are
+\[
+ M(r)=\{1+r^2-rz:z=h,c,-c,-h\},
+ \qquad h=2\cos(\pi/8),\quad c=h^3-3h.
+\]
+Here $L=\{2-(h^2-2),2,2+(h^2-2),4\}$. In I all $M(r)$ agree, so
+their sums determine $r$. In II any two four-sets in the five available
+colours share at least three values. The four three-term subsequences
+of $(h,c,-c,-h)$, each normalized by subtracting its first entry and
+dividing by the difference of its second and first entries, are
+distinct. Hence matching three values forces the same indices and
+then the same radius. These distinct new points occupy more than
+half the vertices of a rotated octagon and realize all chords $r^2 L$.
+In I all four of these values and in II at least three must belong
+to $L\cup M(r)$.
+
+For the last row in II, use the axes of the original regular nonagon,
+signing $r$ towards the vertex on an axis. The full set of spokes is
+\[
+ M(r)=\{1+r^2-rz_j:0\le j\le4\},\qquad z_j=2\cos(2\pi j/9).
+\]
+Deleting two vertices loses one group on each of the axes through
+the missing vertices and on the axis exchanging them. These three
+axes have total capacity $2+2+1=5$. At least seven new-only points
+are needed, so one sees all five values. The other points see four
+or five of those values. The ten four-term subsequences of the
+$z_j$ allowing either order have distinct normalizations as above.
+Thus the signed radius is common. At least seven points of the
+scaled nonagon realize all chords, so $r^2L\subseteq L\cup M(r)$.
+
+All these short checks are exact. In \lab{octagon.py} and
+\lab{regular.py} work modulo $h^4-4h^2+2$ or $z_1^3-3z_1+1$.
+For each possible equality $r^2\ell=x$ or
+$r^2\ell=1+r^2-rz$, $\ell,x\in L$, take both roots by
+Section~\ref{sec:extend}, and check the required number of chord
+matches. In I at the octagon it suffices to use $\ell=4$.
+Only $r^2=1$ remains, with $r=-1$ in the nonagon case.
+The 560 thirteen-subsets of a $16$-gon all contain seven vertices in
+arithmetic progression with odd step modulo 16, giving six distances.
+In II the eight choices of seven original and eight shifted octagon
+vertices and all 153 sixteen-subsets of an $18$-gon contain a seven-set
+with five or six distances. This is checked by forming
+$\{\min((i-j)\bmod m,(j-i)\bmod m): i<j\}$ for each seven-subset
+of indices. In every case the chosen value $q=4$ was not maximal.
+This proves Proposition~\ref{prop:seeded}.
+
+\section{Arithmetic for regular orbits}\label{sec:orbit}
+
+We record two elementary tests for an extra point when a rank array
+contains regular polygons. A cyclic shift preserving the whole
+distance table acts by an orientation-preserving isometry of finite
+order. Unless it is the identity it is a rotation about a point inside
+the convex hull, the centroid of each nontrivial orbit. The cyclic
+order of vertices determines the angle of rotation.
+
+Represent the coordinates of a site by a pair $(Z/W,Y/W)$, interpreted
+as the complex coordinate and its conjugate. A squared distance times
+$W^2$ is the product of the respective numerator differences.
+Allowing the conjugate variables to be formal enlarges the search.
+The quantities $Z,Y,W$ and the known scaled labels $U_j$ will be
+univariate polynomials over a cyclotomic field.
+For simultaneous requirements take the gcd of the equations, for
+alternatives keep all branches. Zero as a gcd represents no condition,
+a nonzero constant represents an empty root set. From any nonzero gcd
+remove all factors common to $W$, the $U_i$ and their pairwise
+differences, repeating to coprimality. Further exclusions, when
+used, are specified below. Pseudo-division by a polynomial of
+nonzero leading coefficient changes remainders only by nonzero field
+factors. The routines use coefficient vectors modulo a cyclotomic
+polynomial, so a zero coefficient is recognized exactly.
+
+\paragraph{Three spokes.}
+Assume a full orbit $\{\rho^j\}$ on the unit circle with $\rho$
+a primitive $h$th root of unity. At $1,\rho^l,\rho^{-l}$, three
+distinct anchors, assign scaled spokes $u,v,t$. Put
+\[
+ \alpha=1-\rho^{-l},\quad\beta=1-\rho^l,\quad
+ \Delta=\alpha^2-\beta^2,\qquad
+ A=\alpha(v-u)-\beta(t-u),\quad B=\alpha(t-u)-\beta(v-u).
+\]
+For the extra point $p$ subtraction gives
+$A=\Delta W^2p$, $B=\Delta W^2\bar p$,
+$E=\Delta(u-W^2)+A+B=\Delta W^2 p\bar p$. Hence
+\begin{equation}\label{eq:orbit}
+ AB=\Delta W^2 E,\qquad
+ \Delta W ZY+WE-AY-BZ=\Delta W U_i
+\end{equation}
+for some label $i$ at every remaining target. The expression on the left
+of the second equation is a squared spoke times $\Delta W^3$. With room
+for extra colours it may also equal a previously stored new expression
+or be recorded as a new expression if the budget permits. To exclude
+only noncentral points remove roots of $E$ and, if only off-circle
+points are needed, roots of $E-\Delta W^2$ too.
+
+\paragraph{A full orbit of spokes.}
+Assign labels $f_j$ for $j=0,\ldots,h-1$ to the entire orbit $\rho^j$.
+Put
+\[
+ T_b=\sum_{j=0}^{h-1}\rho^{bj}U_{f_j},\qquad
+ E=T_0-hW^2,\quad A=-T_1,\quad B=-T_{h-1}.
+\]
+Expansion of $|p-\rho^j|^2$ gives $T_b=0$ for $2\le b\le h-2$,
+$A=hW^2p$, $B=hW^2\bar p$ and $E=hW^2p\bar p$.
+Consequently \eqref{eq:orbit} holds with $h$ in place of $\Delta$.
+Simultaneous rotation of the original configuration permits taking
+one representative per cyclic sequence of labels.
+
+\section{The orders twenty and twenty-one}\label{sec:twenty}
+
+Let $P$ be of type $(20,9)$. The cover bound gives a set $S$ of
+type $(14,8)$, with $\mathcal H(S)$ by Proposition~\ref{prop:seeded}.
+If $S$ has thirteen concyclic points, the rich-circle result on $P$
+gives a contradiction, since $13>(4\cdot9+2)/3$.
+
+\subsection{Reducing fourteen points to ten}
+
+If $\tau(S)\le4$, taking the complement of a cover gives ten
+points with at most seven distances. Otherwise there are nine or ten
+diameter endpoints as in the $K=8,s=4$ row of Section~\ref{sec:fans}.
+The marked ten-point arrays already give the desired set if they have
+only seven colours. With eight colours their angle difference set has
+size 16 or 17 and \eqref{eq:kneser} forces a subgroup. Any noncentral
+off-circle point of $S$ sees repeated distances and reuses at least five
+chords. The coprime bounds 3 and 2 in Section~\ref{sec:reuse} exclude
+this. Hence $S$ has at least thirteen concyclic points.
+
+There are two unmarked arrays at each size. Up to reversal the periods
+of their ranks $R(i,i+j)$, by increasing step $j$, are
+\[
+\begin{array}{c|ccccc}
+ 9&123&354&675&8&\\
+ 10&12&34&56&78&8 .
+\end{array}
+\]
+Each uses all eight colours.
+
+For the nine-array let $\rho=\exp(2\pi i/3)$, and normalize the
+three orbits, in order, to $A_j=\rho^j,B_j=z\rho^j,C_j=-x\rho^{j-1}$.
+Indeed $|A_0-C_0|=|A_1-C_0|$ by rank 3, and $C_0$ is angularly
+between $A_0,A_1$, so $x>0$. With
+$z=X+(\rho-\rho^{-1})Y$ the diameter and rank 5 give
+\[
+ |z+x|^2=|z-\rho^{-1}|^2=(1+x)^2,\qquad |z-\rho|^2=3x^2 .
+\]
+Subtract to obtain
+\[
+ (2-4x)X=4x^2-2x-3,\qquad 6Y=-2x^2+2x+1 .
+\]
+The first equation excludes $x=1/2$. Use $W=6(2-4x)$ and retain the
+original equations. The resulting initial polynomial is
+$-4-6x-6x^2+10x^3+3x^4+12x^5-4x^6$.
+
+For the ten-array use two pentagons $\rho^j,z\rho^j$ with
+$\rho=\exp(2\pi i/5)$, scaling the larger to radius one. Its
+diagonal and a cross diameter have rank 8. Relabel the second orbit
+so $|z-1|^2=D=2-\rho^2-\rho^{-2}$. Use
+$z=1+x,\bar z=1+D/x,W=x$. The four internal colours and four
+cross colours besides the matched diameter give eight labels.
+Use the full-orbit test in \lab{orbit_extension.py} with all
+$8^h$ assignments. The counts are
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+Size&Cyclic words&After norm&After exclusions&Remaining targets in order\\
+\midrule
+9&176&3&3&$2,2,1,0$\\
+10&6,560&6,560&8&$1,1,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus neither unmarked model can accept even one extra point.
+We have proved existence of a set $T\subset S$ of type $(10,7)$.
+
+\subsection{Excluding a circular ten-set}
+
+As $\mathcal H(T)$ holds, there are exactly seven colours.
+If $T$ is circular, its angle difference set has size 14 or 15.
+By \eqref{eq:kneser} it is a subgroup or $T$ consists of two
+regular pentagons. In the subgroup cases an off-circle noncentral
+point of $S$ would reuse at least four chord lengths, exceeding the
+bounds 3 and 2. For two pentagons use $\rho^j,x\rho^j$ with $|x|=1$,
+$W=x$ and second-orbit numerators $(x^2\rho^j,\rho^{-j})$.
+There are two internal and five cross colours. If the extra point
+uses a new colour, choose the first orbit to be one on which it occurs.
+Otherwise restrict both orbits to the original seven.
+
+In the full-orbit test let $J$ be the set of first-orbit positions of
+the new colour. Omit constant assignments, which require the centre.
+When $J$ is nonempty the equation $T_2=0$ determines the unknown
+scaled colour $U_8$ by
+\[
+ C U_8=-\sum_{j\notin J}\rho^{2j} U_{f_j},\qquad
+ C=\sum_{j\in J}\rho^{2j}\ne0.
+\]
+The nonvanishing follows from the minimal polynomial
+$1+X+\cdots+X^4$ and $J$ being proper. Clear $C$ throughout, with
+$C=1$ if $J$ is empty. The code \lab{pentagon_pair.py} starts with
+6,552 nonconstant cyclic words, retains 1,525 after linear tests,
+143 after the norm and 100 after the nondegeneracy, noncentral and
+off-circle tests. The first second-orbit target removes every branch.
+In all cases only the centre can be off the original circle, giving
+the forbidden thirteen concyclic points in $S$. In particular $T$
+cannot be circular.
+
+\subsection{The ten-set without a seed}
+
+Every colour of $T$ has cover number at least four.
+Use five disjoint diameters if possible, else four if possible,
+else a bare seven-cycle. A nine-cycle is also covered by the
+nine-endpoint test. The rank bound is seven and every seven-set
+must contain every colour. Use dihedral symmetry and
+Sections~\ref{sec:cubic}--\ref{sec:finite}. Any fixed table can
+be tested directly at the final budget nine by Section~\ref{sec:extend}.
+The outputs of \lab{check_endpoints.py} are summarized here.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Endpoints&Arrays&Orbits&Finite checks&Linear exclusions&Unresolved\\
+\midrule
+7&77&32&18&0&14\\
+8&332&85&19&54&12\\
+9&0&0&0&0&0\\
+10&66&10&9&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+After forgetting rank order and again taking dihedral representatives
+the last column gives three, five, zero and one patterns. The
+ten-endpoint case is marked. For the other eight the representatives
+below use colours numbered by first appearance, from 1.
+\begin{center}
+\begin{tabular}{rcl@{\qquad}r}
+\toprule
+Size&Marked&Word&Orbits\\
+\midrule
+7&no&\lab{123321453364633763454}&5\\
+7&no&\lab{123321423356733673624}&5\\
+7&no&\lab{123321143356233723641}&4\\
+8&yes&\lab{1234351153432653471274123156}&4\\
+8&no&\lab{1234215512432567475234627565}&1\\
+8&no&\lab{1233214456336412337163456417}&4\\
+8&yes&\lab{1234215512432613475274123516}&2\\
+8&yes&\lab{1234356573425657431534673521}&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Choose a further point of $T$, off the circle if the endpoints are
+marked. All spokes have one of the seven original colours. In the
+seven-cycle case it is isolated in the diameter graph and cannot use
+the diameter colour. Assign the first three spokes, then one at a
+time. Reject third witnesses or a triple determining an old point.
+If $F$ is the matrix of new cubic minor rows on the assigned endpoints
+and the extra point, replace $N$ by a basis of $N\ker(FN)$ and
+saturate. Whenever a finite calculation becomes possible, recompute
+all possible extra points from that fixed endpoint table, even those
+not matching this prefix. For a marked pattern prune a branch if
+$a=Ue+Vf$ in \eqref{eq:three} holds identically after clearing $H$
+on the current cubic space. This is the equation of its circle.
+
+Only the two unmarked eight-point patterns leave unresolved full
+spoke words. In their displayed order the first gives
+\lab{33215512}, \lab{55627726} and the second gives \lab{47163365}.
+The seven-sets of indices
+$\{0,1,2,3,4,6,8\}$, $\{0,1,2,4,5,7,8\}$ and
+$\{0,1,3,4,6,7,8\}$, respectively, have six colours by inspection.
+This violates $\mathcal H(T)$, proving the theorem at orders twenty
+and twenty-one.
+
+\section{Twenty-two points and two diameter reductions}\label{sec:twentytwo}
+
+Assume for the rest of the proof that $P$ has type $(22,10)$.
+Fifteen concyclic points are impossible by the rich-circle theorem.
+
+\subsection{A sixteen-point subset}\label{sec:m14}
+
+Suppose $\tau(P)\ge7$ and take the thirteen- or fourteen-vertex
+diameter polygon. The last row of Section~\ref{sec:fans} imposes no
+seven-subset test. All thirteen-vertex tables force a circle. The
+equal cycle edges then advance by the same angle, since reversal
+would retrace an edge, and the cycle is a regular $13$-gon. A
+noncentral off-circle point would reuse at least $7-10+6=3$
+chord lengths, contradicting the coprime bound 2. Thus at least
+21 points of $P$ would be circular.
+
+Among fourteen-vertex tables 11,989 force a circle. Its angle set
+satisfies $|B-B|\le21$. By \eqref{eq:kneser} either $B-B$ is a
+subgroup of order $14\le h\le21$ or $B$ is the union of two regular
+heptagons. In the subgroup case at least $\floor{h/2}-3$ reuses
+are required. For odd $h$ take $b=2$ in Section~\ref{sec:reuse},
+for even $h$ take $b=3$ except $b=5$ at $h=18$. All are too small.
+
+In each of the remaining 72 arrays the sides are equal and step-two
+lengths alternate between two distinct values. Interior angles
+therefore alternate by the cosine law. The turning angles of any
+successive pair sum to $2\pi/7$, so a shift by two vertices gives
+a rotation by this angle. Its orbits are concentric regular heptagons
+of distinct radii. Equal successive sides give equal cosines of the
+alternating angular gaps. The gaps sum to $2\pi/7$, hence each is
+$\pi/7$. Scale the larger radius to one. Eight arrays use ten colours.
+The other 64 use nine and the larger step-six chord is a diameter.
+It equals both $2\cos(\pi/14)$ and $1+r$, so the smaller radius
+$r$ is $u=2\cos(\pi/14)-1$.
+
+In all three remaining models take the first orbit $\rho^j$ with
+$\rho=\exp(2\pi i/7)$ and apply \eqref{eq:orbit} at $l=1$.
+The second orbit and labels in \lab{heptagon_pair.py} are as follows.
+\begin{center}
+\begin{tabular}{lcll}
+\toprule
+Model&$W$&Second pair $(Z,Y)$&Label sources\\
+\midrule
+Circular&$x$&$(x^2\rho^j,\rho^{-j})$&3 internal, 7 cross\\
+Alternating&1&$(-x\rho^j,-x\rho^{-j})$&6 internal, 4 cross\\
+Fixed ratio&1&$(-u\rho^j,-u\rho^{-j})$&9 known, 1 free $x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the circular case $|x|=1$. If the extra label in the last case
+is unused it can be any other nonzero value. The fixed ratio belongs
+to the field of $\zeta_{28}$, with $\rho=\zeta_{28}^4$ and
+$u=\zeta_{28}+\zeta_{28}^{-1}-1$. The other cases use $\Q(\rho)$.
+For the circular case exclude only noncentral points off the circle.
+Starting with $10^3$ assignments each, the counts after the norm
+and then after the indicated targets are
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Model&Norm&Off circle and centre&Successive targets\\
+\midrule
+Circular&921&896&$20,12,8,4,0$\\
+Alternating&907&--&$20,12,9,7,6,5,4,3,2,1,0$\\
+Fixed ratio&282&--&$12,10,8,7,6,5,4,3,2,1,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither noncircular model extends. All circular cases force at least
+21 points of $P$ onto the original circle. This proves $\tau(P)\le6$.
+Delete a cover and choose $S$ of type $(16,9)$. By
+Proposition~\ref{prop:seeded}, $\mathcal H(S)$ holds.
+
+\subsection{Six disjoint diameters or an eleven-cycle on sixteen points}
+
+For $\tau(S)\ge6$ the endpoint counts with $K=9,s=4$ give no
+eleven-cycle, and 304 matching arrays of which 301 force circularity.
+For twelve on a circle \eqref{eq:kneser} gives either a subgroup of
+order $14\le h\le19$ or two full hexagons. Here $q\ge7$ by
+$\mathcal H$. The subgroup case needs $\floor{h/2}-3$ reuses and
+is excluded as above. For the two hexagons apply the circular row of
+Section~\ref{sec:m14} with $\rho$ of order six and nine labels,
+three internal and six cross. The $729$ assignments leave 463 after
+the norm, 441 after excluding the centre and unit circle, then
+$50,22,15,8,0$ on successive targets. Thus $S$ would have at least
+fifteen concyclic points.
+
+The three unmarked arrays are cyclic variants with successive step
+periods
+\[
+ 1113,\quad2244,\quad3565,\quad6776,\quad8988,\quad9999 .
+\]
+Translation by four indices is a rotation of $120\ang$. Write
+$A,B,C,D$ for one block and add a subscript $j$ for its rotation by
+$120j\ang$. The radii of $A,D$ agree by the step-four ranks, as
+do those of $B,C$, which are larger. Normalize to $r,1$.
+Equality $AD=DA_1$ gives gaps of $60\ang$ on the smaller orbit pair.
+As $AB=CD$, the four arguments can be taken as
+$-30\ang,-t,t,30\ang$ in that order, with $0<t<30\ang$.
+The equalities $AB=BC$, $BC_1=BD_1$ and $AB_1=DA_2$ give
+\[
+\begin{aligned}
+ 1+r^2-2r\cos(30\ang-t)&=4\sin^2t,\\
+ 1+r^2+2r\cos(30\ang-t)&=4\sin^2(60\ang+t),\\
+ 1+r^2+2r\cos(30\ang+t)&=4r^2.
+\end{aligned}
+\]
+With $v=30\ang+t$ the first two imply
+$r^2=2\sin^2v$ and
+$r\cos(60\ang-v)=(\sqrt3/2)\sin(2v)$, hence
+$\tan v=(\sqrt6-1)/\sqrt3$.
+The third requires $5\tan^2v-2\sqrt2\tan v-1=0$, whose left side
+at this value is $(20-8\sqrt6)/3>0$. Therefore $\tau(S)\le5$.
+
+\subsection{Five disjoint diameters or a nine-cycle on sixteen points}
+
+If $\tau(S)=5$, use the row $K=9,s=5$.
+Delete gaps in the set of ranks, retaining order, and take the least
+upper-triangle word over the dihedral group. Index the distinct words
+from 0 in order of first encounter in \lab{dihedral.py}.
+The counts from \lab{check_nine.py} are
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Size&Arrays&Orbits&Marked&Zero cubic space&Finite&Other\\
+\midrule
+9&80&24&0&5&15&4\\
+10&3,122&120&105&10&3&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite test uses Sections~\ref{sec:cubic}--\ref{sec:extend}
+with the possibility of each ordered sign checked separately. The
+18 valid number-field components at size nine give zero further
+points. At size ten the three components give four further points
+each. All fall short of sixteen.
+
+\paragraph{Three equilateral orbits.}
+The other nine-arrays are numbered $19,20,21,23$. Each has nine
+colours and admits rotation by three indices. Centre the three
+equilateral triangles at zero. Denote by $X_j$ the vertices with
+indices $3j$, and by $s$ the squared side of this triangle.
+For a noncentral new point $p$ with spokes $a_0,a_1,a_2$ to $X_j$
+put $u=\sum a_j$. We have
+\[
+ \sum X_j=0,\quad\sum X_jX_j^\top=(s/2)I,\qquad
+ |p|^2=(u-s)/3,\qquad 2p\cdot X_j=u/3-a_j.
+\]
+Consequently
+\[
+ s(u-s)=\sum_j a_j^2-\sum_{i<j}a_i a_j .
+\]
+For a vertex $Y$ of a second triangle with squared side $t$ and
+spoke $d$ the same identities give
+\[
+ 3sd=s(u-s+t)+\sum_j(u-3a_j)|X_j-Y|^2 .
+\]
+In \lab{triad_lift.py} multiply each of these quadratic equations
+by every colour to obtain cubic rows. Try all unordered triples with
+repetition in the first equation, omitting the constant triple which
+only gives the centre. If unresolved, try all orders up to simultaneous
+cyclic rotation, then all nine colours at each successive vertex
+$1,4,7,2,5,8$. At any finite step recover the full old table and test
+all its extensions without a prefix restriction. All branches stop.
+The numbers reaching a valid finite component are $23,25,36,30$,
+respectively, each giving zero additional points.
+
+\paragraph{The marked ten-arrays.}
+Measure angles in turns. Introduce one short angle
+$0<\theta_1<\cdots<\theta_q\le1/2$ per rank. Each forward arc of
+one through four steps is short, for advancing once after reaching
+a semicircle would strictly decrease the chord, contrary to the fan
+bounds including step five. Write every arc as a sum of side angles.
+Require the total to be one and try the $2^5$ sign choices
+$\theta_j$ or $1-\theta_j$ for the five opposite chords.
+Rational elimination in \lab{angle_rank.py} leaves at most one free
+parameter in every consistent case. Intersect the closed linear
+inequalities and test the midpoint for all strict inequalities. On
+a nontrivial interval equality at the midpoint of a nonnegative
+affine function means identity. A singleton is tested as it stands.
+
+The isolated solutions are on regular polygons of orders
+$14,\ldots,20$, with counts $3,6,3,17,6,52,1$.
+A noncentral off-circle point needs at least $5-9+q$ reuses. For
+every one of these lists the least coprime bound in
+Section~\ref{sec:reuse}, or the refined bounds at 14 and 18,
+is strictly smaller. A positive-dimensional seven-colour solution
+(number 86) is two regular pentagons, treated below. The other
+twelve one-parameter solutions give seven distinct gap families
+with nine colours and five antipodal pairs.
+
+For the latter, \lab{circle9.py} expresses the angles as
+$(a+bt)/s$ with integers $a,b$, $s\in\{2,4,6\}$ and
+$0<t\le1/2$. Put $d=3$ for $s=6$ and $d=1$ otherwise. The substitution
+\[
+ e^{2\pi i t/s}=(1-dT^2+2i\sqrt d\,T)/(1+dT^2)
+\]
+omits only the unused value $-1$. Write the sites as
+$(C_j,\sqrt d\,B_j)/W$, with $W$ a power of $1+dT^2$,
+and the nine half-squared distances times $W$ as $L$.
+For spokes $a,b,c\in L$ in this convention to $0,5,1$, put
+\[
+ R=a+b-W,\qquad U=b-a,\qquad V=(a+b-2c)W-U C_1.
+\]
+The coordinates are $U/(2W),V/(2W\sqrt d\,B_1)$ and the squared
+norm is $R/W$. Thus
+\[
+ d B_1^2 U^2+V^2-4RWd B_1^2=0,\qquad
+ (a+b-2u)WB_1-U C_jB_1-V B_j=0
+\]
+for some $u\in L$ at each remaining vertex $j$.
+The gcd test of Section~\ref{sec:orbit} also removes the roots of
+$B_1,R,R-W$. All seven families give empty lists.
+
+\paragraph{Two pentagons with one parameter.}
+For 86 and the unmarked array 104 the sites are $\rho^j,z\rho^j$
+with $\rho$ of order five, as verified by their cyclic shifts.
+For 86 use $z=x,\bar z=1/x$.
+A noncentral point sees five different colours on at least one orbit,
+since otherwise its ray is a reflection axis of both and the orbits
+coincide or make a regular decagon, contrary to seven colours.
+Choose this orbit first. At most two new labels are available, so
+there are three distinct old spokes. For 104 use
+$z=1+x,\bar z=1+(2-\rho^2-\rho^{-2})/x$ as in the ten-array
+at budget eight. At most one new colour is available and it can
+occupy at most two positions of the first orbit for a noncentral
+point. Any three pentagon vertices are a rotated triple
+$1,\rho^l,\rho^{-l}$ with $l=1,2$.
+Apply \eqref{eq:orbit} with $W=x$, excluding only off-circle
+noncentral additions in 86 and noncentral additions in 104.
+The two searches in \lab{pentagon9.py} use 420 and 1,008 assignments
+respectively, with no surviving branch. In 104 at most the one centre
+could be added. All marked cases force at least fifteen points of
+$S$ onto their circle.
+
+\paragraph{Two pentagons with two parameters.}
+The last unmarked array 103 also has sites $\rho^j,z\rho^j$.
+Let $x=z,y=\bar z,H=xy$. Its nine colours are linear forms in
+$(1,x,y,H)$ over $\Q(\rho)$, for example
+$1+H-\rho^j x-\rho^{-j}y$. The program \lab{double5.py} checks
+each form against the table. The cross colours have zero-based
+indices $0,1,4,5,8$.
+
+For a noncentral point and one pentagon, vary the viewing direction
+from a vertex ray to the next edge-bisector ray. If five different
+colours in order are $a<b<c<d<e$, their circular order is
+$a,b,d,e,c$ up to shift and reversal. With three colours $a<b<c$
+the order is $a,b,c,c,b$ or $a,a,b,c,b$. These are the orders of
+the corresponding cosines on that angular interval.
+Hence each pentagon has $\binom95+2\binom93=294$ possible sequences,
+allowing independent choices of origin and direction on the two.
+Write $F_j=\sum_{u=0}^4 f_u\rho^{ju}$ and
+$G_j=\sum_{u=0}^4 g_u\rho^{ju}$ for the colour sequences $f,g$.
+Expansion gives the necessary equations
+\begin{align*}
+ F_{\pm2}&=G_{\pm2}=0,\qquad F_0-G_0=5(1-H),\\
+ F_1F_{-1}&=5(F_0-5),\qquad G_1G_{-1}=5H(G_0-5H).
+\end{align*}
+The first line is linear in the four homogeneous coordinates.
+Rank four modulo 101 with $\rho\mapsto2^{20}$ certifies rank four
+in characteristic zero. When a sequence uses all five cross labels,
+its sum forces the new point to have the radius of the other orbit.
+If that orbit has a unique nearest vertex and a duplicated farthest
+distance the direction is a vertex ray, giving coincidence.
+
+On the remaining pairs \lab{penta_lift.py} performs exact elimination.
+Rank three gives one affine candidate, rank two gives a line, on
+which the remaining equations are univariate. At rank one the
+linear relations imply $H=1$, impossible for nine labels. Counts
+by first exclusion are
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Full modular rank&48,438&Old vertex&168\\
+Inconsistent affine chart&4,553&$xy\ne H$&28,341\\
+First product&1,140&Second product&72\\
+Degenerate radius or labels&3,723&Equal radii&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+They sum to $294^2$. No phase compatibility test is required.
+Thus no case of $\tau(S)=5$ survives. Delete a cover of size at
+most four to obtain $T\subset S$ of type $(12,8)$.
+
+\section{Reducing twelve points with eight distances to nine}\label{sec:t12}
+
+Here $T\subset S\subset P$ have respective types $(12,8),(16,9)$
+and $(22,10)$ and $\mathcal H(S)$ holds. Suppose $\tau(T)\ge4$.
+Choose a matching on eight vertices if there is one, and otherwise
+the seven-cycle from the diameter selection lemma. Denote the chosen
+endpoints by $E$ and put $n=|E|$. For the seven-cycle all vertices
+of $T\setminus E$ are isolated in the diameter graph.
+
+\subsection{Endpoint patterns and an additional rank condition}
+
+Use the $K=8$, $s=5$ rows of Section~\ref{sec:fans}. Take cyclic
+relabelings and reversals, renumber the colours in order of first
+appearance, and choose the smallest word. Forgetting the rest of the
+rank order merely relaxes the test. We still know which colour represents
+the diameter, from the step-$\floor{n/2}$ edges. In \lab{make_ends.py},
+\lab{build_filter.py} and \lab{rank_ends.py}, the enlarged C filter
+of Section~\ref{sec:kernel} first handles up to 630 rows and 165
+columns. We use all minors with saturation on the retained patterns.
+The last three columns below partition the patterns passing the C test.
+In the finite column we include nonempty finite lists passing the first
+tests, including nondegeneracy and the separate sign tests for the
+first triangle and the differences from the diameter. The excluded
+column counts empty lists or zero spaces.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$&raw&seven colours&eight colours&excluded&finite&unresolved\\
+\midrule
+7&624&21&21&0&21&17\\
+8&7,793&77&1,476&13&238&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the C test keeps 38 and 273 words, respectively. For a finite
+list go directly to $(16,9)$ and then $(22,10)$ by extension. The
+first step has at most two new colours and at least seven anchors.
+No chain survives.
+
+For an unresolved pattern keep the cubic space of
+Section~\ref{sec:cubic}. Here is an additional necessary restriction
+implemented in \lab{projection.py}. Take a nonzero vector $g$ which
+is a difference of two points, a point minus the midpoint of two
+others, or the difference of midpoints of two opposite sides of a
+convex quadrilateral in cyclic order. These vectors are nonzero by
+distinctness, noncollinearity and strict convexity, respectively. Use
+the last kind only when convex order is known. Put $v_i=p_i-p_0$.
+Find a basis of rational vectors $\lambda$ such that
+\[
+ x_0^2 g\cdot\sum_i\lambda_i v_i
+\]
+vanishes as a cubic on every column of $N$, using twice the Gram
+entries to compute the dot product. For a realization the vectors
+$\sum_i\lambda_i v_i$ must all lie in the same line perpendicular to
+$g$ through the origin. Their dot products with the $v_j$ thus form
+a matrix of rank at most one. Each two-row, two-column minor times
+any colour gives a further necessary cubic. Intersect with these
+kernels, saturate and repeat when the dimension decreases.
+
+\subsection{Spoke words and partial rank tests}\label{sec:tight}
+
+Write $s_i=|p-p_i|^2$ for the spokes from a point in $T\setminus E$.
+With $q$ old colours, enumerate every assignment of $q$ colours,
+and if $q=7$ also those using one additional colour $u$. For the
+seven-cycle forbid the diameter among these spokes. For each prefix
+check the witness bound and $\mathcal H$ wherever all required
+distances have been assigned. If $u$ is added, allow separate blocks
+for $M_3$, $uM_2$, $u^2M_1$ and $u^3$ in the enlarged cubic space.
+The first uses the old $N$, the next two use its rows for $x_0M_2$
+and $x_0^2 M_1$, and the last is unrestricted. Independent coefficients
+for the blocks suffice since $x_0\ne0$. The new colour occurs only
+in the new row and column of the Gram matrix. Thus no required minor
+in this partial test contains $u^3$, which can be omitted until the
+full saturation.
+
+To specify the new rows in \lab{tight_spokes.c}, set
+$t_i=s_0+D_{0i}-s_i$ and denote the old two-row minors by $M_{ij,ab}$.
+The one-sided and two-sided new determinants, up to transpose, are
+\begin{align*}
+ &t_a M_{ij,bc}-t_b M_{ij,ac}+t_c M_{ij,ab},\\
+ &2s_0M_{ij,ab}-t_i t_a G_{jb}+t_j t_a G_{ib}
+      +t_i t_b G_{ja}-t_j t_b G_{ia}.
+\end{align*}
+Use only known entries and substitute the allowed cubic space. Select
+independent rows modulo $p=1\,000\,003$, checking all nonzero inverses
+by multiplication. The selected integer rows $R$ have rational rank
+equal to their number. Full column rank excludes a prefix. For at most
+18 free columns, attempt the kernel check of Section~\ref{sec:kernel}
+on $R$ alone. If it succeeds, exclude a forced zero monomial or
+coinciding colours. A stronger test (\lab{strong.h}) also checks
+products of a colour difference with a quadratic monomial and products
+of a triangle area squared with a colour. Both tests omit the unused
+$u^3$ row. On failure to reconstruct retain the prefix.
+
+For clarity, the integer bounds here and in the six-point variant
+below are as follows. The basis entries are checked to be at most
+$2^{19}$ in absolute value, the reconstructed kernel entries at most
+$2^{25}$. The sum of absolute coefficients for each determinant is at
+most $6\cdot3^3=162$ here and $6\cdot4^3=384$ below. Adding $100p$
+or $300p$, respectively, to each substituted entry makes it positive
+and within signed 32-bit range. The modular accumulations use at most
+165 products below $p^2$. The exact dot products in both programs
+are bounded by $165\cdot384\cdot2^{19}\cdot2^{25}<2^{61}$ in absolute
+value. The tests of nonzero products use at most nine signed monomial
+terms after mapping a verified kernel vector back to monomials, again
+within signed 64-bit range.
+
+\subsection{Completion counts}
+
+In the continuations here and in Section~\ref{sec:nine}, after imposing
+the new minors, we first use a short saturation. Take a checked left
+kernel of $Y_0$ from Section~\ref{sec:finite}, multiply it by each
+$Y_j$, and intersect the resulting kernels. Repeat while the dimension
+decreases. Full saturation with the triangle tests is needed only when
+$Y_0$ still lacks full column rank or the first finite-list test fails.
+On such a failure, repeat the finite-list test after full saturation.
+Even the space before full saturation contains every possible cubic
+vector, so it suffices for the later intersections of unresolved spaces.
+
+At fixed colour values each distinct prefix of three spokes gives
+at most one point by \eqref{eq:three}. Hence fewer than $12-n$ such
+prefixes excludes the pattern. When a colour budget leaves at least 50
+words we may repeat with the stronger test before applying this bound.
+The programs \lab{run_tight.py} and \lab{continue_ends.py} obtain
+the counts below. For each word requiring full analysis we reconstruct
+all new cubic rows independently, include $u^3$ where applicable,
+and use the saturation and finite-list procedure just specified.
+For each valid component extend the enlarged table successively to
+$(12,8),(16,9),(22,10)$, checking $\mathcal H$ up to size sixteen.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&patterns&first words&analysed&valid components&unresolved words\\
+\midrule
+7&17&77&58&28&0\\
+8&22&78,595&563&197&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+No valid component reaches the end. All three unresolved words belong
+to one eight-point pattern, index 21 starting at zero. They supply at
+most three points when four are needed. Thus $\tau(T)\le3$. Removing
+a cover yields a nine-set $U$ with $D(U)\le7$. In fact $D(U)=7$
+since $\mathcal H(S)$ holds.
+
+\section{The last nine points}\label{sec:nine}
+
+We must now exclude a chain
+\[
+ U\subset T\subset S\subset P,\qquad
+ (9,7),\ (12,8),\ (16,9),\ (22,10),\qquad \mathcal H(S).
+\]
+Every seven vertices of $U$ use all seven colours. We first treat
+circular configurations. We then separate the case when even six
+vertices always see all seven colours. The remaining cases are indexed
+by six-point patterns, with no order or convexity restriction on the
+six points.
+
+\subsection{Circular configurations}\label{sec:u9circle}
+
+Suppose $U$ lies on the unit circle. Its difference set of angles has
+size 14 or 15. Equation~\eqref{eq:kneser} allows precisely the
+stabilizer orders $h=3,5,14,15$.
+
+For $h=14,15$, a noncentral point off the circle in $T$ sees at least
+five lengths on $U$, with at least four reused chords and a repeated
+spoke since $9>8$. Section~\ref{sec:reuse} excludes it with $b=3,2$,
+respectively. Any new point on the circle has at least one old spoke
+and belongs to the same regular polygon. Thus $T$ contains at least
+eleven of its vertices. An off-circle noncentral point in $S$ now sees
+at least six lengths, at least four reused chords and a repetition.
+The same argument puts at least fifteen vertices of $S$ on this
+circle. The rich-circle theorem excludes $P$.
+
+For $h=3$ the nine points are three regular triangles. In the quotient
+circle the three occupied cosets have five differences including zero.
+No nonzero self-inverse difference occurs by parity and uniqueness
+of the element of order two. Thus two of the three unsigned differences
+agree, giving an arithmetic progression of cosets. For $h=5$ there
+are two occupied pentagons, one missing a vertex. In both cases there
+is equality in Kneser's bound. A new point on the circle in $T$ must
+have all angular differences to each occupied coset in the old
+difference set. Otherwise at least three spokes are new, since a
+whole coset of differences is missing. One new length covers at most
+two targets. A new coset with unchanged difference set would violate
+Kneser's bound with the same stabilizer. Hence at most ten points
+of $T$ can be on the circle. Even with the centre, we need an
+off-circle noncentral point.
+
+For this point, at most two of the nine spokes use the one new colour.
+For three triangles a whole triangle has old spokes. It can be the
+first or middle coset of the progression up to reversal. For the
+pentagons choose three old spokes on the full pentagon. Any three
+indices modulo five have the form $j,j\pm l$ with $l=1$ or $2$,
+since two of their three unsigned differences agree. Use
+Section~\ref{sec:orbit} with $z$ the unknown phase and
+$\rho$ of order $h$. The sites have complex coordinates
+$\rho^j z^e$ with exponent sets
+\[
+ \{0,1,2\},\quad\{0,1,-1\},\quad\{0,1\}
+\]
+respectively. Use $W=z^{\max|e|}$ and check $ZY=W^2$. The seven
+old scaled colours are the distinct polynomials obtained from these
+sites. They must specialize to seven nonzero distinct values. The
+pentagons still realize all five cross differences when one vertex
+is missing, as their sizes sum to more than five. Try each possible
+missing vertex. Assign the three chosen spokes every ordered triple
+except a constant one, which gives the centre. Apply \eqref{eq:orbit}
+with one new colour allowed. Require $E(E-\Delta W^2)\ne0$ there.
+
+Here are the counts of \lab{u9_circle.py}. The last row is used
+in the next subsection and allows no new colour.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+chosen anchors&assignments&after norm&after all targets\\
+\midrule
+end triangle&336&234&0\\
+middle triangle&336&234&0\\
+full pentagon&672&560&0\\
+eight endpoints&336&280&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent computation in \lab{audit_u9_circle.py} uses
+\eqref{eq:three} with all squared distances scaled by
+$z^{\max e-\min e}$. If the new point has coordinates $(a'/H,b'/H)$
+in that basis and first spoke $a$, it lies on the circle precisely
+when $Ha=Ua'+Vb'$ in the notation of \eqref{eq:three}. Remove these
+roots. Let $R_i$ be its $i$th scaled spoke times $H$ and put
+$B_i=\prod_{w\in L}(R_i-Hw)$ for the old scaled colours $L$.
+With one new colour allowed all pairs satisfy
+$B_iB_j(R_i-R_j)=0$. With none allowed require $B_i=0$.
+For each assignment surviving the norm test the gcd with the required
+polynomials is constant. This verifies the four rows without branching
+over the new colour.
+
+\subsection{When every six vertices see all seven colours}
+
+In this case $\tau(U)\ge4$, since otherwise six points would survive
+deleting a cover. Use the $K=7$, $s=4$ lists and check every six-set
+in each table. In \lab{u9_end6.py} none of the 77 seven-cycles survives
+and just three of the 332 eight-point tables do. All three are marked
+and equivalent up to rotation and reversal to
+\[
+ \lab{1347653236764146763567235132}.
+\]
+The cyclic gaps have ranks $12132123$ and chord $02$ has rank 3.
+Each forward arc of one or two steps is shorter than a semicircle.
+Otherwise the complementary arc of at most a semicircle strictly
+contains a four-step arc, giving a chord longer than a diameter.
+For the respective angles $a,b,c$ of ranks $1,2,3$ this implies
+$a+b=c$ and $3a+3b+2c=2\pi$. Hence $c=2\pi/5$. The eight sites are
+a pentagon with indices $0,1,3,4$ and a pentagon rotated by $a$ with
+indices $0,1,2,3$. As before, all five cross differences occur.
+
+The ninth point cannot be the centre. Each of ranks $1,2,4,5$ occurs
+on only three of the edges, and the centre adds edges of only one
+rank. A rank still on only three edges can be removed by deleting
+three vertices. A ninth point on the circle was already treated. For
+an off-circle noncentral point take indices $0,1,-1$ on the first
+pentagon, and prescribe only old colours at all eight sites. This
+is the last row above.
+
+\subsection{Six points using six colours}
+
+The remaining case has a six-set with at most six colours. Use the
+six-point list of Section~\ref{sec:cover}, solved by \lab{solve6.py}
+with all Gram minors, saturation and the test of
+Section~\ref{sec:finite}. We take the cases in the following order,
+so an earlier case can subsequently be ruled out as a subpattern.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+colours&finite lists&unresolved\\
+\midrule
+six&12,158&692\\
+five&925&35\\
+\bottomrule
+\end{tabular}
+\end{center}
+Another 56 retained patterns have at most four colours.
+
+Let $E\subset U$ have six points with exactly six colours. Each point
+of $U\setminus E$ has to use the same seventh colour on at least one
+of its six spokes, by $\mathcal H(S)$. For the finite lists,
+\lab{u9.py} checks 13,314 components by extension. In 4,172 cases
+there are at least three individual candidates. There are 669 compatible
+nine-point tables. After the test of all seven-sets, 74 are circular
+and 17 are noncircular. The circle through the first three points is
+checked as above by the linear equation for the squared norm. The
+circular cases were excluded in Section~\ref{sec:u9circle}. None
+of the others admits three further points under the eight-colour
+bound.
+
+\subsection{Resolving the 692 remaining six-colour patterns}
+
+Order the words lexicographically from 0 to 691.
+The program \lab{six_candidates.py} reconstructs $N$ for each,
+including the perpendicularity restriction from Section~\ref{sec:t12}
+without the convex quadrilateral vectors. If needed, use Hermite
+normal form and lattice basis reduction to find shorter integer columns.
+Verify equality of the old and new column spaces by comparing the
+two ranks with that of the concatenated matrix. All final basis entries
+satisfy the $2^{19}$ bound of Section~\ref{sec:tight}.
+
+\paragraph{Eliminating the new colour from the first test.}
+For $p\in U\setminus E$ write $s_i=|p-p_i|^2$. Choose the nonempty
+set $J$ of positions using the new colour $u$. When $J$ is the whole
+set, retain the constant word subject to the witness check.
+Otherwise choose $o\notin J$ and $h\in J$. Use the five vectors
+\[
+ w=p-p_o,\qquad
+ v_i=p_i-p_{b_i}\quad(i\notin\{o,h\}),\qquad
+ b_i=\begin{cases}h&i\in J,\\o&i\notin J.\end{cases}
+\]
+Their doubled Gram entries involve only old colours, since
+\begin{align*}
+ 2v_i\cdot v_j&=D_{i,b_j}+D_{j,b_i}-D_{ij}-D_{b_i,b_j},\\
+ 2w\cdot w&=2s_o,\\
+ 2w\cdot v_i&=\begin{cases}
+ D_{oi}-D_{oh}&i\in J,\\
+ s_o+D_{oi}-s_i&i\notin J.
+ \end{cases}
+\end{align*}
+Enumerate the other positions over the six old colours. Check witness
+counts and use only new determinants involving $w$. Here the coefficient
+sum of a Gram entry is at most four. The kernel procedure of
+Section~\ref{sec:tight} in \lab{six_spokes.c} retains 639,433 words,
+each with its selected original integer rows $R$.
+
+\paragraph{Single words.}
+In \lab{quick_six.py} verify $RK=0$, full column rank for $K$ and
+the dimension given by the modular pivots. Use the columns of $NK$
+as the new space. Check for zero monomials and equal colours. As a
+short initial saturation use $x_0$ alone, taking a checked left kernel
+of $Y_0$ from Section~\ref{sec:finite} and applying it to each $Y_j$.
+Use full saturation when the short procedure stalls with $Y_0$
+of insufficient column rank.
+This leaves 153,143 words. For each pattern fewer than three distinct
+three-letter prefixes would be insufficient for three new points.
+
+For each surviving word try the finite-list test in the old six
+colours. On failure, use full saturation and retry.
+In a finite component, check $E$ and recover the new point.
+Either at least three spokes are old, or at least four are equal to
+$u$ and we take a circumcentre. Verify the whole assigned word and
+nondegeneracy, obtaining a table on seven vertices. If the old space
+is unresolved, add the four blocks for $u$ of Section~\ref{sec:tight}
+and apply all new minors with the saturation and finite-list procedure
+of Section~\ref{sec:t12}. This is the procedure
+in \lab{continue_six.py}. Here and in the next steps, for each valid
+finite table use extension to all remaining sizes of the chain
+$(9,7),(12,8),(16,9),(22,10)$ in order. At each step there are
+at least $2b+3$ anchors for $b$ new colours, and we can impose
+$\mathcal H$ up to size sixteen. No finite component reaches size 22.
+
+Of the 153,143 words, 148,493 give finite lists in the old colours.
+Of the other 4,650 words, 3,463 give finite lists after adding $u$.
+The 1,187 unresolved words reduce to 876 by the prefix count.
+
+\paragraph{Pairs and triples.}
+For each old pair $i,j$ with $a$ old witnesses, at least $3-(2-a)$
+of the three words must differ at positions $i,j$. If too few words
+do, discard the pattern. Two different words agreeing in three positions
+cannot coexist by the witness bound for the two new points. For every
+other pair test the seven possible intervening colours on the eight
+points, checking $\mathcal H$ and witnesses. Process only pairs entering
+a triangle of possible pairs in which no old pair gets three new
+witnesses.
+
+The two seven-colour cubic spaces have the same indexing, including
+$u$. For bases $M,N$ of these spaces their intersection is obtained
+by taking the first block $v$ of a kernel basis of $[M\ N]$ and
+forming $Mv$. Try the finite-list test on the intersection. If finite,
+check one word and then reconstruct the other from its spokes and
+test the intervening colour. Otherwise impose the full eight-point
+minors for each possible intervening colour and use the same short
+saturation, finite-list test and fallback. Keep all
+still unresolved cases as labelled edges. For each triangle of these
+edges, try every choice of the three labels, test $\mathcal H$ and
+witnesses, intersect the three spaces, and repeat this procedure
+with all nine-point minors. The finite lists at both steps undergo the same
+extension checks as above.
+
+In \lab{left_six.py} the 3,226 pairs give 2,840 finite intersections
+and 386 requiring the eight-point test. There remain 42 labelled
+edges giving 12 triangles. Four nine-point patterns remain unresolved.
+
+\paragraph{The four nine-point patterns.}
+Choose one point in $T\setminus U$. On each of the four spaces of
+size $84\times13$ enumerate nine spokes, either with old colours
+alone or also using an eighth colour. In the latter case the first
+partial rank test has 27 columns. Use \lab{tight_spokes.c} with the
+vertex bound increased to ten, input size nine and no forbidden
+diameter. There are only $\binom82=28$ old two-row indices.
+Reinsert the free pure cube of the new variable where applicable,
+check all new minors and use the same saturation procedure.
+In \lab{finish_six.py} every
+remaining case now gives a finite list.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+index&old words&new-colour words&components&valid components\\
+\midrule
+672&18&27&68&18\\
+682&0&0&0&0\\
+683&0&10&17&0\\
+686&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 18 valid components give 270 twelve-point tables, of which 252
+fail $\mathcal H$. Each other table permits one sixteen-point table,
+and all eighteen fail $\mathcal H$ there. This excludes every
+six-colour six-set.
+
+\subsection{Six points with a finite five-colour list}
+
+Here no six-set uses exactly six colours. Choose a six-set from the
+925 finite five-colour lists. Each new point of $U$ must give two
+new colours on the six spokes. We try the old triples and the
+circumcentres in Section~\ref{sec:extend} with all triples allowed.
+The remaining possibility consists of two old spokes and two pairs
+of new spokes, each pair of a single colour. The latter two pairs
+specify two perpendicular bisectors. Distinct lines either give
+one intersection or are parallel. If they coincide, impose one old
+spoke and take the line and circle intersection of \eqref{eq:line}.
+Skip an axis already containing two anchors. Reflected pairs for
+one axis are disjoint. When there are just two such pairs they give
+the new colours, so the old spoke can be taken on either of the
+two remaining anchors. With three reflected pairs it suffices to try
+one representative of each pair. Verify all the spokes and the
+seven-point conditions, including absence of a six-colour six-set.
+
+The program \lab{u9_rigid5.py} covers 983 components, with 12,598
+component tests in the quadratic part. There are 2,235 seven-point
+candidates. In 25 cases at least two individual additions are
+possible. These give 25 nine-point tables, all violating $\mathcal H$.
+
+\subsection{The final small-colour patterns}
+
+Some six-set must now have a pattern among the 35 unresolved
+five-colour patterns and 56 patterns with at most four colours.
+Every other six-set must use seven colours or have one of these
+91 patterns. Fix one of the 91 as the base and keep its colour names.
+Test membership for six-sets with at most five colours by generating
+all $6!$ orderings and renaming colours by first occurrence. This
+gives 30,721 ordered words.
+
+The following is an exhaustive way to perform the last search,
+implemented in \lab{u9_filter.c} with a separate reconstruction in
+\lab{audit_u9_low.py}.
+\begin{enumerate}
+\item Try all $7^6$ assignments of the six spokes of a seventh
+vertex, requiring seven colours, the witness bound on every pair,
+and the six-set condition just given. Each new colour has all
+possible names in this enumeration. Apply the cubic test to the
+resulting 24,520 assignments, retaining 1,948.
+\item For the same base take two different retained words and try
+all seven colours on the intervening edge. Equal words would give
+the same point. Check the new six- and seven-sets and the witness
+bound. This gives 122,469 eight-point assignments. The cubic test
+retains 172.
+\item Group the retained pairs by the common base. In each of the
+five nonempty groups, take all triangles of words and all choices
+of the three edge colours from the retained pairs. Check $\mathcal H$,
+the witness bound and the absence of six-colour six-sets. This last
+condition now allows any smaller number of colours. Of 2,064
+assignments, 36 pass. For each of these the initial cubic kernel
+has dimension seven and saturation reduces it to zero.
+\end{enumerate}
+
+For an independent check, represent the first enumeration by a bit
+set with bit $j$ corresponding to the six digits of $j$ in base seven.
+For each deletion of an old vertex either require all seven colours
+or match the remaining five-point prefix against the allowed ordered
+six-sets, permitting all names of new colours. In the second enumeration
+intersect the possible intervening colours for each witness and subset
+condition. The two raw lists agree entry by entry with the C lists
+up to exchanging newly added vertices.
+
+The cubic tests in the first two steps may be verified without the
+modular filter. For each discarded word take a representative obtained
+by some permutation of its vertices and renaming by first occurrence.
+Only equality of representatives is used to infer equivalence. The
+program \lab{audit_u9_rank.py} takes all rational Gram minors with
+saturation on each such representative.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+vertices&discarded&representatives&nonzero saturated space\\
+\midrule
+7&22,572&4,143&0\\
+8&122,297&2,253&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus every discarded assignment is excluded by rational arithmetic,
+and the 36 final cases have each been checked directly. For a short
+additional check, \lab{u9_complete.py} identifies them all up to
+vertex and colour permutations with
+\[
+ \lab{001234560231564312645004650546654123}.
+\]
+Its Gram-minor coefficient matrix has rank 77 on 84 columns, and the
+$x_0^3$ coordinate vanishes on the entire kernel. Hence even before
+saturation this word is impossible.
+
+This exhausts the nine-point possibilities. Consequently the chain
+at the beginning of this section cannot exist. By
+Sections~\ref{sec:twentytwo} and~\ref{sec:t12} this excludes $(22,10)$,
+and hence also $(23,10)$. Together with the preceding orders this
+proves Theorem~\ref{thm:main}. The argument gives no exclusion at
+$(24,11)$.
+
+\section{Reproduction and checks}\label{sec:repro}
+
+The code forms part of the proof. At the root, run
+\lab{python -B reproduction/prepare.py} to obtain and check the
+external file \lab{L7.json}~\cite{Catalogue}. See \path{REPRODUCE.md}
+for offline preparation and \path{VALIDATION.md} for the checks performed.
+The replay itself works offline. In \path{reproduction/through23/finite},
+\lab{replay.py} runs the stages, \lab{fan_tables.py} generates the
+endpoint tables and \lab{SOURCES.sha256} lists the inputs relative to
+the parent of \lab{finite} and \lab{diameters}. Keep these two directories
+side by side. The replay copies the inputs into a fresh working directory
+with the same layout.
+
+The tests used 64-bit Windows, Python 3.12 and \lab{python-flint}
+0.9.0. The C programs require 64-bit integers and compiler support
+for \lab{__int128}. The Windows run used Clang from Lean 4.36.0
+as a C compiler. This is a computational verification using ordinary
+arithmetic libraries, without formal proof assistant verification.
+Assertions are necessary. Do not enable Python optimization.
+From \lab{finite} the source check and the complete replay using a
+system Clang are
+\begin{verbatim}
+python -B replay.py verify
+python -B replay.py all --cc clang --work new_run
+\end{verbatim}
+The work directory must be new. The alternative \lab{--lean PATH}
+takes the Windows toolchain directory containing \lab{bin/clang.exe}
+and selects its sysroot. To replay one part replace \lab{all} by
+a stage in the table. Runs of individual stages can reuse the
+supplied pinned tables and generated endpoint files if present.
+The complete replay regenerates the endpoint files, verifies the
+pattern cover, and recomputes the two pinned algebraic tables.
+\begin{center}
+\begin{tabular}{llp{8.1cm}}
+\toprule
+stage&directory&calculation\\
+\midrule
+\lab{upstream}&\lab{upstream7}&six-point generation, seven-point coverage and rational checks\\
+&\lab{proof18}&seven-point solution and extension, coordinate and parameter audits\\
+&\lab{next20}&reconstruction of \lab{six.json.gz}\\
+\lab{small}&\lab{next20}&small orders, twelve-point configurations and extension up to ten colours\\
+\lab{fans}&\lab{diameters}&integer rank arrays including the auxiliary companion counts\\
+\lab{outer}&\lab{diameters}&regular orbits, cyclic configurations and nine-colour exceptional families\\
+\lab{twenty}&\lab{next20}&seven-point seeds, ten-point endpoint tests and rank audit\\
+\lab{twentytwo}&\lab{next22}&seven-point seeds, twelve-point endpoint tests, six-point unresolved families, reverse checks and determinant audits\\
+\lab{u9}&\lab{diameters}&nine-point cases other than the 692 patterns, including the following checks\\
+\lab{low}&\lab{next22}&independent circular and low-colour checks after generating the 91-pattern search\\
+\lab{cross}&\lab{next22}&additional independent rank-table comparisons\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reference, the following are SHA-256 hashes in order for
+\lab{L7.json}, the six-point \lab{survivors6.txt}, the uncompressed
+\lab{cases.json.gz} and the uncompressed \lab{six.json.gz}.
+\begin{verbatim}
+20c9ee087b99a82c3ddf145f62c31afb78ffa96cd09128c26c419996574acb6c
+d611a9e165705558ffb99a839bd0bc53876d2c95074e75442e26dae1c4bba923
+800bcea2cf44b28b95bf136baa400aa06c0ff77bc72a6f8ba497b8740f53d8ed
+f0938ab9fc99e5a06731487849d8716c834d68996fb92907ae5218fd364bb2e2
+\end{verbatim}
+The first file identifies the pattern names used in
+Section~\ref{sec:cover}. Its coverage is proved there independently.
+The last two files are reference outputs, compared with regenerated
+results after decompression. A supplied digest detects changes and
+provides no substitute for the mathematical test.
+
+The retained run logs record separate computations, including
+batches over the 692 patterns. The two runs for the 37 six-colour
+seven-point families are joined at index 4408 of the catalogue,
+taking the completed computation of that pattern in the second run.
+For the 692 patterns the first stage uses indices $[0,406)$ and
+$[406,692)$. The latter starts with the equivalent bounded basis
+described above. Later batches split at $244,406,496,515$.
+For the partial determinant programs an independent expansion
+(\lab{audit_minors.py}, \lab{audit_minors.c}) replaces the basis
+by the identity and uses the four-term formula for inner products
+and the six signed permutations of each determinant. It verifies
+1,930,680 coefficient rows on 42,904 nontrivial six-site supports
+and 2,115,498 rows on 2,888 endpoint assignments. A reverse test
+in \lab{audit_six.py} obtains one component on 682 of the 692 patterns
+and recovers 2,201 spoke lists by the three-anchor formula, checking
+each against the forward computation. These are additional checks
+of selected internal steps. All 692 patterns undergo the exhaustive
+forward computation regardless of the reverse test.
+
+\begin{thebibliography}{9}
+\bibitem{Diameter}
+Puniru, \emph{Diameter covers and exact circular structure. A finite reduction
+for Erd\H{o}s problem 1082(i)}. Companion note,
+December 2026. See \path{papers/06_diameters/Diameter.tex}.
+
+\bibitem{Kneser}
+M.\ DeVos, \emph{A short proof of Kneser's addition theorem for
+abelian groups}, \href{https://arxiv.org/abs/1303.3539}{arXiv:1303.3539}.
+
+\bibitem{Catalogue}
+A.\ Amit and Claude, \emph{Planar distance sets}, seven-distance
+certificates, file
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/8c970143bd3ad3daa185e199a86cc5b365028025/seven-distances/certificates/L7.json}{\lab{L7.json}},
+revision \lab{8c970143bd3ad3daa185e199a86cc5b365028025}.
+\end{thebibliography}
+\end{document}

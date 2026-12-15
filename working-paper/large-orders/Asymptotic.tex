@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{20,74,94}
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,bookmarksnumbered]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Few distances without collinear triples\\[4pt]
+\large A proposed asymptotic theorem for Erd\H{o}s problem 1082(i)}
+\author{Puniru}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Puniru},pdftitle={Few distances without collinear triples - A proposed asymptotic theorem for Erdos problem 1082(i)},pdfsubject={Erdos 1082(i) - Working paper for independent review - Version 1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For planar sets of $N$ points without a collinear triple, we give a proposed proof of the bound $\lfloor N/2\rfloor$ for the number of distinct distances at all sufficiently large orders, with a classification of equality. Our main estimate states that if every circle contains at most $K N^{7/8}$ points, for fixed $K$, then the number of distances is at least $(1-o(1))N$. We adapt Wang's height method for crescent configurations. The new ingredients include a subset with controlled loss of frequent distances under deletions, a sparse selection of isosceles triangles with bounded pair multiplicities, and a two-pin argument for finite markings. A separate analysis of circles classifies sets with at most $\rho_0 N$ distances for any fixed $\rho_0<1$ and all sufficiently large $N$. In particular, below $3N/4-37$ distances one regular polygon and its centre suffice. The proof gives no effective cutoff in $N$.
+\end{abstract}
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\clearpage
+
+\section{The problem and the circle reduction}
+
+For a finite set~$P$ in the real plane let~$D(P)$ be the number of distinct positive distances between its points. Szemer\'edi's question, recorded by Erd\H{o}s~\cite[p.~101]{Erdos}, asks if~$D(P)\ge\lfloor |P|/2\rfloor$ whenever no three points are collinear. In particular the question allows arbitrary interior points and arbitrarily many points on one circle.
+
+\begin{theorem}[Structure at fixed density]\label{thm:aim}
+Fix $0<\rho_0<1$ and put $c=1-\rho_0$. Suppose $|P|=N$ is sufficiently large in terms of $\rho_0$, no three points of $P$ are collinear and $D=D(P)\le\rho_0 N$. Then one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item All points lie on a circle, possibly with the centre. For the set $A$ of occupied angles in $\mathbb R/2\pi\mathbb Z$, there is a finite subgroup $H$ of order $h$ such that $A$ meets exactly $q$ cosets of $H$, $A-A$ consists of exactly $2q-1$ whole cosets of $H$, and
+\[
+ 2(qh-|A|)\le h-2cN+3.
+\]
+\item The points lie on two concentric regular $h$-gons of distinct radii with $h<N$, with the vertices on the same rays or rotated by half a step relative to one another. Each carries at least $cN$ points, and $D\ge 3N/4-37$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:gap}
+For all sufficiently large $N$ and $P$ with no collinear triple, $D<3N/4-37$ implies containment in a regular polygon with at most $2D+1$ vertices together with its centre. In particular $D\ge\lfloor N/2\rfloor$ at these orders. For odd $N$ only the regular $N$-gon attains equality. For even $N$ the possibilities are the regular $N$-gon, the regular $(N+1)$-gon with one vertex removed, and the regular $(N-1)$-gon with its centre added.
+\end{corollary}
+
+\begin{proof}[Deduction from the theorem]
+Apply the theorem with $\rho_0=9/10$ when $D<3N/4-37$. Only (i) applies. Since each chord length gives at most two signed differences,
+\[
+ 2D+1\ge(2q-1)h\ge(2-1/q)(N-1).
+\]
+Thus $q=1$ and $A-A=H$. All chord lengths of the regular $h$-gon occur. Without the centre, $h\ge N$ and $D=\lfloor h/2\rfloor$. With the centre, $h\ge N-1$ must be odd since a difference of $\pi$ is forbidden, and the radius is not a chord since $\pi/3$ is absent. Thus $D=(h+1)/2$. These counts give the bound and the list. Each stated example works, since more than half of the vertices of a regular polygon realize every difference and the odd polygons have no antipodes.
+\end{proof}
+
+\begin{theorem}[Sets with few sites on each circle]\label{thm:sparse}
+For every fixed $K>0$ and every fixed $0<\rho_0<1$ there is an $N_0(K,\rho_0)$ with the following property. If $N\ge N_0$, $P$ has $N$ points with no collinear triple, and every circle contains at most $KN^{7/8}$ points of $P$, then $D(P)>\rho_0N$.
+\end{theorem}
+
+\paragraph{Dependencies.}
+The proof of Theorem~\ref{thm:sparse} runs from Section~\ref{sec:core} through Section~\ref{sec:closing}. For the half bound and the equality cases alone one needs just $\rho_0=1/2$ in this theorem and the short circle argument in Corollary~\ref{cor:elementary}. The stronger classification, including the constant error at $3N/4$, uses Lemma~\ref{lem:circle} in place of that argument.
+
+\paragraph{Status and sources.}
+This working paper is open for independent review. The proof treats
+unbounded orders by contradiction. It does not bound the smallest
+order to which the theorem applies. It uses no finite classification
+of sets with few distances.
+
+Our main source is Yifei Wang~\cite{Wang}. The definition of general position in that paper excludes both collinear triples and concyclic quadruples. The crescent problem also controls the multiplicities of the distance labels, including the case where they are $1,2,\ldots,N-1$. Here the only geometric restriction on the original set is the absence of collinear triples. We allow many sites on a single circle and many labels of the same multiplicity. We adapt the method
+of comparing global heights with local concentration. Section numbers
+prefixed by W refer to version~1 of that preprint. We give arguments
+for the steps needed here, including the steps that take the same
+form as in Wang. We do not use the conclusion of the preprint, or
+the validity of any of its intermediate claims as an assumption.
+The bibliography records the external results invoked. The rich
+circle argument follows Yu~\cite{Yu}. We use further distance lists
+and analyse the two surviving radii by addition in the circle group.
+
+\paragraph{Outline.}
+A large circle permits a direct count of distance lists in Section~1. We outline the proof of Theorem~\ref{thm:sparse} for the remaining configurations.
+
+\begin{enumerate}[leftmargin=*,itemsep=.45em]
+\item Section~\ref{sec:core} chooses a positive proportion of the
+sites. The cost function counts frequent distances and penalizes
+both very small global multiplicities and large multiplicities at
+a pin. It controls the loss of frequent labels upon \emph{every}
+further deletion. A cycle through the targets in each repeated
+layer selects a dense set of isosceles triangles in which any two
+slots have boundedly many completions.
+\item Sections~\ref{sec:setup}--\ref{st:sec-compact} work with
+algebraic realizations of the distance pattern. We bound the
+number of length comparisons in restricted families of motions.
+These estimates exclude a hierarchy of clusters. The conjugate
+coordinate arrays then form a uniformly compact family with
+holomorphic parametrizations of bounded dimension.
+\item Section~\ref{sec:heights} studies the average height $B$
+of rotations in the selected triangles. It is bounded below by a
+power of the logarithm of the order. A determinant estimate and
+the product formula bound it above by an integral involving the
+largest mass in a ball, summed over the places of a number field.
+\item Sections~\ref{audit:sec1}--\ref{audit:sec4} show that any
+fixed positive mass contributes $o(B)$. The proof limits the
+number of essentially different ways to mark the points by their
+location at a place. A bounded partition predicts the symbol of a
+site up to two choices. Sampling $O(\log\log n)$ positions and
+counting how often binary words can disagree gives simultaneous
+control for arbitrarily long lists of places.
+\item Sections~\ref{sec:local}--\ref{sec:closing} handle masses
+tending to zero. Products observed at intermediate precision cannot
+carry too much new information without contradicting the motion
+bounds. A local argument rules out the equality case of that
+information estimate, treating complex and nonarchimedean fields
+together. An exponentially summable estimate for the remaining
+mass ranges contradicts the height bound.
+\end{enumerate}
+
+\subsection{Sharpness of the two coefficients}
+
+Take two concentric regular $m$-gons, $m\ge5$ odd, with their
+vertices on the same $m$ rays and radii $1,r$. Choose $r>1$ outside
+a finite exceptional set. There are no collinear triples. Indeed a
+line through two vertices on one circle misses the centre by oddness,
+so membership of a vertex of the other circle excludes at most one
+radius ratio for that choice of indices. The two internal chord
+lists each have $(m-1)/2$ lengths. The cross list has $(m+1)/2$,
+with squares $1+r^2-2r\cos(2\pi j/m)$ for $0\le j\le(m-1)/2$.
+No equality between different lists holds identically in $r$.
+Thus $N=2m$ and $D=(3m-1)/2=3N/4-1/2$. The set cannot lie on a
+single circle with its centre since any other circle meets each of
+the two given ones in at most two points.
+
+For the other coefficient take consecutive multiples of an irrational
+turn on one circle. Then $D=N-1$ and $|A-A|=2N-1$, with trivial
+stabilizer since no nonzero difference has finite order. In (i) the
+inequality forces $h\ge 2cN-3$. Thus a period of positive linear
+size cannot be required all the way up to $D=N-1$.
+
+\subsection{The rich circle case}
+
+\input{circle}
+\input{core}
+\input{setup}
+\input{structure/part2}
+\input{heights}
+\input{audit/part14}
+\input{local}
+\input{entropy}
+\input{closing}
+
+\begin{thebibliography}{99}\small
+\bibitem{Erdos} P.~Erd\H{o}s, \emph{On some problems of elementary and combinatorial geometry}, Ann. Mat. Pura Appl. (4) \textbf{103} (1975), 99--108. \href{https://www.renyi.hu/~p_erdos/1975-25.pdf}{Original paper}.
+\bibitem{Wang} Yifei Wang, \emph{On the eventual nonexistence of planar crescent configurations}, \href{https://hexagonmath.org/2612.02041v1}{Hexagon 2612.02041v1}, 14 December 2026. \href{https://hexagonmath.org/pdf/2612.02041v1}{Preprint}, 71 pp. Unreviewed. The record identifies the text as primarily AI-generated and lists the licence as \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+\bibitem{Yu} Yi Yu, \emph{Erd\H{o}s Problem \#1082(i): The $\lfloor n/2\rfloor$ Distance Bound for Sets with a Rich Circle}, \href{https://zenodo.org/records/24730456}{Zenodo 24730456}, 1 December 2026.
+\bibitem{Kneser} M.~DeVos, \emph{A short proof of Kneser's addition theorem for abelian groups}, \href{https://arxiv.org/abs/1303.3539}{arXiv:1303.3539}.
+\bibitem{BS} F.~Beukers and C.~J.~Smyth, \emph{Cyclotomic points on curves}, Number Theory for the Millennium, I, A.~K.~Peters, 2002, 67--85. \href{https://webhomes.maths.ed.ac.uk/~chris/preprints/beukers_smyth.pdf}{Author's copy}.
+\input{structure/refs}
+\end{thebibliography}
+\end{document}

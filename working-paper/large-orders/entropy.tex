@@ -1,0 +1,186 @@
+\section{Observing products at several places}\label{sec:entropy}
+
+We apply the observation argument of Wang~\cite[Sections 21--24]{Wang} to the selected subset. We keep the uniform distribution on the sites. In our setting a single large coordinate class already costs too many labels. We also allow an exceptional set of pins in the condition on small products, which will be needed when a distance can have high degree at some pins.
+
+\subsection{The observations}
+
+Write $\mathsf H$ and $\mathsf I$ for Shannon entropy and mutual information in nats. Use $\pi$ for uniform probability on the sites. Let $b\to\infty$, $b\le 8\log\log n$. Each observation has the two normalized coordinates of Section~\ref{sec:setup} and three depths
+\[
+ u>0,\qquad s=10u,\qquad t/s\longrightarrow\infty .
+\]
+At a finite place use congruence classes modulo depth $r$, i.e., differences of order at least $r$, with $\nu(p)=\log p$. At an infinite place assume $u\to\infty$ and take half-open dyadic squares of side in $[e^{-r},2e^{-r})$ in each complex coordinate. Use a fixed translation across all three grids for a given coordinate. Write $L_0,M$ for the joint symbols at $u,t$, and call a fibre of either one of the two coordinates at $u$ an axis. Write $D_*$ for the class at depth $t$ of the product $Q(X-Y)$, using a separate complex grid if needed. It is determined by the true distance. For fixed fine symbols of both sites, there are $O(1)$ possible $D_*$, by integrality or boundedness of the coordinates.
+
+For finite lists of observations, all limits below will be uniform in the list. Require that
+\begin{enumerate}
+\item the largest mass of a joint $L_0$-symbol under $\pi$ is $o(1)$, and every axis has mass at most $1-\eta$ for a fixed $\eta>0$,
+\item $\log|\operatorname{supp} M|=O(b)$ and $\mathsf H_\pi(M\mid L_0)=o(b)$,
+\item in each coordinate two independent sites of law $\pi$ have probability $o(1)$ of agreeing at depth $u$ and disagreeing at $s$. At infinity they have probability $o(1)$ of disagreeing at $u$ despite being within $e^{-2u}$ in that coordinate,
+\item the finite observations can be divided into two lists. On the first $s/b\to\infty$. On the second there exist an integral centre $a$, a set $E$ of $\pi$-mass $o(1)$, and a fixed $\beta>0$ such that
+\begin{equation}\label{eq:products}
+ \#\{Q(X-a)\bmod 10s:X\notin E\}\le p\exp(-\beta b).
+\end{equation}
+The centre and the exceptional set may vary with the observation. The notation $\bmod 10s$ refers to precision in the order $\nu$.
+\end{enumerate}
+
+We will use Proposition~\ref{prop:local} for both types of places.
+
+\subsection{A bound for the mass of an axis}
+
+\begin{lemma}\label{lem:axis}
+Every axis has mass at most $\kappa_0/(1+\kappa_0)+o(1)$ under $\pi$.
+\end{lemma}
+\begin{proof}
+Pass to any sequence of axes of limiting mass $a>0$, say with the $Z$-coordinate fixed at depth $u$. Almost all of it lies in one class at depth $s$, by the third hypothesis. Indeed, if its mass is $a'$ and the component masses at depth $s$ are $a_j$, then $a'(a'-\max a_j)\le (a')^2-\sum a_j^2=o(1)$. Denote the retained population by $S$ and the complement of the original axis by $T$. Thus $|S|/n\to a$, $|T|/n\to1-a\ge\eta$.
+
+Call a true label high if the product has order at least $s$ at a finite place, or modulus at most $e^{-s/2}$ at infinity. Every internal edge of $S$ is high, by the diameter normalization. For a pin $y\in T$, the points of $S$ agreeing with it at depth $u$ in the other coordinate belong to a single joint class. Discard these edges. At infinity also discard edges across the two populations for which either gap is at most $e^{-2u}$. The total cost is $o(n^2)$ by the hypotheses. All remaining cross edges are low, as the two gap orders are less than $u$ at a finite place and $4u<s/2$ at infinity.
+
+If $yx,yx'$ are two such edges of equal length, then
+\[
+ (Z_x-Z_y)(W_x-W_{x'})=(Z_{x'}-Z_x)(W_{x'}-W_y).
+\]
+Thus at a finite place the two leaves agree in both coordinates at $u$. At infinity their joint separation is $O(e^{-s+2u})$, so they belong to the same or adjacent coarse cells. In either case there are only $o(n^2)$ possible ordered pairs of distinct leaves. Each has at most two apices in the true plane. After discarding $o(n^2)$ further edges, each pin of $T$ sees pairwise distinct labels on the remaining edges to $S$.
+
+Fix $\epsilon>0$ and restrict attention to labels of multiplicity at least $\epsilon n$ in $P$. This costs at most $C\epsilon n^2$ edges in total by Lemma~\ref{lem:core}. Averaging over $T$ shows there are at least $(a-O_\eta(\epsilon)-o(1))n$ low labels of this multiplicity. None occurs in $S$. By~\eqref{eq:delete} applied to the deletion of $P\setminus S$, the limiting upper bound for their number divided by $n$ is $\kappa_0(1-a)$. Here we use the deletion estimate with arbitrarily small thresholds below $\epsilon$. Sending $\epsilon$ to zero gives $a\le\kappa_0(1-a)$.
+\end{proof}
+
+\subsection{Information in a list of products}
+
+\begin{lemma}\label{lem:word-upper}
+Choose $k$ observations, allowing repetitions, with $R=kb$, $\log\log n=o(R)$ and $R=o(F(n))$. Let $W$ be the word of all $k$ fine symbols. Let $X,Y$ be independent with site probabilities at most $e^{o(R)}/n$ under each law. Suppose the cost $-\log\Pr(W)$ under each of the two laws is everywhere at most $aR+o(R)$ on its support, for a bounded $a\ge0$. Then the word of products has entropy at most $aR/2+o(R)$.
+\end{lemma}
+\begin{proof}
+On each side put each word of probability $p'$ in the integer cost class $j=\lceil-\log p'\rceil$. Split every word class into pieces containing at most $\lceil ne^{-j}\rceil$ sites each. There are at most $2e^j$ pieces at cost $j$ since the word count there is at most $e^j$. Let $U,V$ denote the resulting symbols, $J_1,J_2$ their costs and $D$ the true distance, including zero.
+
+For fixed costs $j\ge l$ on the respective sides, form two match sets each consisting of all ordered pairs within the same piece of that cost. Their sizes are $O(n^2e^{-j})$ and $O(n^2e^{-l})$. Split the latter into $O(e^{j-l})$ sets of size $O(n^2e^{-j})$. Apply Proposition~\ref{st:energy} to the union of the first set with each part. Including at most $n^2$ pairs of zero-length segments, the number of collisions of $(U,V,D)$ at the given costs is
+\[
+ \ll n^3 e^{-l-j/2}\log n + n^3 e^{j-l}/L(n)+n^2
+ \le n^3 e^{-l-j/2+o(R)} .
+\]
+The last bound uses $R=o(\log L(n))$ and $\log\log n=o(R)$. Overlaps of the two match sets can only overcount.
+
+Conditioning on these costs of joint probability $q>0$, each ordered pair of sites has probability at most $e^{o(R)}/(qn^2)$. The conditional sum of squared probabilities of $(U,V,D)$ is thus at most $n^{-1}q^{-2}e^{-l-j/2+o(R)}$. Entropy is bounded below by minus its logarithm. The conditional entropies of $(U,V)$ and $D$ are at most $j+l+O(1)$ and $\log n+O(1)$, respectively. Consequently
+\[
+ \mathsf I((U,V);D\mid J_1=j,J_2=l)
+ \le \tfrac12\max(j,l)-2\log q+o(R)
+\]
+also after interchanging the sides. The errors are uniform. Averaging costs and adding $\mathsf H(J_1,J_2)=O(\log(2+R))$ gives $\mathsf I((U,V);D)\le aR/2+o(R)$. The product word is determined by $D$ and has conditional entropy $O(k)=o(R)$ given the two refined symbols. The chain rule proves the claim.
+\end{proof}
+
+\subsection{One product given two histories}
+
+For a single observation, consider independent sites $X,Y$ with histories $U,V$ that are functions of their respective sites. The laws used in this subsection are required to satisfy the small joint atom, the small conditional entropy and the pair error conditions above, including mixed pairs in the boundary estimate at infinity. In~\eqref{eq:products} the exceptional set must still have probability $o(1)$. All these properties persist on further restrictions of probabilities bounded away from zero. For the entropy assertion, condition additionally on the indicator of the restriction and drop the nonnegative term on its complement.
+
+\begin{lemma}\label{lem:one}
+Let $h=\mathsf H(M(X)\mid U)$ and $g=\mathsf H(D_*(X,Y)\mid U,V)$.
+\begin{enumerate}
+\item If the largest axis probability for $X$ tends to zero, then $g\ge h/2-o(b)$. When the pin and its history are an independent copy of $(X,U)$, equality up to $o(b)$ implies $h=o(b)$.
+\item If $X$ is on a fixed axis $A$ and the defining coordinate of that axis is constant to depth $s$ on its support, then $g\ge\Pr(Y\notin A)h-o(b)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the second assertion condition further on the pin itself. For an outside pin the gap in the fixed coordinate has order less than $u$ at a finite place. Thus the product symbol determines the other coordinate to depth at least $s-u$. At infinity discard the event that this gap is at most $e^{-2u}$, of probability $o(1)$. The error in recovering the other coordinate is then $O(e^{-s+2u})$, by subtraction and division. Hence at most $O(1)$ coarse symbols remain on the good event. Recording its indicator and using the alphabet bound on the exceptional event costs $o(b)$. The conditional entropy of $M$ beyond $L_0$ is $o(b)$, and the outside-pin event is independent of $(X,U)$. This gives the assertion.
+
+For the first assertion take another independent pin $Y'$ with its history $V'$, with the same law as $(Y,V)$. Apart from probability $o(1)$, the two pins have different coarse joint symbols and $X$ shares no axis with either. In the complex case require also that the corresponding differing coordinates have gaps greater than $e^{-2u}$. With the two pins fixed, their two product symbols together leave only $O(1)$ possible $L_0(X)$ on this event. To see this, take the first pin as origin. Write $(a_1,a_2)$ for the other pin, ordering the coordinates so that $a_1$ is a separated gap. Write $X=(z,w)$. From the two products we know $d,e$ for which
+\[
+ zw=d,\qquad a_2z+a_1w=e,\qquad a_2z^2-ez+a_1d=0
+\]
+to precision $t$, meaning congruence in the finite case and errors $O(e^{-t})$ in the complex case. At a finite place $\nu(a_1d)<3u$. Three distinct possible coarse symbols would give three first coordinates with pairwise difference orders below $2u$, by the linear equation. Interpolation at those three arguments gives $\nu(a_1d)\ge t-4u$, impossible. At infinity we have $|a_1d|\ge e^{-6u}/2$. Three first coordinates mutually at least $e^{-4u}$ apart would give $|a_1d|=O(e^{-t+8u})$, also impossible. Thus the first coordinate is in at most two disks of radius $e^{-4u}$, within each of which the second varies by $O(e^{-2u})$. These disks and corresponding values meet only boundedly many coarse cells.
+
+Let
+\[
+ S_X=-\log\Pr(L_0(X)\mid U),\qquad
+ T_{XY}=-\log\Pr(D_*(X,Y)\mid U,V)
+\]
+denote the information at the sampled values. Each has tail probability at most $e^{-r}$ above $C b+r$ for $r>0$, by the alphabet bounds. Given $U,V,V',Y,Y'$, the event
+\[
+ S_X>T_{XY}+T_{XY'}+r
+\]
+on the preceding good set has probability $O(e^{-r})$. Indeed, sum over output pairs. For each pair there are boundedly many eligible coarse symbols, and each has conditional probability given $U$ at most $e^{-r}$ times the product of the two conditional output probabilities given the corresponding histories. These products sum to one. The bad set costs $o(b)$ in expectation by the tail bounds. Consequently
+\[
+ \mathbb E(S_X-T_{XY}-T_{XY'})_+=o(b).
+\]
+Since $\mathbb E S_X=h+o(b)$ this proves the lower bound.
+
+Suppose now that the experiments are copies and there is equality up to $o(b)$ along a subsequence with $h\gg b$. We may replace the positive part by the absolute value. Use a common $X$ and three pins $Y_1,Y_2,Y_3$ independent of one another and of $X$. Add the relations for the pin pairs $(1,2)$ and $(1,3)$ and subtract that for $(2,3)$, with $Y=Y_1$. This gives $\mathbb E|S_X-2T_{XY}|=o(b)$, and by symmetry the same with $S_Y$. Independence and Jensen's inequality give
+\[
+ \mathbb E|S_X-h|+\mathbb E|T_{XY}-h/2|=o(b).
+\]
+Write $d_n$ for the left side and take $r=\sqrt{b(1+d_n)}$. Then $r\to\infty$ and $r=o(b)$. By Markov's inequality, with probability $1-o(1)$ both coarse information values are within $r$ of $h$ and the output information lies within $r$ of $h/2$. Require also the coordinate separations above and, if applicable, membership of $X$ in the complement of $E$ from~\eqref{eq:products}. Fix histories with conditional probability at least $1/2$ for the combined conditions.
+
+Each side supplies at most $m=\lceil e^{h+r}\rceil$ eligible coarse symbols. The conditional mass of any one of them is at most $e^{-h+r}$. Independently draw one representative of each such symbol from its conditional law on that side. Weight each good pair by multiplying the probabilities of its symbols. In expectation these weights sum to at least $1/2$. Hence some choice gives at least $e^{2h-2r}/2=m^{2-o(1)}$ good pairs with at most $e^{h/2+r}=m^{1/2+o(1)}$ product symbols. Discard unused representatives.
+
+At a finite place, the two sets are separated at depth $u$ on each side, with good product orders below $2u$. Proposition~\ref{prop:local} with $\rho=e^{-s}$ and $R=t/s$ gives $s=O(b)$, ruling out the first alternative, and $p\le m^{1/2+o(1)}$. Under the second alternative every retained first representative is outside $E$. The large subset given by that input has size at most
+\[
+ p e^{-\beta b} m^{1/2+o(1)}\le m^{1+o(1)}e^{-\beta b},
+\]
+a contradiction because $\log m=O(b)$.
+
+At infinity partition each set by the four coordinate grid indices modulo three and retain the pair of parts giving the most good pairs. This loses only a fixed factor and gives internal separation at least $e^{-u}$. The good product moduli exceed $e^{-4u}$. Choosing one product per occupied output square gives errors $O(e^{-t})\le e^{-t/2}$. This contradicts the complex assertion of Proposition~\ref{prop:local} with $\rho=e^{-s}$ and $R=t/(2s)$. This proves the strictness assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:two-law}
+Let $\rho,\omega$ be laws as above, and assume that each axis has $\omega$-mass at most $1/2-\alpha$ for a fixed $\alpha>0$. Take $X$ of law $\rho$ and write $g_{\rho\sigma}$ for $g$ in Lemma~\ref{lem:one} with pin law $\sigma$. For $\sigma=\rho$ take an independent copy including the history. Then
+\[
+ g_{\rho\omega}\ge h/2-o(b).
+\]
+Equality up to $o(b)$ implies $g_{\rho\rho}\ge h/2-o(b)$. If equality holds up to $o(b)$ in both bounds, then $h=o(b)$.
+\end{lemma}
+\begin{proof}
+Pass to subsequences with limits for the normalized entropies and for the $\rho$-masses of the axes ranked in decreasing order, padding with zeros. Denote those mass limits by $p_i$, $i\ge1$. Since intersections have vanishing mass, their sum is at most one. Retain an initial list growing sufficiently slowly that its log size is $o(b)$, its total mass with multiplicity tends to $\sum_{i\ge1}p_i$ and the total pairwise overlap tends to zero. Give each site the index of its first retained axis or type zero if it lies in none. Put $p_0=1-\sum_{i\ge1}p_i$.
+
+On type zero of positive limiting mass, all axis probabilities tend to zero since the largest omitted mass tends to zero. On any fixed positive type $i\ge1$ with $p_i>0$, all but a vanishing fraction of sites by probability lie in a single class at depth $s$ of its defining coordinate, by the pair condition. We may restrict to that class in lower bounds at cost $o(b)$ by the entropy chain rule. Let $h_i$ be limits of $\mathsf H(M(X)\mid U,\text{type}=i)/b$ for the types of positive limiting mass, passing to a further subsequence. Then $h/b\to\sum_i p_i h_i$, since the type has entropy $o(b)$ and the tails have arbitrarily small mass.
+
+Condition further on the first type and apply Lemma~\ref{lem:one} against $\omega$. This yields
+\[
+ \liminf (g_{\rho\omega}-h/2)/b\ge \alpha\sum_{i\ge1}p_i h_i.
+\]
+In the equality case all terms on the right vanish. A positive limit of $h/b$ now requires $p_0 h_0>0$. In the experiment with two copies, keep the contribution of first type zero and split the pin by whether it also has type zero. For each part of positive limiting probability, Lemma~\ref{lem:one} gives a lower limiting bound of $h_0/2$ after normalization. Thus $\liminf g_{\rho\rho}/b\ge p_0h_0/2$. When both types are zero, the limiting mass is $p_0^2$. The strict inequality in the lemma for this part precludes equality in the total. This proves the claims by subsequences.
+\end{proof}
+
+\subsection{A common record}
+
+\begin{theorem}\label{thm:record}
+For every finite list of observations satisfying the uniform hypotheses of Section~\ref{sec:entropy} there exists a single function $U$ of a site taking $\exp(o(F(n)))$ possible values such that
+\[
+ \sup_M \mathsf H_\pi(M\mid U)=o(b).
+\]
+\end{theorem}
+\begin{proof}
+Take $k=\lceil(\log\log n)^2\rceil$, $R=kb$. We first prove that for any $k$ members of the list the fine word $W$ has entropy $o(R)$ under $\pi$. Suppose otherwise. The normalized information $J=-R^{-1}\log\Pr_\pi(W)$ has tail $\Pr(J>C+r)\le e^{-rR}$ for $r>0$, by the word alphabet bound. Take a subsequential limiting law of positive mean and let $a>0$ be the top of its support.
+
+Restrict $\pi$ to $|J-a|\le\epsilon$ and to $J\le a+\epsilon$, and normalize to obtain $\rho$ and $\omega$, respectively. Take $\epsilon$ decreasing to zero through continuity thresholds sufficiently slowly. The second event has probability tending to one and the first has positive lower limiting probability at every fixed threshold. By diagonal choice the negative logarithms of both probabilities are $o(R)$, and all small joint atom, exceptional probability, entropy error and pair error assumptions remain valid under both laws, including the mixed boundary errors. Indeed the loss in a probability or a conditional entropy is at most the reciprocal of the restriction probability and the loss for two independent sites at most the product of the reciprocals. Lemma~\ref{lem:axis} gives a uniform gap below $1/2$ for every axis under $\omega$.
+
+Both restrictions are unions of word classes. The costs under either restricted law are thus everywhere at most $(a+o(1))R$, and $\mathsf H_\rho(W)=(a+o(1))R$. The largest site probability is $e^{o(R)}/n$ or smaller. By Lemma~\ref{lem:word-upper} the entropy of the product word is at most $aR/2+o(R)$ both under $\rho\times\omega$ and under $\rho\times\rho$.
+
+At position $j$ use the preceding fine symbols of each site as its history in Lemma~\ref{lem:two-law}. Write $A_j$ for the pair of fine symbols, $D_j$ for the product symbol and $h_j,g_{\rho\omega,j},g_{\rho\rho,j}$ for the three entropies of that lemma. Rounding costs only $O(k)$ in the following chain rule estimate, valid for either pair of laws:
+\begin{align*}
+ \mathsf H(D_1,\ldots,D_k)
+ &\ge \sum_j \mathsf H(D_j\mid A_{<j})-
+ \sum_j\mathsf I(D_j;D_{<j}\mid A_{<j})\\
+ &\ge \sum_j \mathsf H(D_j\mid A_{<j})-O(k).
+\end{align*}
+Indeed, by first conditioning on $D_j$,
+\[
+ \mathsf H(D_{\le j}\mid A_{\le j})
+ \le \mathsf H(D_{<j}\mid A_{<j})
+ -\mathsf I(D_j;D_{<j}\mid A_{<j})
+ +\mathsf H(D_j\mid A_j).
+\]
+Sum and use $\mathsf H(D_j\mid A_j)=O(1)$.
+
+For a uniformly chosen position take a subsequential limiting law of the bounded triple $(h_j,g_{\rho\omega,j},g_{\rho\rho,j})/b$. Its first mean is $a$ by the chain rule. The other two means are at most $a/2$ by the preceding estimates. Every support point $(x,y,z)$ is approached by deterministic choices of positions on a subsequence. Lemma~\ref{lem:two-law} implies $y\ge x/2$ there, and if $y=x/2$ then $z\ge x/2$. Equality in both implies $x=0$. The means therefore force both equalities almost surely and hence $a=0$, a contradiction.
+
+For a nonempty family, choose the $k$ members successively, at each step maximizing the entropy of the fine symbol conditional on those already chosen, with repetitions allowed. These maxima can only decrease as we condition on more symbols. Their sum is $o(kb)$. Thus, after all $k$ choices, the maximum conditional entropy is $o(b)$ and the word has at most $\exp(O(kb))=\exp(o(F(n)))$ values. For an empty list take a constant.
+\end{proof}
+
+\begin{corollary}\label{cor:record-chord}
+Suppose the list is indexed by distinct places. Then
+\[
+ \sum_v w_v t_v\le B\exp(o(b)).
+\]
+\end{corollary}
+\begin{proof}
+For finite places apply Lemma~\ref{audit:entropy-chord} to $U$ of Theorem~\ref{thm:record}, using $B\to\infty$ from Proposition~\ref{prop:lower}. The maximum joint mass at depth $t_v/2$ is $o(1)$ since $t_v/2>u_v$ eventually and the coarse masses vanish uniformly. For infinite places we detail the change in the same conditional experiment. The joint nonconcentration of Theorem~\ref{st:compact} gives, for some fixed $\kappa>0$, a fraction bounded below of selected triangles with a leg having gap at least $\kappa$ in at least one normalized coordinate and with $h(\lambda_I)\le C B$. Indeed the ordered leg distribution is dominated by a constant times the independent site law by the cycle rule. Use Markov's inequality for the height. Take these as the good triangles at the place. The identical entropy estimate in Lemma~\ref{audit:entropy-chord} gives probability at least $\exp(-o(b))$ of two good triangles of different rotations with the three corresponding grid symbols equal, conditional sampling being taken over the common record of the three sites. The common sampling law is independent of the place.
+
+Use the coordinate witnessing the gap in the first triangle. Both pairs of leg differences in this coordinate have maximum norm at least $\kappa/2$, and corresponding differences differ by $O(e^{-t_v})$. Their projective chord is $O_\kappa(e^{-t_v})\le e^{-t_v/2}$ since $t_v\to\infty$ uniformly. In the second coordinate the ratios are inverted, which leaves the chord unchanged. The product formula bounds the sum of $w_vt_v/2$ on the event for any fixed pair by $2C B+\log 2$, including possible negative contributions at infinity. Taking expectations gives the assertion.
+\end{proof}

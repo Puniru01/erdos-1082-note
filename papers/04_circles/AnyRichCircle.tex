@@ -1,0 +1,986 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\zetae}[1]{\zeta_{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A circle containing more points than distances\\[4pt]
+\large A proposed all-orders reduction for Erd\H{o}s problem 1082(i)}
+\author{Puniru}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Puniru},pdftitle={A circle containing more points than distances - A proposed all-orders reduction for Erdos problem 1082(i)},pdfsubject={Erdos 1082(i) - Research note - Version 1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite planar set with no three collinear points determine
+$k$ distinct distances. We propose a computer-assisted proof that
+if a circle contains more than $k$ of its points, then the set has
+at most $2k+1$ points. The proof uses the structure of small
+difference sets on a circle, a reflection argument, estimates on
+angular increments, and finite polynomial tests over cyclotomic
+fields. It does not use a classification of planar sets with a
+bounded number of distances.
+\end{abstract}
+
+\section{Reduction to a quotient on the circle}
+
+\begin{theorem}\label{th:main}
+Suppose a finite planar set $P$ with no three collinear points
+determines at most $k$ positive distances. If $|P|\ge 2k+2$,
+then every circle contains at most $k$ points of $P$.
+\end{theorem}
+
+Write $D$ for the number of distinct positive distances in~$P$.
+Theorem~\ref{th:main} gives $D\ge\lfloor |P|/2\rfloor$ whenever
+some circle contains more than $D$ points.
+In particular, this bound holds if two circles cover all but at most
+one point of~$P$. The circles need not be concentric. Indeed, if the
+bound failed, we would have $|P|\ge 2D+2$. Each circle would then
+contain at most $D$ points by Theorem~\ref{th:main}, giving
+$|P|\le 2D+1$, a contradiction. Section~\ref{sec:verification}
+describes the two programs used in the proof.
+
+There is no such $P$ for $k=0,1$. For $k=2$ any six sites give a
+monochromatic triangle, since three edges of the same colour meet at
+some vertex and we may inspect the three other endpoints.
+Normalize this equilateral triangle to the unit circle, so that the
+squared side length is $3$. Each further point lies on a symmetry
+axis, with a signed coordinate $r$ along the ray from the centre to one
+vertex. Its squared distances are $(1-r)^2$ and $1+r+r^2$.
+They coincide only at the centre. Otherwise one equals $3$, so the
+possibilities for $(r,\text{other squared distance})$ are
+\[
+ (-2,9),\qquad (1+\sqrt3,6+3\sqrt3),\qquad
+ (1-\sqrt3,6-3\sqrt3).
+\]
+The centre would instead require the other squared distance to be one.
+Thus two additional sites would have the same nonzero signed
+coordinate on different axes. Their squared distance $3r^2$ is
+neither of the two prescribed values. Henceforth take $k\ge3$.
+
+Assume that $t>k$ points of $P$ lie on one circle, counting every point
+on that circle. Send it to the unit circle and denote its angles by
+$A\subset\T=\mathbb R/2\pi\Z$. Define
+\[
+ \begin{gathered}
+ D=A-A,\qquad H=\operatorname{stab}(D),\qquad h=|H|,\qquad
+ \epsilon=h\bmod 2 ,\\
+ A^*=A+H,\qquad m=|A^*/H|,\qquad\delta=mh-t .
+ \end{gathered}
+\]
+The number $I$ of positive chord lengths is $\lfloor |D|/2\rfloor$.
+Kneser's theorem \cite[Theorem A]{Lev} gives
+$(2m-1)h\le |D|\le 2I+1\le2t-1<2mh$. Since $|D|$ is divisible by $h$,
+\begin{equation}\label{eq:initial}
+ |D|=(2m-1)h,\qquad I=mh-\lceil h/2\rceil,\qquad
+ k-I\le \lceil h/2\rceil-1-\delta .
+\end{equation}
+
+An observer is a point $r e^{i\phi}\in P$ with $0<r\ne1$.
+At least one observer exists. Indeed
+\begin{equation}\label{eq:outside}
+ |P|-t\ge(m-1)h+\delta+2-\epsilon .
+\end{equation}
+If the only point off the circle were the centre, then
+$m=1$, $\delta=0$, $h$ would be odd and $k=(h-1)/2$.
+The radius gives a further distance, since a regular polygon of
+odd order has no chord subtending $\pi/3$.
+Each observer has $2\phi\in A+A$, since it sees two members of $A$
+at the same distance. Say a target angle $a$ is matched if the distance
+to $e^{ia}$ is one of the $I$ positive chords of $A$. Its matching
+condition is
+\begin{equation}\label{eq:match}
+ Y=1-r^2+rX,\qquad X=2\cos(a-\phi),\quad
+ Y=2\cos y,\quad y\in D\setminus\{0\}.
+\end{equation}
+Since any distance from the observer occurs at most twice on the unit
+circle, the number $M_0$ of matched angles of $A$ satisfies
+\begin{equation}\label{eq:raw}
+ M_0\ge t-2(k-I)\ge (m-1)h+\delta+2-\epsilon .
+\end{equation}
+
+For $m=1$ the set $A$ lies on a regular $h$-gon.
+For $m\ge2$ write $B$ for its image in $\T/H$. The difference set
+$B-B$ has size $2m-1$ and trivial stabilizer. Kemperman's structure
+theorem \cite[Theorem C]{Lev}, applied to $(B,-B)$, gives the following
+alternatives:
+\begin{enumerate}
+\item $B$ is an arithmetic progression. The step has order
+$q\ge2m$, allowing infinite order. Indeed $q\ge2m-1$ and equality
+would make $B-B$ a nontrivial subgroup.
+\item $B$ lies in a coset of a group of order $2m$, so $A$ lies in
+a regular $2mh$-gon.
+\end{enumerate}
+For clarity, in the non-elementary alternative of the structure
+theorem each set would have at most one incomplete coset of a
+nontrivial finite subgroup. Both must have one, since a periodic
+summand makes the sum periodic. The incomplete cosets are negatives
+of one another. Their images in the new quotient must give a unique
+representation of zero. Every occupied coset gives such a
+representation, so each set has just one occupied coset and the
+original pair is elementary. Among the elementary cases type I is
+excluded by $m\ge2$, type III has periodic sum, and types II and IV
+give the two alternatives above.
+
+If $m\le4$ the second alternative already gives a progression.
+For $m=2$ this is immediate. In the group of order $2m$, the unique
+missing difference must be the antipode. Thus one element of each
+antipodal pair is chosen. For $m=3$ all choices are consecutive triples
+apart from the two cosets of the subgroup of order three, which are
+periodic. For $m=4$ the sixteen choices are the eight translates of
+$\{0,1,2,3\}$ and the eight translates of $\{0,3,6,1\}$ modulo eight.
+
+\section{Subsets of regular polygons}
+
+Write $\zeta_u=e^{2\pi i/u}$ and $\tr(x)=x+x^{-1}$. For a positive
+integer $u\ge2$ put $\rho=\zeta_{2u}$ and
+\[
+ R_i=\tr(\rho^i),\qquad
+ X_e=\{R_i:0\le i\le u,\ i\equiv e\bmod 2\}\quad(e=0,1),
+ \qquad Y=X_0\setminus\{2\}.
+\]
+A regular $u$-gon has positive squared chords $\{2-y:y\in Y\}$.
+For any subset of this polygon the input traces in~\eqref{eq:match}
+at any observer lie in one $X_e$, by $2\phi\in A+A$.
+Let $A_u,B_u,C_u$ be upper bounds for the number of distinct
+solutions of $y=c+dx$, with $c,d\ne0$, in the following three cases,
+maximizing over the choices of $e,f$:
+\begin{align*}
+ A_u:\ &x\in X_e,\quad y\in X_f,\\
+ B_u:\ &x\in X_e,\quad y\in Y,\quad c+d^2=1,\\
+ C_u:\ &x\in X_0,\quad y\in Y,\quad c+2d=2.
+\end{align*}
+All three can be taken to be $b=b(u)$, the least integer greater
+than one coprime to $u$. Indeed two distinct solutions give
+$c,d\in\Q(\zeta_{2u})$. Apply the automorphism with exponent $b$
+if $b$ is odd, and $b+u$ otherwise. It sends $x,y$ respectively to
+$\sigma_1 T_b(x),\sigma_2 T_b(y)$ for fixed signs, where
+$T_b(\tr z)=\tr(z^b)$ is monic of degree $b$ with vanishing
+coefficient in degree $b-1$. Substitute the original expression
+for $y$ in the transformed equation. The resulting polynomial in
+$x$ of degree at most $b$ has nonzero coefficient
+$\sigma_2 b c d^{b-1}$ in degree $b-1$.
+
+For $b\ge11$, necessarily $u=210v$ because $b$ is prime. Among
+$2vj+1$ for $1\le j\le8$, at most $3+2+2$ terms have a factor in
+$\{3,5,7\}$. Thus $b\le16v+1$, giving $12b<u$. In particular
+$8b\le u$ whenever $u\ge61$. Also $3b\le\lfloor u/2\rfloor$ for
+$u\ge31$, since $b\le5$ when $31\le u<42$.
+
+\subsection{Small affine intersections}
+
+For $8\le u\le30$ we use the following sharper bounds.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+\toprule
+ u&8&9&10&11&12&13&14&15&16&17&18&19\\ \midrule
+ A_u&3&2&3&2&4&2&3&2&3&2&4&2\\
+ B_u&2&2&2&1&3&1&2&2&2&1&3&1\\
+ C_u&1&1&1&1&2&1&1&1&1&1&2&1\\ \bottomrule
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrrrrrr}
+\toprule
+ u&20&21&22&23&24&25&26&27&28&29&30\\ \midrule
+ A_u&3&2&3&2&4&2&3&2&3&2&5\\
+ B_u&3&2&2&1&4&1&2&2&3&1&5\\
+ C_u&1&1&1&1&2&1&1&1&1&1&3\\ \bottomrule
+\end{array}
+\]
+For $u=18$ there is one additional fact. Three solutions in the
+$B_u$ test with $e=1$ always include output $R_6$.
+
+Here is the finite check. Use the first prime $p$ in the sequence
+$2u\lfloor 10^6/(2u)\rfloor+1+2u j$ for $j\ge0$.
+Reduce $\rho$ to a primitive root of order $2u$ in $\F_p$, taking
+the first $i^{(p-1)/(2u)}$ of this order for $i\ge2$.
+Traces $R_0,\ldots,R_u$ remain distinct since equal traces require
+equal or inverse arguments. For every pair of distinct inputs
+$x_i,x_j$ and ordered distinct pair of outputs $y_a,y_b$,
+interpolate $c,d$ in $\F_p$. If $c=0$ there, verify that the
+numerator $y_a x_j-y_b x_i$ vanishes at every primitive choice
+of the root in $\F_p$. This certifies its vanishing over $\C$.
+Indeed its representative polynomial is divisible by
+$\Phi_{2u}$ modulo $p$, where $\Phi$ denotes a cyclotomic
+polynomial. Hence the value in $\Z[\rho]$ is divisible by $p$.
+All complex conjugates have modulus at most eight, forcing the
+value to be zero by the norm. Discard just these cases.
+For all remaining interpolations count the matching inputs in the
+appropriate sets modulo $p$, imposing the displayed equations on
+$c,d$ for $B_u,C_u$. Maximize these counts and one.
+Every genuine solution list of size at least two survives with
+its distinct trace indices. The additional check for $u=18$
+records the output indices of these lists.
+
+\subsection{The half-size case}
+
+If $m\ge5$ and $A$ lies in a regular $u=2mh$-gon, we have
+$M_0\le 2B_u$. For $u\ge61$ use $2B_u\le u/4$, contradicting
+\eqref{eq:raw}. For $u\le60$ use the smaller of $b(u)$ and the
+tabulated bound when available. Then
+\[
+ 2B_u < (m-1)h+2-\epsilon
+\]
+except for $m=6,h=1$, as checked for the divisors $m\ge5$ of
+$u/2$ by the verifier. In the exception $t=6$, $k=5$, and every
+observer sees exactly three distinct distances on $A$ with each
+attained twice. Every observer axis must thus preserve $A$ by
+reflection. There is at most one such axis since two reflections
+would give a nontrivial translation period of $A$, hence of $D$.
+That line, counting also a possible centre, cannot hold the six
+points required off the circle.
+
+\subsection{A single occupied coset}
+
+Let $m=1$ and $J=\lfloor h/2\rfloor=I$. First suppose $h=11$ or
+$h\ge13$. We have
+\begin{equation}\label{eq:affcounts}
+ 2B_h+C_h\le J,\qquad 2J+1-2B_h>h/2,\qquad
+ 2B_h+A_h\le J\ \ \text{unless }h=18.
+\end{equation}
+This follows from the table and the bound by $b(h)$ for $h\ge31$.
+
+Each observer sees at least $\lceil t/2\rceil$ distinct distances
+to $A$, at most $B_h$ of which are chords. Call these distances
+its spokes. At distinct radii the two spoke lists share at most
+$A_h$ distances. Indeed equality of squared distances gives an
+affine trace equation with nonzero slope and intercept.
+Consequently two radii would imply
+\[
+ k\ge J+2\lceil t/2\rceil-2B_h-A_h .
+\]
+This excludes distinct radii except possibly for $h=18$.
+
+For $h=18$ this lower bound forces even $t$, $k=t-1$, and equality
+in every term of the union bound. In particular each of the two
+observers sees exactly $t/2$ distances and has three chord hits,
+and their two sets of chord hits must be disjoint. Also
+$k\ge9+t/2-3$ gives $t\ge14$. If two radii occur then every
+observer can be compared with one of different radius, so all
+observer axes preserve $A$ by reflection. For $t=14,16$ there are
+at most $\gcd(18,t)=2$ such axes. In fact fixing one reflection
+embeds this set of axes by composition into the rotations preserving
+$A$, whose order divides both $18$ and $t$. These lines cannot
+hold $|P|-t\ge t$ points. For $t=18$ the input type must be $e=1$
+because all targets come in pairs. The two sets of three chord
+hits then both include output $R_6$, another contradiction.
+
+The observers now have one radius $r$. Different input types at the
+same radius would have disjoint spoke lists, giving $k\ge t$.
+Thus all observers lie on one regular $h$-gon of radius $r$. Their
+number is at least
+\[
+ 2k+1-t\ge 2J+1-2B_h>h/2 .
+\]
+Every rotation by an integer number of steps takes some observer
+to another, by intersecting translates. Their squared distances
+therefore give the full list $r^2(2-Y)$ of scaled chords.
+This list shares at most $C_h$ entries with the unit chords, and
+at most $B_h$ with the squared spokes of a fixed observer, using
+\eqref{eq:match} with $1/r$ for the latter comparison. The three
+lists imply
+\[
+ k\ge 2J+\lceil t/2\rceil-2B_h-C_h\ge t,
+\]
+since $\lfloor t/2\rfloor\le J$.
+
+\subsection{Small regular polygons}
+
+For $2\le h\le10$ and $h=12$ we give a direct finite test.
+The input is a subset $A$ of the $h$ indices, of size
+$J+1\le t\le h$, with $J\le k<t$. All $J$ positive squared chords
+occur. Each noncentral observer lies on one of the lines of angle
+$\pi j/h$, $0\le j<h$. Write its signed radius as $r$ on that
+line. Since $J+\lceil t/2\rceil>k$, at least one of its spokes is
+a chord. Thus $r$ is a root of
+\begin{equation}\label{eq:single}
+ r^2-xr+y-1=0,\qquad
+ x\in\{R_{2i-j}:i\in A\},\quad y\in Y ,
+\end{equation}
+with traces now taken for $u=h$. These are monic equations over
+$\Z[\rho]$. For each prime and primitive root in the table, the
+reduction extends to all the radii simultaneously by integrality
+and lying over. All roots in the residue field belong to
+$\F_{p^2}=\F_p[\sqrt{v}]$, with the nonsquare $v$ in the table.
+
+We may discard the roots $0,\pm1$ after reduction. Indeed $0$ is
+a root precisely when $y=1$, and $\pm1$ are roots precisely when
+$x=\pm y$. These equalities hold after reduction only if they
+already hold in characteristic zero, by distinctness of the traces
+and the check that $R_i=1$ for $0\le i\le h$ occurs exactly at
+$i=h/3$. When one of these three numbers is a root, the other root
+is $x$ minus that number. A repeated forbidden root is also
+detected exactly, since it requires $x=0,\pm2$ and the check gives
+$R_i=0$ precisely at $i=h/2$.
+
+Enumerate all $A$ up to cyclic translation and all indicated $k$.
+Start with the positive squared chords. For line $j$ there are
+$2-\#\{i\in A:2i=j\bmod h\}$ free positions by noncollinearity.
+Also try a centre if each line has at least one free position,
+subtracting one from each capacity and including squared distance
+one. On each line try every multiset of the admissible roots
+of~\eqref{eq:single} of size up to the free capacity. Insert all
+its squared spokes and all squared distances to previously inserted
+observers, including those on the same line and the centre if present.
+For signed radii $s,r$ on lines $i,j$ the latter expression is
+$s^2+r^2-srR_{j-i}$. Discard a branch only when the number of
+residue labels exceeds $k$. Coincident reductions are allowed,
+and a reduced label of zero is counted like any other label.
+Thus any real example would survive.
+
+The table gives the number of inputs $(A,k)$ and the minimum
+deficit $2k+2-t-a$ over retained branches, where $a$ counts
+inserted points off the polygon, including a chosen centre.
+\[
+\begin{array}{r|rrrrr}
+\toprule
+ h & p & \rho\bmod p & v & \text{inputs} & \text{minimum deficit}\\ \midrule
+ 2&10009&3303&7&1&1\\
+ 3&10009&1045&7&3&1\\
+ 4&10009&792&7&3&2\\
+ 5&10061&1934&2&7&1\\
+ 6&10009&1470&7&8&2\\
+ 7&10039&2409&3&18&1\\
+ 8&10177&495&5&22&2\\
+ 9&10009&3065&7&55&1\\
+ 10&10061&269&2&70&2\\
+ 12&10009&3107&7&244&2\\ \bottomrule
+\end{array}
+\]
+Every deficit is positive. This completes the regular cases.
+
+\section{Bounds on the length and spacing of a progression}
+
+Suppose now that $B$ is an arithmetic progression and $m\ge2$.
+Rotate so that $A^*$ consists of $j\theta+H$ for $0\le j<m$.
+The order of $\theta$ modulo $H$ is $q\ge2m$. For each observer
+there is a unique index $0\le p\le 2m-2$ with
+$2\phi\in p\theta+H$. Put
+\[
+ d=|p-m+1|,\qquad l=m+d,\qquad v=2m-1.
+\]
+The reflected target set
+$\widetilde A=A^*\cup(2\phi-A^*)$ has the two index intervals
+$[0,m-1]$ and $[p-m+1,p]$. Their union consists of $l$
+successive indices and has midpoint $p/2$. At most $2\delta$
+targets are absent from $A\cup(2\phi-A)$, whose distances from
+the observer are exactly the distances to $A$. Thus the number
+$M$ of matches in $\widetilde A$ satisfies
+\begin{equation}\label{eq:reflected}
+ M\ge lh-2\delta-2(k-I)\ge lh-B_0,\qquad
+ B_0=h-2+\epsilon .
+\end{equation}
+Here and below the chord library consists of the original $I$
+distances. We have not added any points to $P$.
+
+\subsection{Two cosets}
+
+\begin{lemma}\label{le:norm}
+Let $U,V$ be arbitrary rotations of the $h$th roots of unity.
+For $C,D\in\C$ with $CD\ne0$, there are at most $4b$ ordered pairs
+$(u,v)\in U\times V$ satisfying
+\begin{equation}\label{eq:relation}
+ v+v^{-1}=C+D(u+u^{-1}),
+\end{equation}
+where $b$ is the least integer greater than one coprime to $h$.
+\end{lemma}
+\begin{proof}
+Write $u=\alpha z$, $v=\beta w$, where $z^h=w^h=1$ and the offsets
+$\alpha,\beta$ are fixed. The rows $(1,z,z^{-1},w,w^{-1})$
+of solutions have rank at most four over $\C$, hence over
+$\Q(\zeta_h)$ by minors. Apply $\zeta_h\mapsto\zeta_h^b$ to a
+nonzero relation over this field. Reabsorbing the offsets gives
+\begin{equation}\label{eq:brel}
+ A+B u^b+B' u^{-b}+E v^b+E' v^{-b}=0
+\end{equation}
+on all solutions, with coefficients not all zero.
+
+Use $u$ as an indeterminate, $Y=C+D(u+u^{-1})$ and
+$P=u^b(A+B u^b+B'u^{-b})$. Over $\C(u)$ the polynomial
+$v^2-Yv+1$ is irreducible. In fact the two quadratics
+$u(Y\pm2)$ have disjoint nonzero roots, and cannot both have
+double roots since $(C+2)^2\ne (C-2)^2$. Thus $Y^2-4$ is not a
+square. Multiplying the left side of~\eqref{eq:brel} by $u^b$
+and then by its conjugate under $v\leftrightarrow v^{-1}$ gives
+\[
+ \Psi(u)=P^2+P u^b(E+E')T_b(Y)
+       +u^{2b}\big((E-E')^2+EE'T_b(Y)^2\big).
+\]
+This is a polynomial in $u$ of degree at most $4b$.
+If it vanished identically, the relation~\eqref{eq:brel} would
+hold in the quadratic extension. Subtracting its conjugate gives
+$E=E'$, since $v$ cannot be constant. In $P+u^b E T_b(Y)$ the
+degree $2b-1$ coefficient equals $E b C D^{b-1}$, forcing $E=0$.
+This contradicts the nonzero relation. Thus $\Psi\ne0$.
+Every solution contributes a root. If two distinct $v$ occur for
+a given $u$, the quadratic has two simple local analytic branches,
+and both factors of the norm vanish there, giving multiplicity at
+least two. This proves the ordered-pair bound.
+\end{proof}
+
+Apply Lemma~\ref{le:norm} with $m=2$, taking the two cosets
+of $A^*-\phi$ as input and the three of $D$ as output in
+\eqref{eq:match}, for an arbitrary observer.
+Each matched angle of $A$ gives two output angles except at the
+diameter, an exception occurring for at most two targets. Thus
+\begin{equation}\label{eq:two}
+ 2M_0-2\le24b(h),\qquad h+1-\epsilon\le12b(h)
+\end{equation}
+by~\eqref{eq:raw}. In particular $h\le60$.
+Indeed $b\ge11$ was excluded by $12b<h$, and if $h>60$ we
+would need $b=7$, $h\le84$ and $30\mid h$.
+
+\subsection{Choosing a reflection}
+
+\begin{lemma}\label{le:far}
+If $m\ge3$, some observer has
+$d\ge\lfloor m/3\rfloor$.
+\end{lemma}
+\begin{proof}
+For fixed $p$, the corresponding lines through the centre are
+indexed by the $h$ choices of $2\phi\in p\theta+H$.
+There are at most $2h$ incidences of points of $P$ with these
+lines. For even $p$, they already contain all members of $A$ in
+the coset with index $p/2$. As $p$ varies over even indices,
+the total deficit of these cosets from size $h$ is $\delta$.
+If all observers have $d\le d_0$, these lines for
+$m-1-d_0\le p\le m-1+d_0$ cover all points of $P$ off the circle,
+including the centre if present. Hence
+\[
+ (m-1)h+\delta+2-\epsilon
+ \le |P|-t
+ \le h\sum_{p=m-1-d_0}^{m-1+d_0}\bigl(1+(p\bmod 2)\bigr)+\delta
+ \le h(3d_0+2)+\delta.
+\]
+The first inequality follows from $|P|\ge2k+2$ and~\eqref{eq:initial}.
+For $d_0=\lfloor m/3\rfloor-1$ this is impossible.
+\end{proof}
+
+Choose such an observer when $m\ge3$. For a matched target let
+$x\in[-\pi,\pi)$ be its angle minus $\phi$, and put
+\[
+ F(x)=\arccos((1-r^2)/2+r\cos x)\qquad (0\le x\le\pi)
+\]
+on the part of that interval where the expression is defined.
+Use the signed output $y=F(x)$ for $x\ge0$, and $y=-F(-x)$
+otherwise. We have $y\ne0$ and $y\in D$ modulo $2\pi$.
+The radius is less than three by~\eqref{eq:reflected}, since
+a radius at least three would allow at most one matching target.
+
+\begin{lemma}\label{le:curv}
+Take the intervals between successive matches of the same sign of
+$x$, with zero on the positive side. Write $u,w>0$ for the changes
+in $x,y$. If $r<1$, we have $w<u$ and each pair $(u,w)$ occurs
+at most four times. If $r>1$, each pair occurs at most twice.
+\end{lemma}
+\begin{proof}
+Put $q=\cos x$. In the interior of the positive domain,
+\[
+ F'=\frac{r\sin x}{\sin F},\qquad
+ F''=\frac{r(1-r^2)}{4\sin^3 F}
+        \big((3+r^2)q-2r(1+q^2)\big).
+\]
+For $0<r<1$ the bracket is increasing in $q\in[-1,1]$,
+changing sign once, and
+\[
+ \sin^2 F-r^2\sin^2 x=(1-r^2)((3+r^2)/4-rq)>0 .
+\]
+Hence $F'<1$ and $F'$ first increases and then decreases.
+For each $u>0$, $F(x+u)-F(x)$ is strictly increasing when both
+endpoints are on the increasing part of $F'$, and strictly
+decreasing when both are on its decreasing part.
+On the intervening range its derivative is strictly decreasing.
+Thus the difference takes each value at most twice.
+For $1<r<3$ the bracket has negative discriminant as a quadratic
+in $q$ and is negative. Then $F''>0$ and the difference increases
+strictly. The endpoint conclusions follow by continuity.
+Reflecting the negative side doubles the bounds.
+\end{proof}
+
+
+\subsection{A weighted count of angular increments}
+
+Measure the angles in units of $2\pi/h$.
+Put $\alpha=h\theta/(2\pi)$ modulo one. The input and output
+grids, containing respectively all the $x$ and all the $y$, are
+translates of
+\[
+ G_s=\Z+\{0,\alpha,\ldots,(s-1)\alpha\},\qquad s=l,v .
+\]
+Write $j_s(u)$ for the minimum number of consecutive gaps in $G_s$
+with sum $u$ when this sum occurs.
+For a grid $G_s$ with $s\ge3$, choose $1\le P,Q<s$ minimizing respectively
+$a=\{P\alpha\}$ and $b'=\{-Q\alpha\}$, where braces are fractional
+parts. Then $P+Q\ge s$, since otherwise their sum would yield
+a smaller positive fractional part in one direction, or a period
+less than $s$. The circular successor at index $i$ is
+\[
+ i\longmapsto
+ \begin{cases}
+ i+P & i<s-P,\\
+ i+P-Q & s-P\le i<Q,\\
+ i-Q & i\ge Q.
+ \end{cases}
+\]
+In the first range a shorter negative move $-j$ would have
+$j\le i<Q$ and $\{-j\alpha\}<a$, giving a smaller positive
+fractional part at $P+j<s$. The third range is symmetric.
+In the middle range the indicated move is available and has length
+$a+b'<1$. A shorter positive move $j<P$ would have
+$a<\{j\alpha\}<a+b'$, contradicting minimality of $b'$ by
+subtracting $P$. A shorter negative move is excluded symmetrically.
+Thus there are at most three single-gap lengths. Call the moves
+$+P,-Q,P-Q$ types $A,B,C$, respectively. 
+
+\begin{lemma}\label{le:two}
+At most two distinct lengths of two-step increments in $G_s$
+are absent from its list of one-step increments.
+\end{lemma}
+\begin{proof}
+Successive equal types $AA,BB,CC$ respectively require
+$2P<s$, $2Q<s$, $2\min(P,Q)>s$. The last condition follows
+since a translation by $P-Q$ stays within the interval of length
+$P+Q-s$ only if $|P-Q|<P+Q-s$. Thus at most one repeated type
+can occur. Adjacent $A,C$ in either order require $P<Q$, whereas
+adjacent $B,C$ require $Q<P$, by the index changes above.
+Finally the sum from $A,B$ is already present if $C$ occurs.
+When $C$ is absent the only possible mixed pair is $A,B$.
+\end{proof}
+
+The number of intervals from Lemma~\ref{le:curv} is at least
+$M-2\ge(l-1)h-\epsilon$. Their interiors are disjoint in each
+coordinate. The matches are symmetric in the input angle, and
+there are at least three, so both signs occur. The two intervals
+omitted in passing from cyclic order to separate intervals on
+the two sides each use at least one input gap. The output gaps
+adjacent to zero are omitted since no output equals zero and
+all intervals stay on one side. Therefore
+\[
+ \sum j_l(u)\le lh-2,\qquad \sum j_v(w)\le vh-2.
+\]
+Use $e(u,w)=\max(0,5-2j_l(u)-j_v(w))$. Summing
+$5\le 2j_l(u)+j_v(w)+e(u,w)$ over these intervals gives
+\begin{equation}\label{eq:weighted}
+ (3l-v-5)h\le 5\epsilon-6+
+ \begin{cases}
+  4\sum_{w<u} e(u,w),&r<1,\\
+  2\sum_{u,w} e(u,w),&r>1,
+ \end{cases}
+\end{equation}
+where each sum on the right counts only distinct increment pairs.
+Only single input gaps contribute, and for each one the sum over
+$w$ is at most $2\cdot3+2=8$ by Lemma~\ref{le:two}.
+
+For the shortest input gap $a_0$, at most two distinct output
+increments can be smaller. Indeed each has the form $\{j\alpha\}$
+with $l\le |j|<v$, as indices of absolute value less than $l$
+give increments of $G_l$. Two different such increments with
+indices of the same sign would differ by a positive increment
+of $G_l$ below $a_0$, since their indices differ by less than $l$.
+Thus the inner sum in~\eqref{eq:weighted} is at most
+$4+2\cdot8=20$, and the unrestricted one at most $24$.
+Using $3l-v-5=m+3d-4$, we obtain
+\begin{equation}\label{eq:bound}
+ (m+3\lfloor m/3\rfloor-4)h\le79\qquad(m\ge3).
+\end{equation}
+The left side is at least $(2m-6)h$, so $m\le42$.
+For $m=3,4,5$ we obtain respectively $h\le39,26,19$, and
+for $m\ge6$ we have $mh\le79$. Together with~\eqref{eq:two}
+these bounds imply $4\le mh\le120$ in every case.
+
+\section{A finite filter for the angular step}
+
+For $m\ge3$ we use the observer of Lemma~\ref{le:far}.
+For $m=2$ we test both possible values of $l$, so that any
+surviving restriction applies to every observer.
+
+\subsection{Inputs, outputs and normalization}
+
+Put $H_0=2h$, $\rho=\zeta_{H_0}$, $z=e^{i\theta/2}$.
+The order of $z^{H_0}$ is $q\ge2m$. The target angles in
+$\widetilde A$ relative to $\phi$ have complex representatives
+\[
+ \rho^j z^e,\qquad
+ e=1-l,3-l,\ldots,l-1,\qquad j\equiv\eta\bmod2
+                  \quad(0\le j<2h)
+\]
+for one $\eta\in\{0,1\}$, by $2\phi\in p\theta+H$
+and the midpoint $p/2$ of the index interval.
+We may omit outer pairs of layers of exponents without increasing
+the allowance $B_0$ of unmatched targets. Thus it suffices to test
+\[
+ l_0=m+\lfloor m/3\rfloor,\qquad
+ l=l_0,\ l_0+1\quad\text{with }l\le2m-1 .
+\]
+For each tested $l$ form the following lists using
+$T(e,j)=\rho^j z^e+\rho^{-j}z^{-e}$.
+\begin{itemize}
+\item For every $0<e<l$ with $e\equiv l-1\bmod2$, take the inputs
+$T(e,j)$ for $j=\eta,\eta+2,\ldots,\eta+2h-2$, of weight two.
+For odd $l$ also use $T(0,j)$ for $0\le j\le h$ of parity $\eta$,
+of weight two except for weight one at $j=0,h$.
+\item Take the outputs $T(2i,2j)$ for $1\le i<m$, $0\le j<h$,
+and $T(0,2j)$ for $1\le j\le\lfloor h/2\rfloor$.
+\end{itemize}
+The traces within each list are distinct. Equality or inversion
+of arguments would imply $z^{e\pm e'}\in\langle\rho^2\rangle$
+for the relevant sign. The exponent $e\pm e'$ is even and has
+absolute value less than $2q$, forcing it to be zero. The
+lists use just one representative per inverse pair. The input
+weights sum to $lh$ and the output list has size $I$.
+
+If $h\ge2$, the smallest positive exponent $e$ supplies $h$
+inputs of weight two. More than $h/2$ must match by
+\eqref{eq:reflected}, so two consecutive ones in cyclic order
+match. Replacing $z$ by $\rho^a z$ does not change the progression
+modulo $H$. Choose $a$ so that these two inputs have indices
+$\eta,\eta+2$ in the new list. When $l$ is even, $e=1$ and
+we can take $\eta=0$. When $l$ is odd, $e=2$ and we keep the
+original $\eta$. All other layers shift compatibly because
+their exponents have the same parity. Use the indicated two
+matching inputs as anchors $A_1,A_2$. For $h=1$ all inputs
+match. Again normalize $\eta=0$ for even $l$, retaining both
+choices for odd $l$, and take the two lowest nonnegative
+exponents in the list as anchors.
+
+Enumerate all ordered distinct output anchors $U,V$.
+For $d=A_2-A_1$, $f=V-U$, the only possible radius is $r=f/d$.
+The anchor equation and the equation for a further input $X$
+with output $Y$ are, respectively,
+\begin{align}
+ E&=f^2+d(UA_2-VA_1-d)=0, \label{eq:pair}\\
+ F_{XY}&=(Y-U)d-f(X-A_1)=0 . \label{eq:third}
+\end{align}
+These are Laurent polynomials in $z$ over $\Z[\rho]$.
+When $(U,V)$ is identically $(A_1,A_2)$ or its negative we
+discard the case, since the radius would be $1$ or $-1$.
+Further matches may never use $U,V$ again.
+
+Use $E$ as a starting polynomial when it is nonzero.
+If it vanishes identically, consider each further input $X$
+for which none of the possible $F_{XY}$ vanishes identically.
+Test all these $F_{XY}$ as starting polynomials until the
+accumulated weight of such inputs exceeds $B_0$. Then at least
+one of the tested polynomials must vanish in a true example.
+If the weight never exceeds $B_0$, retain the entire anchor
+case for separate treatment.
+
+\subsection{Certifying reduction of the starting polynomial}
+
+The subsequent calculation uses a prime field, but the step
+has not been assumed algebraic. We justify each discard in
+characteristic zero.
+
+Choose the first prime $p_*\ge200000$ congruent to $1$ modulo
+$H_0$. Send $\rho$ to the least positive integer of order $H_0$
+in $\F_{p_*}^\times$. Compute the starting polynomial by
+expansion. Whenever an extreme coefficient is zero modulo $p_*$,
+verify that it is zero in $\Z[\rho]$ by ordinary integer reduction
+modulo $\Phi_{H_0}$. Remove zero extremes, certifying a possible
+identity by exhaustion. For a nonzero starting polynomial remove
+the lowest power of $z$. The leading and constant coefficients
+are now nonzero modulo $p_*$.
+
+We may remove any exact factor whose roots have
+$\operatorname{ord}(z^{H_0})<2m$. For an order $e$ put
+$g=\gcd(e,H_0)$ and $q'=e/g$. Run through the positive $e$
+with $q'<2m$. Necessarily $e\le H_0(2m-1)\le390$ by
+\eqref{eq:two} and~\eqref{eq:bound}.
+The primitive $e$th roots $\zeta_e^k$ with $k\equiv a\bmod g$,
+for fixed $a$ coprime to $g$, form one orbit over $\Q(\rho)$,
+by the Chinese remainder theorem applied to the automorphisms
+fixing $\rho$. The corresponding monic polynomial $\Psi_{e,a}$
+is obtained from
+\[
+ z^{e/g}-\rho^{(H_0/g)a}
+\]
+by removing the already constructed factors $\Psi_{e',a'}$
+with $e'\mid e$, $e'<e$, $\gcd(e',H_0)=g$ and
+$(e/e')a'\equiv a\bmod g$. Indeed each root of the binomial
+is $\zeta_e^k$ with $k\equiv a\bmod g$. Then $\gcd(k,g)=1$,
+so its order $e'$ has $\gcd(e',H_0)=g$. The listed congruence
+selects exactly these roots of smaller order. Monic division
+also proves integrality of the coefficients in $\Z[\rho]$.
+
+The program constructs these orbit polynomials modulo $p_*$.
+Before dividing by an orbit factor for the $(s+1)$st time,
+it checks exact vanishing of the $s$th Euler derivative
+$(z\,d/dz)^s$ of the original Laurent polynomial at one root
+$\zeta_e^k$ of that orbit. Express both $\rho$ and the test root
+in $\zeta_L$, with $L=\operatorname{lcm}(e,H_0)=q'H_0$, and reduce
+the resulting integer polynomial modulo $\Phi_L$. This verifies
+the required multiplicity in characteristic zero by induction
+on $s$. Distinct orbit factors are relatively prime there, and
+removing powers of $z$ does not affect the test. Each modular
+division is performed only when both exact vanishing and
+modular divisibility hold.
+
+After these divisions the leading and constant coefficients
+remain nonzero modulo $p_*$. Every genuine step $z$ satisfies
+the remaining polynomial, since it is not a forbidden root.
+In the localization of $\Z[\rho]$ at the kernel of the chosen
+reduction, $z$ and its inverse are therefore integral.
+By lying over, reduction extends to a nonzero value of $z$ in
+$\overline{\F}_{p_*}$. All equations~\eqref{eq:third} holding in
+the original configuration still hold there. This argument uses
+no division by a possibly vanishing reduced difference of inputs.
+
+\subsection{Counting matches over the residue field}
+
+Take the squarefree part of the remaining polynomial by dividing
+by its gcd with its derivative, permissible since the degree is
+less than $p_*$. Call the result $G$. Process the further inputs
+in order, keeping a count of the weight lost. For each $X$, run
+over all outputs $Y$ other than $U,V$. Put
+$g_1=\gcd(G,F_{XY})$, clearing powers of $z$. For a nonconstant
+$g_1$, process the next input on $g_1$ at the same loss, then
+replace $G$ by $G/g_1$. After the last $Y$, process the next input
+on whatever remains of $G$, adding the weight of $X$ to the loss.
+Stop a branch when its polynomial is constant or the loss exceeds
+$B_0$. A root already assigned a match need never be tested again
+on the same input, since this test permits the reuse of outputs
+other than $U,V$. Extra matches after reduction can only help a
+hypothetical example.
+
+For each $(m,h)$ satisfying the bounds above with $mh\ge4$,
+the number of normalized input lists is the sum of $1+(l\bmod2)$
+over the at most two values of $l$. Each contributes $I(I-1)$
+ordered anchor pairs. The totals are $597$ lists and
+$1\,108\,944$ pairs. The retained cases are as follows. The
+identity column counts cases where no starting polynomial was forced.
+\[
+\begin{array}{cccrrr}
+\toprule
+ m&h&l&\eta&\text{identity}&\text{residual polynomials}\\ \midrule
+ 2&2&2&0&0&2\\
+ 2&3&2&0&1&4\\
+ 2&4&2&0&0&4\\
+ 2&6&2&0&0&26\\
+ 2&7&2&0&0&12\\ \bottomrule
+\end{array}
+\]
+In particular $m=2$ and every observer has $l=2$, so every
+observer lies on one of the $h$ lines with $p=1$.
+
+\section{The two-coset survivors}
+
+Rotate a reference observer to the positive real ray. In the
+notation of the last section, the full angular set $A^*$ now
+corresponds to $z\mu_h\cup z^{-1}\mu_h$, where $\mu_h$ is the group
+of $h$th roots of unity. Its two cosets are disjoint, and all
+observer lines have directions $\rho^j$ for $0\le j<h$.
+
+\subsection{The cases \texorpdfstring{$h=4,6,7$}{h = 4,6,7}}
+
+Every residual polynomial in these rows is even of degree two
+or four in $z$. Put $T=z^2$. Solve the resulting linear or
+quadratic over $\F_{p_*}$, using both roots in the split case
+and one representative of the conjugate pair in the irreducible
+case. The $4,26,12$ polynomials yield respectively $4,48,12$
+cases up to conjugacy, with four irreducible quadratics in the
+middle row. The following test is carried out in each such field.
+
+Write $R$ for a signed radius on line $j$ and put $S=R/z$.
+In this paragraph all palettes consist of squared distances.
+The chords have palette
+\[
+ \mathcal C=\{2-\tr(\rho^{2k}):1\le k\le\lfloor h/2\rfloor\}
+ \ \cup\ \{2-\tr(T\rho^{2k}):0\le k<h\}.
+\]
+The spokes to $A^*$ have expressions
+\[
+ 1+TS^2-SL_{j,k},\qquad
+ L_{j,k}=T\rho^{2k-j}+\rho^{j-2k},\qquad 0\le k<h,
+\]
+each occurring twice. The verifier checks that the $I$ chord
+entries stay distinct and nonzero, and the $h$ values $L_{j,k}$
+stay distinct on each line used in the test. More than $h/2$
+of these $h$ spokes must match chords by~\eqref{eq:reflected}.
+For every cyclic pair $k,k+1$ and ordered distinct $a,b\in\mathcal C$,
+try
+\[
+ S=(a-b)/(L_{j,k+1}-L_{j,k}).
+\]
+Require that the spoke at $k$ equal $a$ and that at most $B_0/2$
+spoke values fall outside $\mathcal C$. This is a necessary test
+after reduction. In particular each genuine $S$ reduces by its
+displayed expression, since the denominator stays nonzero.
+
+For the reference line $j=0$, every surviving $S$ gives precisely
+$2h-1$ distinct nonzero residues in the union of $\mathcal C$
+and the spokes. Omitting $\delta$ of the original targets removes
+at most $\lfloor\delta/2\rfloor$ complete pairs of spokes and
+does not affect the chord palette. Hence
+\[
+ 2h-1-\lfloor\delta/2\rfloor\le k\le2h-1-\delta .
+\]
+We have $\delta=0$, $k=2h-1$, and $|P|\ge4h$. At least $2h$
+points off the circle must lie on the $h$ lines. A centre would
+leave space on these lines for at most $h$ other such points.
+Therefore there is no centre, and each line contains two observers.
+
+For each reference candidate call its union palette $\mathcal P$.
+All distances must reduce to elements of $\mathcal P$, since
+the reference and the circle already account for $k$ distinct
+residues. Take $j=1$ if $h=4$ and $j=0$ otherwise. Retain the
+candidates on line $j$ with every spoke in $\mathcal P$.
+For every pair $S,S'$ of these candidates, allowing repetitions,
+the verifier finds
+\[
+ T(S-S')^2\notin\mathcal P.
+\]
+This rules out the two observers required on that line.
+
+\subsection{The case \texorpdfstring{$h=2$}{h = 2}}
+
+Here $t=4$, $k=3$, and $A$ is the rectangle
+$(\pm a,\pm b)$ with $a,b>0$, $a^2+b^2=1$. Its three squared
+chords are $4a^2,4b^2,4$. The two coordinate axes must each
+hold two observers, since at least four points are off the
+circle and the centre is forbidden by the antipodal pairs.
+At signed coordinate $r$ on the horizontal axis the two squared
+spokes are $1+r^2\pm2ar$. If they are $4a^2,4b^2$, their sum
+forces $r^2=1$. If they are $4b^2,4$, the difference forces
+$|r|=a$ but the sum gives $r^2=1+2b^2$. The only remaining pair
+$4a^2,4$ gives $r^2=1+2a^2$. The two observers would therefore
+lie at opposite positions at distance greater than two,
+which is impossible.
+
+\subsection{The case \texorpdfstring{$h=3$}{h = 3}}
+
+Here $I=4$, $t=5$ or $6$, and $\delta\le1$. We may work on
+any of the three possible lines, rotating it to the real axis.
+Let $u_i=z\zeta_3^i$ and $X_i=\tr(u_i)$ for $i=0,1,2$.
+The full targets are the $u_i$ and their conjugates. The $X_i$
+are distinct and nonzero. Indeed a collision would require the
+two cosets to coincide, and $X_i=0$ would give
+$z^{2h}=-1$, contrary to $q\ge4$.
+For distinct $i,j,\ell$ we have
+\[
+ X_i+X_j+X_\ell=0,\qquad
+ X_i^2+X_j^2+X_\ell^2=6,\qquad X_jX_\ell=X_i^2-3.
+\]
+The squared chords are $3$ and $4-X_i^2$ for $0\le i\le2$.
+Every signed observer $r$ sees the three distinct squared
+spokes $1+r^2-rX_i$ since at most one target is missing.
+At least two must be chords.
+
+Call a match of spoke $i$ to chord $4-X_j^2$ an arrow $i\to j$.
+An arrow $i\to i$ would imply
+\[
+ 0=r^2-X_i r+X_i^2-3=(r+X_j)(r+X_\ell).
+\]
+The point $-X_j$ lies on both lines joining $u_i$ to $\bar u_\ell$
+and $u_\ell$ to $\bar u_i$. Indeed the first line meets the real
+axis at $(u_i+\bar u_\ell)/(1+u_i\bar u_\ell)=-X_j$, and the second
+is its conjugate. The pairs of endpoints are disjoint, so at
+least one remains intact. This contradicts noncollinearity,
+and the same applies to $-X_\ell$.
+
+An arrow $i\to j$ for $i\ne j$ gives
+\[
+ r^2-X_i r+X_iX_\ell=0.
+\]
+If two arrows occur, they either form a transposition or a chain,
+since their sources and their targets must be distinct. In a
+transposition the two equations give $r=X_\ell$ and then $X_\ell^2=0$.
+For a chain $i\to j\to\ell$, write
+\[
+ x=X_i,\qquad u=r/x,\qquad s=X_j/x=u^2-u-1,\qquad
+ X_\ell/x=-1-s .
+\]
+Thus
+\[
+ x^2=3/(1+s+s^2)=3/(u^4-2u^3+u+1).
+\]
+The second arrow gives $u^2-su+s=0$, or $u^3-3u^2+1=0$.
+It follows that the denominator above is $3u^2$, giving $r^2=1$.
+
+This excludes $k=4$, where all three spokes must match.
+It remains to treat $k=5$, $t=6$. There is one arrow $i\to j$
+and a match to the squared chord $3$. Continue to use $x,u,s$
+as above. If the match to $3$ is at $j$, then
+$x^2(u^2-su)=2$ gives
+\[
+ (u+1)^2(u-2)(2u-1)=0.
+\]
+Both $-1$ and $2$ give $s=1$, and $u=1/2$ puts the observer at
+the midpoint of the chord joining $u_i$ and $\bar u_i$.
+
+For a match at $\ell$ the equation is $x^2u^3=2$, so $u>0$ and
+\[
+ 2u^4-7u^3+2u+2=0,\qquad
+ (X_0X_1X_2)^2=\frac{2(3u^3-2)^2}{u^9}.
+\]
+The second identity uses $s(1+s)=3u^3/2-1$.
+Descartes' rule of signs gives at most two positive roots.
+Substitution at the endpoints gives one in $(0.90,0.91)$
+and one in $(3.38,3.39)$. The displayed rational function
+is below $2/5$ on the first interval and above $2/5$ on the
+second, by bounding numerator and denominator separately at
+the endpoints. The product $X_0X_1X_2$ is fixed on the chosen
+oriented line independently of the arrow, so at most one value
+of $u$ is possible. This also fixes $x$ through
+$X_0X_1X_2=-x^3s(1+s)\ne0$, and thus fixes $r$.
+The three lines can contain at most three observers and a
+centre, short of the required six off-circle points.
+This completes the proof of Theorem~\ref{th:main} subject to
+the finite checks.
+
+\section{Verification}\label{sec:verification}
+
+The complete test uses \texttt{verify\_rich\_circle.py} and
+\texttt{all\_progressions.c}. In the directory containing those
+files and \texttt{all\_progressions\_4\_120.txt}, run
+\begin{verbatim}
+python -B verify_rich_circle.py
+\end{verbatim}
+Use Python 3.10 or later with assertions enabled and a C11
+compiler named \texttt{cc}, or supply the compiler with
+\texttt{--cc} and an optional \texttt{--sysroot}. The Python
+program verifies the regular-polygon bounds, compiles the
+progression filter, compares its entire output with the archive,
+and performs the additional tests on the residual cases.
+The switch \texttt{--replay} checks just the regular polygons
+and the archived residuals, omitting the main polynomial search.
+
+The C computation uses integers of 32 and 64 bits, and all finite
+field products are widened to 64 bits before reduction. Primes
+are verified by trial division and are below $1\,500\,000$.
+The orders of the modular roots and all inverses used in the C
+computation are checked. Each Laurent expression has at most
+$80$ signed terms of coefficient magnitude at most two and exponent
+magnitude at most $192$. The checked derivative order is at
+most six, so the initial absolute sum is bounded by
+$160\cdot192^6<10^{16}$. Integer cyclotomic polynomials are
+built successively from $x^e-1$ by monic division. Their
+coefficients are checked to have absolute value at most ten,
+and every intermediate quotient coefficient at most $1000$ in
+absolute value. For the integer zero tests, every reduction
+step checks a multiplier of magnitude below $10^{16}$ and a
+destination coefficient of magnitude below $10^{18}$ before
+subtracting the product. These bounds suffice for signed
+64-bit operations. The polynomial degree and array bounds
+are checked for the specified ranges. The Python tests use exact
+arithmetic. The single comparison with $h/2$ involves a small
+integer or half-integer, represented exactly in binary.
+
+\begin{thebibliography}{9}
+\bibitem{Lev}
+V.~F.~Lev, \emph{Critical pairs in abelian groups and Kemperman's
+structure theorem}, Int. J. Number Theory \textbf{2} (2006),
+379--396. \href{https://arxiv.org/abs/math/0508179}{Preprint},
+Theorems A and C.
+\end{thebibliography}
+\end{document}

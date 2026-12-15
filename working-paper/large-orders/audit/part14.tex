@@ -1,0 +1,1121 @@
+\section{A selected family of triangles and a covering estimate}
+\label{audit:sec1}
+
+We adapt the fixed-mass argument of \cite[Sections 14--19]{Wang}.
+In these sections $n$ denotes the order of the core.
+The constants in $O(\cdot)$ may depend on the core constants.
+Write $a_{xd}$ for the number of neighbours of $x$ at distance $d$.
+We use $D(P)\le Cn$ and $\sum_d a_{xd}^2\le Cn$ at every pin.
+We use the effective-label count only in proportions of $n$.
+Its upper bound is $\kappa_0 $ on $P$ and its decrease on passing to
+a subset of density $1-a$ is at most $\kappa_0 a$.
+We use these assertions in the sense of
+Lemma~\ref{lem:core} and \eqref{eq:delete}, with further
+subsequences for the limiting densities whenever necessary. In particular, deleting $o(n^2)$ edges
+does not change the limiting effective-label count. Indeed the number
+of labels that drop from multiplicity at least $\delta n$ to below
+$\delta n/2$ is $o(n)$ for fixed $\delta>0$. In the other direction,
+at most $2C\delta n^2$ ordered edges belong to labels of unordered
+multiplicity below $\delta n$.
+
+Recall the family $\mathcal I$ of ordered triples $(x,y,z)$
+defined in Section~\ref{sec:core} by taking the successor $z$ of $y$
+in its chosen cycle at pin $x$. Every repeated directed leg
+occurs exactly once in the first leg position. A site occurs at most
+$n$ times in each of the three positions, and fixing any two positions
+leaves at most two choices. For the two leaf positions this follows
+from the perpendicular bisector. All choices of permutations are made
+before the places or the partitions are specified.
+
+\begin{lemma}[Crossing a finite marking]\label{audit:cross}
+Give the sites marks $(Z,W)$ in a field of characteristic zero,
+using at most $M$ distinct pairs. Suppose the product
+$(Z_i-Z_j)(W_i-W_j)$ is determined by the true distance, and each
+value of each coordinate occurs on at most $(1-\eta)n$ sites.
+At least $b n^2$ of the selected triangles have nonconstant marks,
+with $b>0$ for all sufficiently large $n$, uniformly for fixed $M,\eta$ and core constants.
+\end{lemma}
+\begin{proof}
+Suppose instead that only $o(n^2)$ selected triangles have
+nonconstant marks. Then only $o(n^2)$ repeated directed legs go
+between different marks, since each supplies its own selected
+triangle. Pass to limiting proportions for the finitely many marks,
+fixing the equality patterns of both coordinates. Call a mark live
+if its limiting proportion is positive. The others together account
+for $o(n)$ sites. From each live mark choose a pin with just $o(n)$
+repeated outgoing legs to other marks.
+
+We shall find a coordinate fibre $A$ and assign the live sites
+outside $A$ to at most two of these pins. We require that all
+assigned products be nonzero, with disjoint sets of product values
+for different pins. Here all constructions can depend on the
+finite array. Choose a $\mathbb Q$-linear functional $L$ on the field
+with values in $\mathbb R$ separating the finitely many live first
+coordinates. One may work in their finite-dimensional rational span
+and extend the functional. Let $a$ be the unique live first
+coordinate maximizing $L$. If only one live mark $(a,t)$ occurs in
+this row, take $A=\{W=t\}$. Every live site outside this fibre
+differs from $(a,t)$ in both coordinates, so assign it to that pin.
+
+Otherwise choose two live marks $(a,t_1),(a,t_2)$ with $t_1\ne t_2$
+and take $A=\{Z=a\}$. A live target $(z,w)$ outside this row gives
+products $P_i=(a-z)(t_i-w)$ satisfying
+\[
+ L\left(\frac{P_2}{t_2-t_1}\right)
+ -L\left(\frac{P_1}{t_2-t_1}\right)=L(a-z)>0 .
+\]
+If the second term on the left is negative, assign the target to
+the first pin. Otherwise the first term is positive and we use
+the second pin. The two resulting sets of products are disjoint,
+as required.
+
+Pass to a subsequence with $|P\setminus A|/n\to s\ge\eta$.
+At the chosen pins omit repeated outgoing legs and labels of
+multiplicity below $\delta n$. By \eqref{eq:rare} there remain
+at least $(s-2C\sqrt\delta-o(1))n$ distinct true labels across
+the two lists, since a product value is determined by a label.
+None occurs inside $A$, where all products are zero. Deleting
+$P\setminus A$ and using \eqref{eq:delete} with arbitrarily small
+thresholds below $\delta$ bounds their limiting density by
+$\kappa_0s$. Letting $\delta$ tend to zero contradicts $\kappa_0<1$.
+\end{proof}
+
+Here are two estimates we will need for comparisons, meaning ordered
+quadruples $(p,p',q,q')$ with $|p-p'|=|q-q'|>0$. Their matches are
+$p\mapsto q$ and $p'\mapsto q'$. Give each comparison mass $n^{-3}$.
+For $U\subset P$ write $r_d(U)$ for the ordered edge count of label $d$
+in $U$. The two-apex bound applied on $U$ gives
+\begin{equation}\label{audit:localenergy}
+ \sum_d r_d(U)^2\le |U|\sum_{x\in U,d} a_{xd}(U)^2\le 3|U|^3 .
+\end{equation}
+In particular the comparison mass is at most three.
+The mass with sources together in $U$ and targets together in $V$
+is at most $3(|U||V|)^{3/2}/n^3$. If the sources must belong to
+equal or neighbouring cells of a partition of maximum cell size
+$\theta n$, with boundedly many neighbours in both directions, the
+mass is $O(\sqrt\theta)$. Apply the last estimate to the unions of
+neighbouring cells with $V=P$ and sum. This also works for cells paired
+by a reflection. A useful alternative for lower bounds is to retain
+only labels with $r_d(P)\le Hn$, for a large fixed $H$.
+At most $3n^2/H$ ordered edges are lost by \eqref{audit:localenergy}.
+On this restricted family, any specified source pair has comparison
+mass at most $H/n^2$. A rectangle containing a fixed positive fraction
+of all ordered edges still gives positive comparison mass when $H$
+is sufficiently large, by Cauchy--Schwarz over the $Cn$ possible labels.
+
+We will use Proposition~\ref{st:energy} in the following form.
+For a partition of possible matches into bins of size at most $\theta n^2$,
+comparisons with the two matches in a common bin have mass
+$O(\sqrt\theta\log n+L(n)^{-1})$. If for one prescribed determinant
+the realizing motion has at most $K$ matches in the family considered,
+the bound is $O_K(\sqrt\theta+L(n)^{-1})$. These forms also hold for
+boundedly many partner bins in both directions. More generally the
+estimate for bins of sizes $m_i$, after one global exceptional set
+of comparison mass $O(L(n)^{-1})$ is set aside, is obtained by summing
+$O(m_i^{3/2}\log n + m_i n/L(n))$ and dividing by $n^3$.
+These are the counting inputs corresponding to \cite[(5), (33)]{Wang}.
+We use $\log L(n)\gg F(n)$ and $\log\log n=o(F(n))$.
+
+\begin{proposition}\label{audit:cover}
+Normalize the two coordinates $Z,W$ separately to diameter one at a
+place $v$. Assume the finite-place marginal gap and the archimedean
+compactness conclusion established earlier. Suppose a joint ball in
+the maximum norm of radius $r=\exp(-T)$ contains at least $\delta n$
+sites, where $T>0$ and $L(n)^{-1/100}\le\delta\le 1$.
+At an archimedean place suppose also $T\ge C_0$ for a sufficiently
+large constant. The entire set is covered by $O(\delta^{-100})$
+joint balls of radius $\exp(-T/10000)$.
+\end{proposition}
+\begin{proof}
+We give the details of the changes to \cite[Theorem 15.1]{Wang},
+using $Q(z,w)=zw$. Move a site of the ball to zero and write the
+coordinates as $z,w$. Each has modulus at most one. There is a fixed
+$\kappa>0$ such that at least $\kappa n$ sites have $|z|\ge\kappa$,
+and likewise for $w$. At finite places the modulus threshold is one.
+At infinite places failure would give a constant marginal in a limiting
+configuration. In the local metric estimates below the implicit constants
+at finite places can all be taken to be one, using units for the
+large coordinates. At infinity fixed constants are absorbed in the
+strict gaps between exponents by increasing $C_0$.
+
+If a joint ball of radius $u\le1$ around a bounded centre $b$ contains
+$\rho n\ge4$ sites, each pin sees at least
+$(\rho n-1)^2/(Cn)\gg\rho^2 n$ labels there. All their normalized
+products are within $O(u)$ of $Q((z,w)-b)$ for that pin.
+Taking a maximal separated collection of pin values gives
+$O(\rho^{-2})$ balls of radius $O(u)$ covering the values for
+\emph{all} pins, since the associated label lists are disjoint.
+This argument uses that every normalized product on an edge is
+determined by its true label.
+
+Put $s=r^{1/100}$. We first find a second joint ball with a site
+centre $b$ large in one coordinate, radius $s$, and population
+at least $\beta n$, where $\beta=c\delta^{16}$ for a fixed small $c$.
+Suppose at least $\kappa n/2$ sites have $|z|\ge\kappa$ and
+$|w|\ge r^{1/10}$, or the exchanged inequalities.
+The first product cover gives a set $U$ of size $\gg\delta^2 n$
+on which $|zw-d|\ll r$ for a fixed occurring $d$. Take
+$u=z$, $v'=w/d$ after the possible exchange. Then
+$|v'-1/u|\ll r^{9/10}$ and $|u|$ is bounded above and away from zero.
+Let $\theta n$ be the maximum number of these parameters in a ball
+of radius $s^2$. Such a ball fits in a joint ball of radius $s$ in
+the original coordinates.
+
+The comparisons inside $U$ have mass $\gg\delta^8$.
+For the ratios $h,h'$ of parameters on the two edges of a comparison,
+the product on the model $(u,1/u)$ is $2-h-1/h$, so
+\[
+ |(h-h')(hh'-1)|\ll r^{9/10}.
+\]
+Thus the two matches have either their target-to-source parameter
+ratios or their parameter products within $O(r^{9/20})$ of each other.
+In each case bin at this scale. Balls at finite places and a square
+grid with its neighbours at infinity give bin sizes $O(\theta n^2)$
+by fixing the source. Consequently, comparisons involving a realizing motion
+with six or fewer matches in $U$ contribute
+$O(\sqrt\theta+L(n)^{-1})$. For a motion with more matches but without
+three source parameters mutually separated by more than $s^2$, its
+sources lie in two such balls. A fixed fraction of its ordered pairs
+of distinct matches have source parameters within $2s^2$ of one
+another (within $s^2$ at a finite place). This costs $O(\sqrt\theta)$
+by \eqref{audit:localenergy} and the neighbouring-cell estimate.
+
+For each remaining motion write the target as
+$(ax+b',a^{-1}y+c')$, with $(x,y)$ the two source coordinates $u,v'$
+in the order appropriate to its sign. The three separated sources
+give $|a|,|a^{-1}|\ll s^{-2}$. The determinant of the rows $(x,y,1)$
+has modulus $\gg s^6$, by the Vandermonde formula on $(u,1/u)$
+and the error $O(r^{9/10})$. The product identity gives
+$|ac'x+a^{-1}b'y+b'c'|\ll r^{9/10}$. Solving the three equations
+gives $|b'|,|c'|\ll r^{9/10}s^{-8}$. The two motions agree on
+both matches. Their multipliers therefore satisfy
+$|a_+u_i^2-a_-|\ll r^{9/10}s^{-8}$ for both source parameters $u_i$.
+It follows by factoring the difference of squares that these parameters
+agree up to sign within $s^2$. This again costs $O(\sqrt\theta)$.
+Since $L(n)^{-1}=o(\delta^8)$, we have $\theta\gg\delta^{16}$.
+
+In the complementary case there are disjoint populations $A,B$ of
+size at least $\kappa n/2$ with $|z|\ge\kappa$, $|w|<r^{1/10}$
+on $A$ and the exchanged bounds on $B$. Let $\theta n$ be the
+maximum concentration at scale $s^2$ in the large coordinate on either
+population. Comparisons between $A$ and $B$ have mass $\gg1$.
+The product differs from $-z_A w_B$ by $O(r^{1/10})$, so the
+$z$-ratio of the first match nearly equals the reciprocal $w$-ratio of
+the other. Binning as above costs $O_K(\sqrt\theta+L(n)^{-1})$ for
+reversing motions with both match counts at most $K$.
+If the lesser count is one and the other exceeds $K$, the cost is $O(1/K)$,
+since the sum of squared counts of motions with count at least two
+is at most $6n^3$ by \eqref{audit:localenergy}. If both counts are
+at least two, differences across the two populations bound both
+multipliers in modulus. Reversal then forces the large coordinates
+of matched sources in the same population to be within $O(r^{1/10})$
+of one another. The sum of squared counts on either side costs
+$O(\sqrt\theta)$ in normalized mass by the neighbouring-cell estimate.
+Take $K$ large to conclude $\theta\gg1$. This proves the second-ball
+claim in all cases.
+
+For completeness, two centres with both coordinate gaps at least
+$\gamma$ and product covers of sizes $m_1,m_2$ at scale $u$ give
+$O(m_1m_2)$ joint balls of radius
+$O(\gamma^{-1}((u/\gamma)^{1/2}+u))$. Translate the first to zero
+and write the second as $(a,b')$. At a fixed pair of product entries,
+$zw=d+O(u)$ and $b'z+aw=\ell+O(u)$. Factoring the resulting quadratic
+$b'z^2-\ell z+ad$ over an algebraic closure confines $z$ to two balls
+of radius $O((u/\gamma)^{1/2})$, after which the linear equation
+controls $w$. Recentring at a site is harmless.
+Assume $|b_1|\ge\kappa$. If $|b_2|\ge s^{1/10}$, use these two centres
+with $u=s$ and $\gamma=s^{1/10}$. Otherwise the expression
+\[
+ b_1w=zw-Q((z,w)-b)+b_1b_2-b_2z
+\]
+and $|w|\ge\kappa$ give $O(\delta^{-2}\beta^{-2})$ joint balls
+of radius $O(s^{1/10})$ covering that population. Choose a site in
+one such ball containing $\gg\delta^2\beta^2 n$ members as third centre.
+Both coordinate gaps to at least one previous centre are bounded below
+by $\kappa/2$ (by one at a finite place). Its product cover has size
+$O(\delta^{-4}\beta^{-4})$ at scale $s^{1/10}$. Using the two-centre
+bound yields $O(\delta^{-4}\beta^{-6})=O(\delta^{-100})$ balls of
+radius $O(s^{1/20})$. Both cases give the claimed radius.
+\end{proof}
+
+
+\section{Arithmetic markings at a fixed mass}
+\label{audit:sec2}
+
+An admissible marking assigns to each site a pair in a field of
+characteristic zero. The product $Q$ on differences is a function
+of the true distance, and each coordinate fibre has at most
+$(1-\eta)n$ sites. For either determinant, consider all matches of
+any one real motion. If the source marks vary in both coordinates,
+all its marked matches must lie on one graph
+\begin{equation}\label{audit:graph}
+ (z,w)\longmapsto(uz+b,u^{-1}w+c)
+ \quad\text{or}\quad
+ (z,w)\longmapsto(uw+b,u^{-1}z+c),\qquad u\ne0 ,
+\end{equation}
+respectively for the direct and reversing signs.
+This is the marking condition of \cite[Section 16]{Wang}.
+A symbol is the entire coordinate pair.
+
+\begin{lemma}\label{audit:mark}
+For fixed $\delta>0$, write $T=T_v(\delta)>0$ for the greatest
+depth of a joint ball containing at least $\delta n$ sites at a finite
+place, with the two diameter normalizations. There are constants
+$M\ge2$ and $c>0$ such that if
+$\nu_v(p)\le T/M$ for every rational prime $p\le M$, the joint
+partition at some depth in $[cT,T]$ is the fibre partition of an
+admissible marking with at most $M$ symbols. Here $\nu_v=-\log|\cdot|_v$
+and $\eta$ is the finite marginal gap.
+\end{lemma}
+\begin{proof}
+If this fails, take a sequence with $M\to\infty$, $c=1/M$ and
+$n\to\infty$. In the field ultraproduct use the valuation ring given
+by $\nu_v(x)\ge-\epsilon T$ for every fixed $\epsilon>0$ along the
+ultrafilter. Its maximal ideal consists of elements with
+$\nu_v(x)\ge\epsilon T$ for some fixed $\epsilon>0$. Indeed any
+element outside that ideal in the ring has its inverse in the ring.
+Reduction gives characteristic zero since every fixed positive
+integer has order $o(T)$. By Proposition~\ref{audit:cover} the
+integral site coordinates reduce to at most $O(\delta^{-100})$ pairs.
+Choose one representative sequence for each reduced symbol.
+Taking a site farthest from these representatives shows that each
+site agrees with some representative to depth $c_0T$ for one fixed
+$c_0>0$ along the ultrafilter. Different reduced pairs have joint
+agreement only to depth $o(T)$. Decrease $c_0$ so that $c_0\le1$ and
+representatives agreeing in one reduced coordinate agree in that
+coordinate to depth $c_0T$. A reduced coordinate class is thus
+contained in a single ordinary residue class. Assign each site its
+representative's symbol. A violation of product equality at finite
+stages would give a violating sequence of quadruples after reduction.
+For a violating motion take its sign and its set of symbol matches
+constant along the ultrafilter. Its formulas before reduction have
+form \eqref{audit:graph}, since the motion is determined by two
+matches and the algebraic identities persist under the embedding
+and normalizations. Variation of both source coordinates bounds the
+multiplier and its inverse in the ring by taking differences.
+The translations also belong to the ring, so reduction contradicts
+the violation. This proves the assertion.
+\end{proof}
+
+\begin{theorem}[Prediction up to two choices]\label{audit:packing}
+Fix $M,\eta,\epsilon>0$. For any finite list of admissible markings
+with at most $M$ symbols there is a partition into a bounded number
+of parts with the following property. For each marking, predict on
+each part a fixed singleton or a fixed pair of symbols differing in
+both coordinates. In that marking all but at most $\epsilon n$ sites
+belong to their predicted sets. The bound on the number of parts
+is independent of the list and of $n$.
+\end{theorem}
+\begin{proof}
+We use the limiting argument of \cite[Theorem 16.2]{Wang}, changing
+the comparison estimates to allow large circles. We leave the
+two-symbol supports for Proposition~\ref{audit:binary}.
+
+\paragraph{Conditional laws.}
+If the result fails, choose arbitrarily long lists along a sequence
+of cores as follows. At each step use the joint partition by the
+previous markings, initially the trivial partition. Choose a marking
+for which even the best prediction on this partition makes more
+than $\epsilon n$ errors. This must be possible up to arbitrarily
+large lengths, since at length $j$ the partition has at most $M^j$
+parts. Passing to a sublist preserves prediction failure at each
+retained step, since less information is available. Take sublists
+of unbounded length with the same finite alphabet $S$, equality tables for
+each coordinate and for product values on pairs, and the same
+table of sets of symbol matches lying on a graph of either given
+type in \eqref{audit:graph}. This uses only finitely many tables.
+Use any single characteristic-zero realization of these tables.
+Write $D_0(s,t)=Q(s-t)$ for the resulting product on symbols.
+Pad the lists to infinite sequences after their available lengths.
+Pass to joint limits of the lists $x,y$ of independent uniform sites
+and the product list $R$ given by their distance. The diagonal may be
+ignored. Let $\mu$ be the site-list law, and $\lambda$ the limit
+of the measures giving mass $1/n$ to the list of each distinct label.
+All these limits exist on the compact spaces of lists over finite
+alphabets after extraction. For fixed $j$ the identity
+$R_j=D_0(x_j,y_j)$ holds almost surely.
+
+The law of $(x,R)$ has an $L^2$ density of norm at most $\sqrt3$
+with respect to $\mu\otimes\lambda$. Indeed for any cylinder test
+$f$ its integral is the limit of
+$n^{-2}\sum_{p,d}a_{pd}f(x(p),R(d))$, so the claim follows by
+Cauchy--Schwarz, $\sum_{p,d} a_{pd}^2\le3n^2$, and density of
+cylinder tests. The same holds for $y$. Take a subsequence of
+indices $j\to\infty$ on which the law of $(x,x_j)$ converges and
+denote the limiting conditional law of the fresh symbol by $p_x$.
+Then for every bounded $f$ on $S$ we have
+$f(x_j)\to p_x(f)$ weakly against $L^1(\mu)$ tests, by approximation.
+Two independent sites give the product limit $p_x\otimes p_y$
+against $L^1(\mu\otimes\mu)$ tests.
+
+For any bounded $G(x,y)$ and uniformly bounded $g_j$ on product lists,
+\[
+ {\mathbb E}\big[G(x,y)(f(x_j)-p_x(f))g_j(R)\big]\longrightarrow 0 .
+\]
+The projection of the law weighted by $G$ onto $(x,R)$ has an
+integrable density, which can be approximated in $L^1$ by sums of
+separated functions of $x$ and $R$. Apply the preceding convergence
+to each summand. Taking $g_j$ to test $R_j$ and using the two-site
+limit gives the following property. For any $p,q$ in the support
+of the distribution of $p_x$, if $X,Y$ are independent with laws
+$p,q$, then
+\begin{equation}\label{audit:indep}
+ D_0(X,Y)\text{ is independent of }X
+ \quad\text{and is independent of }Y.
+\end{equation}
+First this holds almost everywhere. It extends to the support,
+including two copies of the same law, by polynomial continuity
+in the probabilities.
+
+For a support $U$ let $E_U$ denote the site lists with
+$\operatorname{supp}p_x=U$. Only positive-mass sets are used.
+One may mark the finite sites by these support names, approximating
+the measurable partition by cylinder partitions in measure and
+diagonalizing. In particular the joint limit with the original
+lists records these sets. If the conditional law on $E_U$ is
+uniform, any fixed number of fresh indices can be chosen so that
+the joint word law there is arbitrarily close to the independent
+uniform law on $U$ in each position. Choose indices successively
+using weak convergence tested on the previous finite words and
+$E_U$. All finitely many pertinent supports are handled together.
+Discard sites with a symbol outside their assigned support at a
+chosen index. Their proportion can be made arbitrarily small.
+Below counts for fixed word lengths use this limiting convention.
+Equivalently, first fix the desired finite lengths and accuracies,
+choose indices, then take $n$ sufficiently large. Conclusions with
+errors tending to zero can be taken along one diagonal sequence.
+
+\paragraph{Counting motions on words.}
+Write $k_g$ for the number of matches of a motion of a fixed sign
+within a specified family of allowed matches. Then
+$\sum_{k_g\ge2} k_g^2\le6n^3$ by \eqref{audit:localenergy}.
+When the family is the cleaned $E_U\times E_U$ and its word law
+is uniform on $q^m$ words with $q=|U|$, write $r_g(i,j)$ for the
+fraction of matches of $g$ whose source and target have words $i,j$.
+For $K\ge2$ we have in the indicated limits
+\begin{equation}\label{audit:double}
+ \sum_{k_g\ge K}\frac{k_g^2}{n^3}\sum_{i,j} r_g(i,j)^2
+ \ \le\ 3q^{-m}+\frac6K .
+\end{equation}
+For distinct matches apply \eqref{audit:localenergy} to the two
+word cells $C_i,C_j$, summing
+$3(|C_i||C_j|)^{3/2}/n^3$ over $i,j$.
+Repeated matches cost at most $6/K$. This two-sided estimate
+is useful because a bound of order $1/n^2$ for each source pair
+need not hold for the full comparison measure. The same argument
+works for words in a coarser alphabet with uniform law.
+
+If the possible joint word pairs for $g$ number at most $q^m e^{-cm}$
+with $c>0$, Cauchy--Schwarz in \eqref{audit:double} bounds the total
+weight of such motions by $(3+6q^m/K)e^{-cm}$. In using this estimate
+we first fix $m$ and choose $K$ much larger than $q^m$. To rule out
+motions with count below $K$, we may use a much longer list of fresh
+indices, keeping only its first $m$ positions in \eqref{audit:double}.
+All match counts are taken on the same cleaned populations for the
+longer list. The uniform-word estimates for the prefix still apply.
+To obtain a positive mass of comparisons we may always restrict the
+\emph{edges} to labels with $r_d(P)\le Hn$ for a sufficiently large
+fixed $H$. This restriction does not enter the definition of $k_g$.
+It allows ordinary concentration of the two independent source
+words to be used on those comparisons with a loss of at most the
+factor $H$.
+
+\paragraph{Supports on coordinate lines.}
+Suppose $U=\{(r,t):t\in T\}$ with $q=|T|\ge2$.
+The marginal gap gives a support $V$ containing a point off this line.
+For $y=(z_y,w_y)\in V$ write
+$f_y(t)=(r-z_y)(t-w_y)$.
+By \eqref{audit:indep} all image laws of a fixed full-support law
+on $T$ under the $f_y$ agree. One map is injective, so all are,
+and $V$ is disjoint from the line. Fix $y_0\in V$. The maps
+$f_{y_0}^{-1}f_y$ are distinct affine permutations of $T$ preserving
+its law. For each $t\in T$ its images exhaust $T$, by independence
+of the product from the other endpoint. Thus the law is uniform.
+The affine maps fix the arithmetic mean $t_0$ of $T$ in the field,
+and $t_0\notin T$ by transitivity. Their values at one $t\in T$
+determine them, whence $|V|=q$, the laws on $V$ are uniform, and
+$f_y(t)=d+(r-z_y)(t-t_0)$ for a common $d$, with the $z_y$ distinct.
+
+Compare edges from $E_U$ to $E_V$, using reversing motions with
+matches inside each respective population. The ratio of the source
+to target $t-t_0$ in the first match equals the ratio of target
+to source $r-z_y$ in the second. Binning by $m$ ratios gives largest
+bin proportion at most $2q^{-m}$. Motions with both counts at most
+$K$ contribute $O_K(q^{-m/2})$ in the limit. If one count is one
+and the other exceeds $K$, their products cost $O(1/K)$.
+Whenever a reversing motion has a match in both populations, all
+its sources in $E_U$ must have identical words. Indeed any variation
+of $t$ in one position together with a source from $V$ would trigger
+\eqref{audit:graph}, which cannot send two distinct points of
+the indicated line to that same line. For motions with at least
+two matches in $E_U$, their squared counts there have total normalized
+weight $O(q^{-m/2})$, by the equal-source-cell estimate following
+\eqref{audit:localenergy}. The product with the other count has
+vanishing mass by Cauchy--Schwarz. Taking $K$ large and then $m$
+large contradicts the positive comparison mass. The other coordinate
+line is excluded by exchanging coordinates.
+
+\paragraph{The remaining supports of size at least three.}
+On a nonsingleton support $U$ apply \eqref{audit:indep} with two
+copies of the same law. Equality of all row distributions is a
+rational linear system in that law, so there is a positive rational
+solution by approximation within its affine solution space.
+Taking row means with this rational solution in the field and
+translating its centre to zero gives $zw=d$ on $U$.
+If $d=0$, both axes are occupied off the origin. The origin cannot
+occur, since its whole row is zero. Each axis has probability $1/2$
+under any of the original laws, by the common probability of zero.
+For nonzero coordinates $a,b$ on the two axes the product across
+is $-ab$. Equality of row laws on both axes forces the two sets
+of nonzero coordinates to have the same size, by comparing the
+supports of their nonzero image laws. Fixing $a_0$, the scalings
+by $a/a_0$ preserve the opposite law and act transitively on its
+support. Both conditional laws are uniform. Each axis has at least
+two points since the rational weighted centre is zero.
+
+In this case equality of products on two edges implies that their
+two matches have the same change of axis modulo two. Bins on a long
+word of these bits have maximum limiting proportion $2^{-\ell}$
+for length $\ell$. For either sign, comparisons with $k_g\le K$
+have vanishing mass as $\ell$ grows for each fixed $K$.
+For the first $m$ positions consider the axis-bit words. At each
+position a motion preserves equality of axis bits between any two
+matched sites, hence it determines the target bit as a function
+of the source bit. If at least $\tau m$ positions have a single
+source bit, there are at most $2^{(1-\tau)m}$ joint bit words.
+By \eqref{audit:double} their high-count motions have negligible
+weight as $m$ grows. At all other positions with both axes present
+both projections vary, giving \eqref{audit:graph}. Consequently
+if at least $\sigma m$ positions are missing a source symbol,
+with at most $\tau m$ single-axis positions, there are at most
+\[
+ q^m q^{\tau m}(1-1/q)^{(\sigma-\tau)m}
+\]
+joint symbol words. The same holds for missing target symbols by
+injectivity of the graph. Fix $\sigma<1/8$ and then take
+$\tau>0$ sufficiently small. Another use of \eqref{audit:double}
+makes the exceptional weight negligible. Thus on a positive-mass
+family of comparisons, both signs have full source and target
+supports at some common position. A graph in \eqref{audit:graph}
+preserving $U$ must carry each axis to the unique parallel line
+of the required direction containing at least two symbols.
+The direct graph preserves both axes while the reversed graph
+exchanges them. They cannot agree on a match, a contradiction.
+
+If $d\ne0$, write the symbols as $(t,d/t)$.
+Each row has a zero only on its diagonal, so all laws on $U$ are
+uniform. Suppose $q=|U|\ge3$. At each of $\ell$ fresh positions
+toss one independent fair coin shared by all matches. According
+to that coin, bin every match by either the ratio or the product
+of its target and source parameters. Product
+equality for the two edges means that their endpoint ratios are
+equal or reciprocal. At least one binning choice gives a common bin
+for the two matches, and both work when the source edge has equal
+symbols. Each bin has limiting proportion at most $q^{-\ell}$.
+Restrict to comparisons with $r_d(P)\le Hn$, using here $d$ as the
+true label in $r_d(P)$. Except for vanishing mass as $\ell\to\infty$,
+at least $(1/q-\zeta)\ell$ positions have equal symbols on the
+source edge, by the independent uniform word law and the bound $H$.
+Thus for fixed $K$ the mass on these comparisons with either motion
+of count at most $K$ is at most
+\[
+ O_K\left((2^{1-1/q+\zeta}/\sqrt q)^\ell\right)+o_{\ell\to\infty}(1).
+\]
+Choose $\zeta>0$ small, since $2^{2/3}<\sqrt3$ and the base at
+$\zeta=0$ is less than one also for $q\ge4$.
+
+For any motion, equal source symbols imply equal target symbols
+in this case, and conversely. If at least $\tau m$ positions in
+the prefix lack a full support, the number of joint words is at
+most $q^m(1-1/q)^{\tau m}$. Choose $\tau$ with $1-2\tau>2/q$.
+Use \eqref{audit:double} for both signs, taking $m$ large, then
+$K$ large, then $\ell$ large. At a common full position the two
+graphs act by $t\mapsto u t$ and $t\mapsto v/t$ with nonzero
+constants. Indeed both must preserve the centre since a second
+product level with a different centre intersects the first in at
+most two points, by subtraction of the equations. Agreement of
+the two graphs on both matches forces the two source parameters to
+have equal squares. For independent uniform symbols this has
+probability at most $2/q$. Requiring it in at least $(1-2\tau)m$
+positions costs vanishing mass as $m\to\infty$, again using
+$r_d(P)\le Hn$. This contradicts positive comparison mass.
+
+\paragraph{Concluding the prediction argument.}
+The only remaining supports are singletons and two-element sets
+whose two symbols have nonzero product of differences. The support
+of $p_x$ is a measurable function of the infinite site list with
+finitely many values. Predict this support by a set $J(x)$ of the
+allowed kind depending only on a fixed finite prefix, with error
+probability below $\epsilon/3$. This is possible by cylinder
+approximation. Thus
+\[
+ \int p_x(J(x))\,d\mu(x)>1-\epsilon/3 .
+\]
+Along the chosen fresh indices, weak convergence gives
+$\Pr(x_j\in J(x))>1-2\epsilon/3$ for some fixed $j$ after this
+prefix. Passing back to the finite arrays keeps this probability
+above $1-\epsilon$. This contradicts the choice of the $j$-th
+marking and completes the proof.
+\end{proof}
+
+\begin{proposition}[Simultaneous prediction of binary choices]
+\label{audit:binary}
+For fixed $M,\eta>0$, take any finite nonempty list of admissible
+markings with at most $M$ symbols and any probability distribution on
+the list. Define $d(i,j)$ as the probability that the two sites
+receive different symbols. For each fixed $0<\epsilon<1$, after
+omitting at most $\epsilon n$ sites, there is a partition into
+$\exp(O_\epsilon(\log\log n))$ cells of $d$-diameter at most
+$\epsilon$. The implicit constant can depend on $M,\eta$.
+\end{proposition}
+\begin{proof}
+The point of the estimate is that errors at individual places can be
+tolerated. In a predicted two-element set the equality bit of two
+sites in the same predicted set is determined by their distance.
+We use the distinction between zero and nonzero products to
+restrict length comparisons at $O(\log\log n)$ sampled positions.
+
+Choose $0<\gamma<\epsilon^2/32$ and a small $\delta>0$ such that
+$2\delta<\epsilon/4$ and $h_2(4\delta)<\gamma/4$, where
+$h_2(t)=-t\log t-(1-t)\log(1-t)$. Use Theorem~\ref{audit:packing}
+with error $\epsilon\delta/16$. This gives a partition into at most
+$J=O_{\epsilon,\delta,M,\eta}(1)$ parts. For each part and each
+marking we have a fixed predicted set of one or two symbols, with
+the two symbols differing in both coordinates when present. The
+total error over sites is at most $\epsilon\delta n/16$ for each
+marking.
+
+Take $m=\lceil C_0\log\log n\rceil$ independent samples from the
+list, with $C_0>8/\gamma$. For any sample at most $\epsilon n/16$
+sites have more than $\delta m$ errors. Discard them. By Hoeffding's
+inequality we can choose the sample so that at most
+$n^2\exp(-\epsilon^2m/8)$ ordered pairs in the original set have
+$d(i,j)>\epsilon/2$ but empirical disagreement at most $\epsilon/4$.
+Within each part encode the predicted symbols by bits, using zero
+also on errors. Write $w_i$ for the resulting binary word.
+
+Consider any subset $U$ of one part after discarding, with
+$|U|\ge\epsilon n/(4J)$. We claim some word occurs at least
+$n e^{-\gamma m}$ times in $U$. Suppose otherwise. Partition the
+matches $U\times U$ into sets $V_h$ indexed by
+$h=w_i+w_j$ in $\mathbb F_2^m$ for a match $i\mapsto j$.
+Then $|V_h|\le n^2e^{-\gamma m}$. If the matches $i\mapsto j$
+and $i'\mapsto j'$ form a comparison, their indices differ in at
+most $4\delta m$ bits. Indeed at each position with all four
+predictions correct, equality of the two true distances implies
+\[
+ w_i+w_{i'}=w_j+w_{j'}\quad\text{in that position}.
+\]
+This is also valid for a singleton prediction.
+
+There are at most $\exp(mh_2(4\delta))$ indices within the allowed
+Hamming distance of any one index. Apply Proposition~\ref{st:energy}
+to $V_h\cup V_{h'}$ for each such ordered index pair. The total
+comparison count inside $U$ is bounded above by
+\[
+ O\left(n^3 e^{m h_2(4\delta)-\gamma m/2}\log n
+      +4^m n^3/L(n)\right)=o(n^3).
+\]
+In the first term we used the maximum size bound to remove one
+square root and then summed sizes using $\sum_h|V_h|\le n^2$.
+But $U$ supplies at least $(|U|(|U|-1))^2/D(P)\gg n^3$
+comparisons. This proves the claim.
+
+Remove an entire word class of the asserted size and continue
+within that part while the size condition holds. The remainders
+cost at most $\epsilon n/4$ sites in total. There are at most
+$e^{\gamma m}$ removed classes. Within each, the empirical
+disagreement is at most $2\delta$. Choose a representative with
+at most the average number of partners in that class at distance
+greater than $\epsilon/2$. Omitting these partners in all classes
+costs at most
+\[
+ \frac{n^2e^{-\epsilon^2m/8}}{n e^{-\gamma m}}=o(n)
+\]
+sites. The remaining classes have diameter at most $\epsilon$ by
+the triangle inequality.
+\end{proof}
+
+
+\section{Scalar records and refinement at finite places}
+\label{audit:sec3}
+
+We record the scalar and refinement arguments needed below.
+Their basis is \cite[Sections 17--18]{Wang}. We include the
+dependence on the pin estimate, and use only the motion bin bounds,
+$D(P)\le Cn$, and the core row square bound in this section.
+
+\begin{lemma}\label{audit:scalar}
+Let $A,B$ be disjoint subsets of sizes at least $\beta n$ with
+$\beta\ge L(n)^{-1/100}$. Give the sites marks $U_x$ in an abelian
+group. If $U_x-U_y$ for $x\in A,y\in B$ is determined by $|x-y|$,
+then at most $O(\beta^{-38}(\log n)^8)$ marks occur on $A\cup B$.
+\end{lemma}
+\begin{proof}
+Let $m_A,m_B$ be the respective support sizes and $p,q$ the relative
+frequencies. For a difference $z$ let $\pi(z)$ be the number of labels
+on the rectangle giving this difference divided by $n$.
+For any pair of marks $a,b$ in the two supports,
+\[
+ \pi(a-b)\ \gg\ \beta^2\max(p(a)^2,q(b)^2).
+\]
+Indeed, pin one site in either class and apply the row square bound
+to the opposite class. Since $\sum_z\pi(z)\le C$, summing over the
+opposite support gives $\max p\ll\beta^{-1}m_B^{-1/2}$ and its
+counterpart for $q$. With $m=\max(m_A,m_B)$ this gives
+$\min(m_A,m_B)\gg\beta\sqrt m$, so both maximal probabilities
+are $O(\beta^{-3/2}m^{-1/4})$. Bin matches within $A$ and within $B$
+by the increment of $U$. A comparison between two cross edges uses
+a common bin, and every bin has size $O(n^2\beta^{-3/2}m^{-1/4})$.
+The comparison lower bound and the bin estimate imply
+\[
+ \beta^4\ll \beta^{-3/4}m^{-1/8}\log n+L(n)^{-1}.
+\]
+The last term is negligible, giving the claimed powers.
+\end{proof}
+
+\begin{lemma}\label{audit:scalar-cover}
+Let $S\subset P$ and $\ell=\log(n/|S|)+\log\log n=o(F(n))$.
+Take any finite probability distribution on tests $f_j$ from $S$
+into abelian groups. For each test the difference on each edge of
+$S$ is determined up to sign by its true distance. For every fixed
+$0<\epsilon<1/2$ a subset of size $n\exp(-O_\epsilon(\ell))$
+or larger has all pairwise disagreement probabilities at most
+$2\epsilon$. Up to $\epsilon|S|$ sites, $S$ can be covered by
+$\exp(O_\epsilon(\ell))$ balls of radius $\epsilon$ for the
+disagreement probability.
+\end{lemma}
+\begin{proof}
+We prove that one ball of radius $\epsilon$ contains
+$n\exp(-O_\epsilon(\ell))$ sites. Iteration on the remainder until
+fewer than $\epsilon|S|$ sites are left gives the covering, since
+$\ell$ increases by at most $\log(1/\epsilon)$.
+
+Use entropy in nats. A list of $m=O(\ell)$ tests on a uniform
+site in $S$ produces a word $W$ with
+\begin{equation}\label{audit:word}
+ H(W)\le C_1(m+\ell).
+\end{equation}
+To see this, take the union of word classes of size at most
+$n\exp(-100(m+\ell))$ and let its size be $\rho n$.
+For each position choose an independent random sign $\sigma_j$
+and bin a match $x\mapsto x'$ in this union by the list
+$f_j(x)-\sigma_j f_j(x')$, treating repeated positions independently.
+The bin size is at most $n^2\exp(-100(m+\ell))$.
+Each comparison survives with probability at least $2^{-m}$.
+If $\rho n\ge2$, we obtain
+\[
+ 2^{-m}\rho^4 \ll e^{-50(m+\ell)}\log n + L(n)^{-1}.
+\]
+Thus $\rho\le e^{-4\ell}$ for large $n$, also when $\rho n<2$.
+Its relative mass is at most $e^{-3\ell}$. The complementary
+classes number at most $e^{100(m+\ell)}$. Recording which part
+occurs first and using $e^{-3\ell}\log n=o(1)$ proves
+\eqref{audit:word} with $C_1$ independent of the constant in
+$m=O(\ell)$.
+
+For a finite law $q$ let $G(q)=1-\sum_i q_i^2$ and
+$H_T(q)=\sum_{q_i>0} q_i\min(T,\log(1/q_i))$. Let $h_2$ be binary
+entropy. Fix a small $\delta_0>0$ with $h_2(4\delta_0)<1/10$.
+Call a law binary here if it has two atoms of masses at least $2/5$
+each, with total mass at least $1-\delta_0$. For some fixed
+$T\ge5$ and $c>0$ we have
+\[
+ H_T(q)\ge(2\log 2+c)G(q)
+ \quad\text{for every nonbinary law.}
+\]
+Indeed splitting a mass $a$ in proportions $t,1-t$ increases
+entropy by $a h_2(t)$ and $G$ by $2a^2t(1-t)$.
+The inequality $h_2(t)\ge4(\log 2)t(1-t)$ follows by expanding
+$\log2-h_2((1+x)/2)$ as a series with positive coefficients in
+$x^{2j}$ summing to $\log2$. It is strict in the interior except
+at $t=1/2$. Thus $H\ge2(\log2)G$ with equality only at a point
+mass or equal binary law, also for countable laws by successive
+splits. For largest atom $1-u\ge9/10$ one has
+$H_T\ge(9/10+\log10)u$ and $G\le2u$. Otherwise a failure for
+$T\to\infty$ would give a sequence of nonbinary laws of bounded
+truncated entropy. In decreasing order of mass these are tight
+along the sequence since the tail after $k$ terms is at most
+$H_T/\min(T,\log(k+1))$. Pass to a limiting law. Then $G$
+converges. With any fixed number of atoms, the corresponding partial
+sum for entropy is bounded by the liminf of the truncated entropies.
+Taking the supremum over these partial sums gives the same bound
+for the entropy of the limiting law. The limit must
+be the uniform binary law, which lies in the interior of the binary
+condition. This proves the assertion.
+
+Put $c_*=\min(c/2,1/10)$ and take $\eta_0>0$ small with
+$(1+\log2)\eta_0+h_2(4\eta_0)<c_*\epsilon/8$.
+Draw tests independently. Write $W_k$ for the initial $k$ symbols
+and $a_k$ for the mean conditional entropy of one new test given
+$W_k$, calculating the entropies for fixed indices before averaging.
+Then $a_k$ is nonincreasing and
+$\sum_{i<k}a_i={\mathbb E}H(W_k)$, whence $a_{\lceil\ell\rceil}\le2C_1$.
+For any fixed large integer $R$ and small $\xi>0$, there is
+$k\ge\ell$, $k=O_{R,\xi}(\ell)$, for which $m=Rk$ satisfies
+$a_k-a_{k+m}\le\xi$. Use successive endpoints
+$\lceil\ell\rceil(1+R)^j$ until the drop is small.
+
+On a random initial word let $S_0$ be its fibre, $\rho=|S_0|/n$,
+and $P_0$ the word law for the next $m$ tests on $S_0$.
+With marginals $q_i$ and product law $\Pi=\bigotimes_iq_i$,
+the chain rule gives
+\[
+ {\mathbb E}D_{\rm KL}(P_0\Vert\Pi)
+   =ma_k-\sum_{i=k}^{k+m-1}a_i\le m\xi,\qquad
+ {\mathbb E}\log(1/\rho)\le(2C_1+1)k .
+\]
+Let $C_2=10(2C_1+1)$. Suppose every radius-$\epsilon$ ball has
+fewer than $ne^{-2C_2 k}$ members of $S$. Whenever
+$\rho\ge e^{-C_2 k}$ the mean disagreement on $S_0$ is at least
+$\epsilon(1-e^{-C_2 k})$. For a fixed such history, independent
+sampling of the new tests therefore gives
+$\sum_iG(q_i)\ge\epsilon m/2$ with probability tending to one.
+Markov's inequality and this concentration let us fix a history
+and tests with
+\[
+ \rho\ge e^{-C_2 k},\qquad \sum_iG(q_i)\ge\epsilon m/2,\qquad
+ D_{\rm KL}(P_0\Vert\Pi)\le10m\xi .
+\]
+
+Let $B$ be the binary positions, $b=|B|$, $J$ the rest,
+$G_*=\sum_{i\in J}G(q_i)$. Code the two large atoms in each binary
+position by $0,1$ and all exceptional atoms by $0$.
+Keep the original symbols on $J$. For the coded marginals
+$\widetilde q_i$ put $H_*=\sum_iH_T(\widetilde q_i)$.
+Each binary position contributes at least $1/2$ to $H_*$.
+After omitting at most $0.05|S_0|$ sites, each remaining coded word
+has original coded-law probability at most $e^{-H_*+2\eta_0m}$ and
+at most $\delta_0 b+\eta_0 m$ binary exceptions.
+At least $0.8|S_0|^2$ ordered pairs of remaining sites differ in
+at most $G_*+\eta_0m$ positions of $J$. For clarity, under the
+coded product law the sum of truncated log inverse probabilities
+is below $H_*-\eta_0m$ with probability at most
+$\exp(-2\eta_0^2m/T^2)$. The probability under that same law
+that the actual coded density exceeds $e^{\eta_0m}$ is at most
+$e^{-\eta_0m}$. The bounds on exceptions and disagreements follow
+under the corresponding product laws by Hoeffding's inequality.
+If an event has reference probability at most $e^{-dm}$,
+its actual probability is at most $(D_{\rm KL}+\log2)/(dm)$
+by projecting to its indicator. Data processing and additivity
+bound the divergences by $20m\xi$, so all four errors are less
+than $1/100$ for sufficiently small fixed $\xi$ and large $n$.
+
+Compare two edges from this set of ordered pairs, of total comparison
+mass $\gg\rho^4$. On $J$ use the random sign bins from the proof
+of \eqref{audit:word}. Agreement costs probability at worst
+$2^{-G_*-\eta_0m}$, since a zero difference costs nothing.
+On $B$ bin each match by the XOR of the two bits at each position.
+The two bins disagree there in at most $4\delta_0 b+4\eta_0m$
+positions. The number of partner bins is at most
+$\exp(E_*)$ with $E_*=b h_2(4\delta_0)+m h_2(4\eta_0)$.
+Indeed use the binary ball entropy bound up to relative radius
+$1/2$, the subadditivity of $h_2$ on sums at most one and the
+decrease of $h_2(t)/t$. Above radius $1/2$ reduce the second term
+in the radius to reach equality and use $2^b$. If $b=0$ there is
+nothing to estimate. Fixing one endpoint in a bin fixes the other's
+coded word, so its size is at most $\rho^2 n^2 e^{-H_*+2\eta_0m}$.
+Summing the motion estimate on unions of partner bins, after one
+global deletion, gives
+\[
+ 2^{-G_*-\eta_0m}\rho^4\ll e^{E_*}
+   \big(\rho e^{-H_*/2+\eta_0m}\log n+L(n)^{-1}\big).
+\]
+The second term is negligible since $m+k=o(F(n))$.
+On taking logarithms the left side of
+\[
+ H_*/2-(\log2)G_*-b h_2(4\delta_0)
+ \ \le\ 3\log(1/\rho)+\log\log n+O(1)
+       +\big((1+\log2)\eta_0+h_2(4\eta_0)\big)m
+\]
+is at least $c_*(G_*+b)\ge c_*\epsilon m/2$.
+Taking $R$ sufficiently large gives a contradiction. The lower
+bound for one ball and hence the lemma follow.
+\end{proof}
+
+\begin{lemma}\label{audit:refine}
+Given $0<\epsilon<1/10$, there are $\rho\in(0,\epsilon)$ and
+$C_\epsilon$ with the following property.
+Let $A,B$ be disjoint populations of size at least $\beta n$,
+$\ell=\log(1/\beta)+\log\log n=o(F(n))$. On a finite probability
+space of finite places use integral normalized coordinates and
+depths $t_v>0$ with $\nu_v(2)<t_v/8$.
+At each place prescribe two joint balls of depth $t_v$ with
+unit gaps in both coordinates. Each member of $A$ and of $B$
+lies in its respective ball except with probability at most $\rho$.
+Then one can retain at least $n e^{-C_\epsilon\ell}$ sites on
+each side and prescribe subballs of depths $3t_v/2$ giving the
+same assertion for the retained sites with error $\epsilon$.
+\end{lemma}
+\begin{proof}
+First take exact membership at all places. Translate and scale
+separately by the coordinate gaps of two fixed sites on opposite
+sides to make them $(0,0)$ and $(1,1)$. The divisors are units.
+Put $X=Z+W$, $Y=Z-W$. On a cross edge $i\in A,j\in B$ the
+product equals $X_j-X_i-1$ modulo order $2t_v$, since the
+errors from the two ends are of order at least $t_v$.
+Apply Lemma~\ref{audit:scalar} to the list of $X$-residues modulo
+these orders in the product of additive quotients. There are
+$\exp(O(\ell))$ lists. On a largest fibre on each side, use
+\[
+ 4Q(Z_i-Z_j,W_i-W_j)=(X_i-X_j)^2-(Y_i-Y_j)^2.
+\]
+Equal labels inside a fibre give equal squared $Y$-differences
+modulo order $4t_v$, so their differences agree up to sign
+modulo order $2t_v$ by factoring. Apply Lemma~\ref{audit:scalar-cover}
+to the $Y$ tests modulo this last order. For any fixed $\xi>0$
+one obtains a subset on each side of size $ne^{-O_\xi(\ell)}$
+where each pair agrees except with probability $\xi$.
+Recovering the coordinates by division by two gives joint agreement
+to depth at least $3t_v/2$ where the tests agree.
+
+For approximate membership take $m=\lceil R\ell\rceil$ independent
+draws. The expected product of the two surviving sizes, divided
+by $n^2$, is at least $\beta^2(1-2\rho)^m\ge e^{-3\ell}$ when
+$\rho$ is small enough in terms of $R$. With probability at least
+$e^{-4\ell}$ both populations surviving all draws have size
+at least $ne^{-4\ell}$. On this event the exact argument at
+tolerance $\epsilon/4$ gives subsets of size $ne^{-C_*\ell}$
+with $C_*$ independent of $R$. For any pair failing the refined
+agreement on more than $\epsilon/2$ of the original distribution,
+the probability of failure on at most $\epsilon/4$ of the sample
+is at most $e^{-c\epsilon^2m}$. Choose $R$ so large that with
+failure probability below $e^{-4\ell}$ fewer than
+$n^2 e^{-2C_*\ell}/10$ such exceptional pairs occur. This follows
+by Markov's inequality. Then choose $\rho<\epsilon/2$ sufficiently
+small. On a simultaneous successful draw, in each subset a site
+has at least half the subset as partners with error at most
+$\epsilon/2$ in the original distribution. Keep those partners
+and centre the new ball on that site whenever it is in the old one,
+using any subball otherwise. The ultrametric inequality and the
+error bound $\rho+\epsilon/2$ finish the proof.
+\end{proof}
+
+
+\section{Comparing simultaneous precision with rotation heights}
+\label{audit:sec4}
+
+For two distinct rotation values put
+\[
+ d_v(\lambda,\lambda')=
+ \frac{|\lambda-\lambda'|_v}
+ {\max(1,|\lambda|_v)\max(1,|\lambda'|_v)} .
+\]
+The product formula gives
+$\sum_v w_v(-\log d_v)=h(\lambda)+h(\lambda')$.
+The local terms are nonnegative at finite places and at least
+$-\log2$ before weighting at infinite places. Thus the sum over
+any set of finite places is at most the height sum plus $\log2$.
+Suppose two selected triangles have corresponding vertices agreeing
+to depth $t$ at a finite place, and the first triangle is not
+constant in the joint partition at some depth $0<u<t$. Then
+$d_v(\lambda,\lambda')\le e^{-t+u}$. Use a coordinate where a leg
+difference has modulus greater than $e^{-u}$. The two legs form a
+homogeneous vector of maximum norm $r>e^{-u}$. Its counterpart has
+the same norm by the ultrametric inequality, and the determinant of
+the two vectors has modulus at most $r e^{-t}$ by subtraction.
+The chord is unchanged if both rotations are inverted, allowing
+either coordinate. Also a given rotation value
+occurs on at most $2n^2/L(n)$ selected triples. The value is not
+one, so its actual rotations about distinct pins are distinct
+motions. Fewer than $n/L(n)$ have $n/L(n)$ or more matches by the
+rich-motion estimate, and the others each give fewer than $n/L(n)$
+triples.
+
+\begin{proposition}\label{audit:simultaneous}
+Use any finite list of distinct finite places with the marginal gap
+$\eta$ for the ordinary residue classes of each coordinate and depths $t_v>0$. Require that the joint partition at each
+$t_v$ be given by an admissible marking with at most $M$ symbols,
+for fixed $M$ and the same marginal gap. Write
+\[
+ S=\sum_v w_v t_v,\qquad
+ d(i,j)=S^{-1}\sum_v w_vt_v\,{\bf1}_{l_v(i,j)<t_v}.
+\]
+Ignore an empty list. Suppose for each fixed $\epsilon>0$, outside
+$\epsilon n$ sites the configuration can be partitioned into
+$\exp(o(F(n)))$ cells of $d$-diameter at most $\epsilon$.
+Then $S=o(B)$.
+\end{proposition}
+\begin{proof}
+Suppose $S\gg B$ on a subsequence. We have $B\to\infty$ by
+Proposition~\ref{prop:lower}. Discard places with
+$\nu_v(2)\ge t_v/8$ at cost at most $8\log 2$ in $S$.
+The hypothesis continues to hold as the distances increase
+by at most a factor $1+o(1)$. Give the remaining places
+probabilities $w_vt_v/S$, renaming the total $S$.
+
+At any place, a random ordered pair of sites has probability at least
+$\eta^2$ of differing in both coordinate residues. Indeed with
+joint frequencies $r_{ij}$, row and column sums $p_i,q_j$,
+write $\rho_{ij}=r_{ij}/p_i$ on positive rows. Convexity gives
+\[
+ \sum_i p_i^2-\sum_{i,j} r_{ij}^2
+ \le \max_i p_i\left(1-\sum_j q_j^2\right).
+\]
+Subtracting this bound from $1-\sum_jq_j^2$ proves the assertion.
+Use the hypothesized partition with small fixed error $\epsilon$,
+and discard cells of size below $\epsilon n$ divided by the number
+of cells. The total discarded proportion is at most $2\epsilon$.
+Replacing a retained site by a cell representative changes its
+joint residue with probability at most $\epsilon$. We can therefore pick
+two different surviving cells and a set $V$ of places on which both
+coordinate differences between their representatives are units, with
+$S'=\sum_{v\in V} w_vt_v\ge\eta^2 S/2$.
+Condition on $V$ in the following argument.
+
+Fix an integer $k\ge4$ and put $D=(3/2)^k$ locally in this proof.
+The constants below are fixed before $n$ grows. Once $k$ is
+fixed, take $b$ from Lemma~\ref{audit:cross} and $0<\alpha<b/100$.
+The cell bound from Lemma~\ref{audit:scalar-cover} below gives
+$C_\alpha\ge1$ independently of the sample size. Choose $R$ with
+$2\alpha^2 R>5C_\alpha+5$, then the error $\rho$ for the sample
+of size $\lceil R\ell\rceil$, and finally the refinement
+tolerances and the initial $\epsilon$.
+Starting with these two cells and balls of depth $t_v$ about
+the representatives, each site's error is at most $2\epsilon/\eta^2$.
+Apply Lemma~\ref{audit:refine} successively $k$ times. For any
+sufficiently small fixed $\rho>0$, choose tolerances backwards and
+then $\epsilon$ sufficiently small. We get populations $A_1,A_2$
+of size at least $\beta n$ with
+$\ell=\log(1/\beta)+\log\log n=o(F(n))$, and balls of depth
+$Dt_v$ still separated by units in both coordinates. Each site
+of either population belongs to its prescribed ball except on
+conditional probability at most $\rho$.
+
+Take $m=\lceil R\ell\rceil$ independent draws from the conditional
+law. As in Lemma~\ref{audit:refine},
+with probability at least $e^{-4\ell}$ both populations have
+size at least $ne^{-4\ell}$ after restriction to sites satisfying
+all sampled memberships, for $\rho$ sufficiently small in terms
+of $R$. On this event take one such site from each side to
+normalize the sampled coordinates to $(0,0)$ and $(1,1)$,
+using only unit divisors. For any site $x$, record
+$Q(Z_x,W_x)$ modulo order $Dt_v$ on each draw. The whole list
+is determined by any true label from $x$ to the retained first
+population. By the row square bound there are $\gg ne^{-8\ell}$
+such labels. Different lists have disjoint sets of these labels,
+so there are $O(e^{8\ell})$ lists. The same applies to
+$Q(Z_x-1,W_x-1)$, and subtraction leaves at most $O(e^{16\ell})$
+classes where the list of $X_x=Z_x+W_x$ is constant modulo
+those orders.
+
+Discard classes of size below $ne^{-18\ell}$, losing $o(n)$ sites.
+In each remaining class the tests $Y_x=Z_x-W_x$ modulo order
+$Dt_v$ have differences determined up to sign, by the same
+factorization as in Lemma~\ref{audit:refine}.
+Apply Lemma~\ref{audit:scalar-cover} under the empirical law with
+tolerance $\alpha/2$. After omitting a total of at most $\alpha n$
+sites there are at most $e^{C_\alpha\ell}$ cells, where $C_\alpha$
+is independent of $R,k,\rho$. Pairs inside a cell agree in joint
+coordinates to depth $Dt_v/2$ except on at most an $\alpha$
+fraction of draws, by $\nu_v(2)<t_v/8$.
+
+Call a pair far when the same agreement fails with probability
+greater than $2\alpha$ in the conditional law on $V$.
+By Hoeffding's inequality at most $n^2e^{-2\alpha^2m}$ far
+ordered pairs in expectation fail on at most an $\alpha$ fraction
+of draws. By the choice of $R$ and Markov's inequality, some sample
+satisfies the size event and has at most $n^2e^{-5C_\alpha\ell}$
+far pairs inside cells. The choices are consistent since the
+number $C_\alpha$ does not depend on the number of draws.
+
+At each place Lemma~\ref{audit:cross} gives at least $bn^2$
+selected triangles nonconstant at depth $t_v$. Averaging shows
+at least $bn^2/2$ triangles have this property with conditional
+probability at least $b/4$. Remove those meeting omitted sites,
+at cost at most $3\alpha n^2$, and those of height above $8B/b$,
+at cost at most $bn^2/8$. At least $bn^2/4$ remain.
+The number of ordered pairs among them with the same three cell
+names is at least $(b/4)^2 n^4e^{-3C_\alpha\ell}$ by
+Cauchy--Schwarz. Those having some far corresponding pair number
+at most $3n^4 e^{-5C_\alpha\ell}$ by the single-position count.
+Those of identical rotation number at most $2n^4/L(n)$.
+Since $\ell=o(F(n))$ we can choose a pair outside both exceptions.
+
+On conditional probability at least $b/4-6\alpha\ge b/8$ the
+first triangle is nonconstant at depth $t_v$ and all three
+corresponding pairs agree to depth $Dt_v/2$. The chord bound
+saves at least $(D/2-1)t_v\ge Dt_v/4$ in the negative logarithm.
+Hence
+\[
+ \frac{bD}{32}S'\le16B/b+\log 2 .
+\]
+The lower bound $S'\ge\eta^2 S/2$ is independent of $k$.
+Letting $n$ tend to infinity and then $k$ grow contradicts
+$S\gg B$.
+\end{proof}
+
+\begin{corollary}\label{audit:fixed}
+For every fixed $\delta>0$, $A_\delta=o(B)$.
+\end{corollary}
+\begin{proof}
+The infinite-place contribution is $O_\delta(1)$ by
+Theorem~\ref{st:compact}. A sequence of shrinking joint balls
+carrying mass $\delta$ would give an atom in a limiting configuration.
+For the finite places failing the small-prime hypothesis in
+Lemma~\ref{audit:mark} the contribution is at most
+$M\sum_{p\le M}\log p$ by the product formula. On the remaining
+positive depths use the lemma to choose $t_v\ge cT_v(\delta)$
+and the corresponding admissible markings.
+Give the places probabilities proportional to $w_v t_v$ if the
+list is nonempty. The marking partitions agree with the joint
+coordinate classes at the chosen depths, so the distance in
+Proposition~\ref{audit:binary} is the one in
+Proposition~\ref{audit:simultaneous}. Since $\log\log n=o(F(n))$,
+the former supplies its hypothesis. We obtain $\sum_v w_vt_v=o(B)$
+on this list, which proves the assertion by $t_v\ge cT_v(\delta)$.
+\end{proof}
+
+\begin{lemma}\label{audit:entropy-chord}
+There exist $c_*,C>0$ depending only on the core and motion constants
+with the following property. Use any finite list of distinct finite
+places with depths $t_v>0$ such that the maximum joint class size
+at depth $t_v/2$ is $o(n)$ uniformly in the list.
+Write $M_v(x)$ for the joint cell at depth $t_v$.
+If $U(x)$ has at most $\exp(c_*F(n))$ values, put
+$h_v=H(M_v(X)\mid U(X))$ for a uniform site $X$. Then
+\[
+ \sum_{v:\ h_v\le c_*F(n)} w_vt_v e^{-C h_v}\le C(1+B).
+\]
+For a common site law assigning each site mass at least $1/(Kn)$,
+one may instead compute the entropies under that law with constants
+depending also on $K$.
+\end{lemma}
+\begin{proof}
+Use the conditional experiment of \cite[Lemma 19.3]{Wang} on
+$\mathcal I$. Record the three $U$-values of a uniform selected
+triangle as $R$, and draw a second independently given $R$.
+Put $b_*=(1-\kappa_0)/4$. At each pin, at least $2b_*n$ first legs
+are selected. Only $o(n)$ go to the pin's own joint class at depth
+$t_v/2$. Thus at least $b_*n^2$ triangles are nonconstant at that
+depth. Among these triangles, call those of height at most
+$2(1+B)/b_*$ good. At least $b_* n^2/2$ are good, so their probability
+$p$ is at least $b_*/2$. For $M$ the triple of joint cell names,
+\[
+ H(M\mid R,\text{good})\le6K h_v/b_* .
+\]
+Indeed each position given goodness assigns probability at most
+$2/(b_* n)$ to a site. Predict its cell using the conditional
+probabilities given its own $U$-value under the chosen law.
+The mean negative logarithm of this prediction bounds the
+conditional entropy and is at most $2K h_v/b_*$.
+Sum over the positions.
+
+Write $a_r=\Pr(R=r)$ and $q_{rm}=\Pr(R=r,M=m\mid\text{good})$.
+The probability that both are good and agree in $M$ equals
+\[
+ p^2\sum_{r,m}q_{rm}^2/a_r
+ \ \ge\ p^2\exp\left(\sum_{r,m} q_{rm}\log(q_{rm}/a_r)\right)
+ \ \ge\ p^2 e^{-6K h_v/b_*}
+\]
+by Jensen and nonnegativity of relative entropy.
+Identical rotations have probability $O(e^{3c_*F(n)}/L(n))$
+by summing the maximum rotation count divided by each record
+size, weighted by the record probabilities. When $h_v\le c_*F(n)$
+this costs less than half the last lower bound if we take
+$(3+6K/b_*)c_*<c$ with $L(n)=e^{cF(n)}$ and $K=1$ in the uniform case. In the remaining event the chord is at most $e^{-t_v/2}$.
+For any realized pair of distinct rotations, the sum of $w_vt_v/2$
+over places where the event holds is at most
+$4(1+B)/b_*+\log2$. Take expectations and absorb the fixed
+constants.
+\end{proof}

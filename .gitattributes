@@ -1,0 +1,4 @@
+# Preserve all bytes, including reference tables and hashed source files.
+* -text
+*.pdf binary
+*.gz binary

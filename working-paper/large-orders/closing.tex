@@ -1,0 +1,62 @@
+\section{Summing the depths and conclusion}\label{sec:closing}
+
+We follow the summation argument of Wang~\cite[Sections 25--26]{Wang}. The exceptional pins allowed in~\eqref{eq:products} are essential in the argument below. Set $N_0=\log\log n$, and take
+\[
+ 0<\xi<\min(1/10,\gamma/16)
+\]
+with $\gamma$ from Proposition~\ref{prop:lower}.
+
+\begin{proposition}\label{prop:sum}
+For every sequence of integers $b\to\infty$, $b\le 6N_0$, one has eventually
+\[
+ \sum_v w_v T_v(e^{-b-1})\le B e^{(1-\xi)b}.
+\]
+\end{proposition}
+\begin{proof}
+Write $\delta=e^{-b-1}$ and $T_v=T_v(\delta)$. Omit places with $T_v=0$. Among the remaining places with $T_v\le b e^{2\sqrt b}$ discard those that are infinite or lie over $p\le e^{(1+\xi)b}$. The total contribution of the discarded places is at most
+\[
+ b e^{2\sqrt b}(1+e^{(1+\xi)b})=o(B e^{(1-\xi)b}),
+\]
+since the weights over each rational place sum to one, $B\ge e^{\gamma N_0}$ and $2\xi b\le 12\xi N_0<\gamma N_0$. Suppose the remaining sum is at least $B e^{c_0b}$ on a subsequence for some fixed $c_0>0$.
+
+At each remaining place there is a cover at depth $T_v/10000$ by $\exp(O(b))$ balls by Proposition~\ref{audit:cover}. Indeed $T_v$ is attained by a joint ball with at least $\delta n$ sites, and $\delta\ge L(n)^{-1/100}$ for large $n$. At infinity a ball meets a bounded number of cells at comparable width.
+
+Set $J=\lfloor b^{1/4}\rfloor$ and use $J$ successive intervals
+\[
+ [u_j,t_j],\qquad t_1=T_v/10000,\qquad
+ u_j=t_j e^{-b^{1/4}},\qquad t_{j+1}=u_j .
+\]
+Here every $u_j\ge T_v e^{-\sqrt b}/10000$. At an infinite place choose a common translation for the dyadic grids to meet the boundary requirement simultaneously at all $u_j$. In fact a uniform translation in a unit cube separates a fixed pair at gap at most $e^{-2u_j}$ in one coordinate with probability $O(e^{-u_j})$. This follows by considering the two real directions, since the side length divides one. Average over sites and sum over coordinates and $j$. The result is $o(1)$ uniformly, since here $T_v>b e^{2\sqrt b}$.
+
+By nesting and the cover, the sum of increases of joint symbol entropy from $u_j$ to $t_j$ is $O(b)$. For each coordinate the corresponding pair disagreement probabilities, meaning agreement at $u_j$ followed by disagreement at $t_j$, sum to at most one. Choose an interval minimizing the sum of both probabilities and the entropy increase divided by $b$. The minimum is $O(1/J)$. Write $u_v=u_j$, $s_v=10u_v$ and $t_v=t_j$. These depths fulfill
+\[
+ T_v\le e^{o(b)}u_v,\qquad s_v=o(t_v).
+\]
+They give the entropy and pair conditions of Section~\ref{sec:entropy}, since $s_v$ lies in the interval. The alphabet bound follows from the cover.
+
+For the large-depth finite places $T_v>b e^{2\sqrt b}$ we have $s_v/b\to\infty$ uniformly. At all other remaining finite places $p>e^{(1+\xi)b}$. Choose exactly $r=\lceil n\delta\rceil$ sites $S$ from a joint ball of depth $T_v$, and let $a$ be the normalized coordinates of one of these sites. The product of differences from a fixed pin to any of these sites is constant modulo $T_v$. We claim that all but $o(n)$ pins see at least $r/2$ true positive labels on these edges. Indeed,
+\[
+ \sum_{x\in P,d>0}\binom{a_{xd}(S)}{2}\le 2\binom r2 .
+\]
+At a pin failing the claim the contribution is at least $r-1-r/2\ge r/3$ for large $r$, so there are only $O(r)=o(n)$ such pins. The good pins yielding distinct product classes modulo $10s_v\le T_v$ have disjoint lists of these labels. Thus on the good pins
+\[
+ \#\{Q(X-a)\bmod 10s_v\}\le 2Cn/r\le p e^{-\xi b/2}
+\]
+for large $b$. This verifies~\eqref{eq:products} without any bound on the maximum multiplicity in a pinned row.
+
+Fix $\epsilon>0$. Consider a finite place if some joint class has mass at least $\epsilon$ at depth $u_v$. Together these places contribute at most $e^{o(b)}A_\epsilon=o(B)e^{o(b)}$ by Corollary~\ref{audit:fixed}. If $\epsilon$ tends to zero slowly enough, removing these places leaves a sum of at least $B e^{c_0b}/2$. All remaining coarse joint masses at finite places are uniformly $o(1)$. Theorem~\ref{st:finite} gives the marginal gap because each axis lies in one ordinary coordinate residue. At infinity the vanishing joint masses and the marginal gap follow from Theorem~\ref{st:compact} by subsequences since $u_v\to\infty$ uniformly.
+
+We now have a list of observations as in Section~\ref{sec:entropy}, one for each retained place. Corollary~\ref{cor:record-chord} gives $\sum_{\rm retained} w_v t_v\le B e^{o(b)}$. This contradicts the retained lower bound because $T_v\le e^{o(b)}t_v$ uniformly. The proposition follows.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sparse}]
+Along the supposed sequence, after passage to the core, take $\delta_*=(\log n)^{-6}$. By~\eqref{eq:big-balls},
+\[
+ B\ll\sum_v w_v\int_0^{T_v(\delta_*)}\Delta_v(t)\,dt+o(B).
+\]
+For a fixed integer $b_0$ the contribution from masses at least $e^{-b_0}$ is at most $A_{e^{-b_0}}=o(B)$ by Corollary~\ref{audit:fixed}. For the rest use $e^{-b-1}\le\Delta_v(t)\le e^{-b}$ over integers $b_0\le b\le 6N_0$. The contribution of each range is at most
+\[
+ e^{-b}\sum_v w_v T_v(e^{-b-1})\le B e^{-\xi b}.
+\]
+The bound is uniform for all sufficiently large $b_0$ and all sufficiently large $n$, since otherwise diagonal selection would violate Proposition~\ref{prop:sum}. Divide by $B$, take the upper limit as $n\to\infty$, then let $b_0\to\infty$. The geometric tail tends to zero, a contradiction.
+\end{proof}

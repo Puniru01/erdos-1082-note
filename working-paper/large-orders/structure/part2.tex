@@ -1,0 +1,819 @@
+\section{Motion counts with unrestricted circle multiplicities}\label{st:sec-motion}
+
+We adapt the approach of Wang~\cite[Sections 2--11]{Wang}. Two properties of crescent configurations used there are unavailable here. A fixed pin and distance need not have boundedly many neighbours, and low edge multiplicities can recur. We use the row bounds of the core together with bounds on the energy of \emph{two} restricted sets. In particular the distribution of the two sources in a distance comparison will require separate estimates from the distribution of a source and its image.
+
+In the notation of Lemma~\ref{lem:core}, we abbreviate the row bounds of the retained set~$P$ as
+\begin{equation}\label{st:rows}
+  \sum_r a_{pr}^2\le Cn,\qquad
+  \sum_{r:m_r\le\delta n}a_{pr}\le C\sqrt\delta\,n\,.
+\end{equation}
+We use three consequences. First, a pin has $\gg_\epsilon n$ distinct labels to any set of at least~$\epsilon n$ sites, by Cauchy--Schwarz. Second, if a collection of labels carries $o(n^2)$ edges in total, every pin has only $o(n)$ neighbours on these labels, uniformly. Those with more than~$\delta n$ edges number $o_\delta(n)$, so the first bound of~\eqref{st:rows} handles them. Apply the second bound to the others and send~$\delta$ to zero. Third, the cycle construction in Section~\ref{sec:core} gives $|\mathcal I|\gg n^2$ with at least $(1-\kappa_0)n/2$ chosen triples at each apex, and at most two completions for any fixed entries in two positions. All subsequent assertions about triangles in this part concern this family.
+
+\subsection{Energy of the two sides}
+
+A comparison consists of two ordered segments $(p,p')$ and $(q,q')$ in~$P$ with
+\begin{equation*}
+ |p-p'|=|q-q'|>0\,.
+\end{equation*}
+Its two matches are $(p,q)$ and $(p',q')$. In each orientation there is a unique real isometry taking the sources to their indicated images. Let $E(U)$ count comparisons internal to $U\subset P$. With $a_{pr}(U)$ counting targets in~$U$, the two-apex bound gives
+\begin{equation*}
+ \sum_{p\in U,r}a_{pr}(U)^2\le 3|U|(|U|-1)\,,
+ \qquad E(U)\le3|U|^3\,.
+\end{equation*}
+Indeed the sum of the off-diagonal terms counts ordered bases with a witnessing apex, and Cauchy--Schwarz over the pins gives the second inequality. We shall repeatedly use
+\begin{align}
+ \#\{\text{comparisons with specified match }(p,q)\text{ first}\}
+ &=\sum_r a_{pr}a_{qr}\le Cn,\label{st:match}\\
+ \#\{\text{comparisons with sources in }U,\ \text{images in }V\}
+ &\le\sqrt{E(U)E(V)}
+ \le 3(|U||V|)^{3/2}.\label{st:two}
+\end{align}
+The second line follows from Cauchy--Schwarz over the lengths. It holds without any disjointness condition. In particular if all sources are required to lie in a common cell of a partition with cells of size at most~$\eta n$, there are $O(\sqrt\eta\,n^3)$ comparisons. The same conclusion holds for images. If two source marks in a fixed-dimensional real vector space must differ by $o(1)$ and the marks have uniformly vanishing mass in balls of shrinking radius, the cost is $o(n^3)$. To see this, use cubes slightly larger than the tolerance, grouping each cube with its neighbours. These unions have bounded overlap and size $o(n)$, so one can sum~\eqref{st:two} over them.
+
+\subsection{Isometries with many matches}
+
+We first recall the additive argument behind~\cite[Lemmas 2.1--2.2]{Wang}. If $Y$ is a set of $m$ real plane points with no three collinear and $K=|Y+Y|/m$, then for large~$m$
+\begin{equation}\label{st:add}
+ \log K\gg F(m)\,.
+\end{equation}
+Indeed Sanders's theorem~\cite[Theorem 1.1]{StSanders} puts a proper symmetric progression of rank $O(\log^6(3K))$ and size at least $m\exp(-O(\log^8(3K)))$ in $2Y-2Y$. The finite subgroup is trivial. Each coordinate interval gives a progression~$J$ in this set. Every element of $Y+J$ has at most two representations since the possible members of~$Y$ lie on a line, with the singleton case immediate. The Pl\"unnecke--Ruzsa inequalities~\cite{StTV} give $m|J|/2\le |3Y-2Y|\le K^5m$. Multiplying the interval lengths and comparing with the lower bound proves~\eqref{st:add}.
+
+\begin{lemma}\label{st:rich}
+There exists $c>0$ such that for $L(n)=\exp(cF(n))$ and all sufficiently large~$n$, in each orientation fewer than $n/L(n)$ isometries have at least $n/L(n)$ matches in $P\times P$.
+\end{lemma}
+\begin{proof}
+Allow the target set~$P'$ to be a reflected copy of~$P$, so only direct motions need be considered. Suppose $2\le K\le\exp(F(n))$ and take $m=\lceil n/K\rceil$ direct motions $g$ with at least $n/K$ matches each. By Cauchy--Schwarz the total intersection size of all ordered pairs of their matched source sets is at least $nm^2/K^2$. Thus $\gg m^2/K^2$ ordered pairs $g,h$ have at least $n/(2K^2)$ common sources. Each corresponding $gh^{-1}$ maps that many points of $P'$ into $P'$. A motion with $k$ such matches accounts for $k(k-1)$ comparisons in $E(P')$. Hence there are $O(nK^4)$ possible quotients on these pairs. The number of solutions of $gh^{-1}=uv^{-1}$ is therefore $\gg m^3/K^9$.
+
+In the complex plane represent $g(z)=az+b$ by $(a,b)$. Let $V,H$ be the largest numbers of these parameter points on a vertical and a nonvertical complex line respectively. By the affine energy inequality~\cite[Theorem 2.1]{StPRRW} the solution count is
+\begin{equation*}
+ O\big(V^{1/2}m^{5/2}+\max(V,H)m^2\big)\,.
+\end{equation*}
+Equivalently one may apply the left quotient bound to the inverses, as $(a,b)\mapsto(1/a,-b/a)$ preserves the two line types. On a nonvertical line, $g(z_0)=w_0$ is fixed. For each $z\ne z_0$ in~$P$, a possible image lies on a prescribed circle about~$w_0$ and determines the motion. Consequently
+\begin{equation*}
+ H(n/K-1)\ll n^{1+7/8},\qquad H=O(Kn^{7/8})=o(m/K^9)\,.
+\end{equation*}
+This is where a power saving in the circle occupancy suffices. We obtain $V\gg m/K^{18}$. Fix the corresponding multiplier~$a$. The mixed additive energy $\sum_b \#\{(p,q)\in P\times P':q-ap=b\}^2$ is $\gg n^3/K^{21}$. It is the inner product of the two ordered difference counts, so the additive energy of~$P'$ is $\gg n^3/K^{42}$. The Balog--Szemer\'edi--Gowers theorem, for instance~\cite[Theorem 1.2]{StRS}, and the Pl\"unnecke--Ruzsa inequalities yield $Y\subset P'$ of size at least $n/K^{O(1)}$ with $|Y+Y|\le K^{O(1)}|Y|$. By~\eqref{st:add}, $\log K\gg F(n)$. Taking $K=L(n)$ with sufficiently small~$c$ proves the lemma.
+\end{proof}
+
+\subsection{Localizing matches}
+
+For $V\subset P^2$ let $k_V(g)$ count the matches of a motion~$g$ in~$V$ and let $\mathcal E(V)$ count comparisons whose two matches belong to~$V$. In either fixed orientation,
+\begin{equation}\label{st:motion}
+ \sum_{g:k_V(g)\ge2} k_V(g)^2\le 2\mathcal E(V)\le6n^3\,.
+\end{equation}
+
+\begin{proposition}\label{st:energy}
+One has
+\begin{equation*}
+ \mathcal E(V)\ll |V|^{3/2}\log n+n^3/L(n)\,.
+\end{equation*}
+For disjoint subsets $V_i\subset P^2$ of size at most $bn^2$, the sum of their comparison counts is $O(n^3\sqrt b\log n+n^3/L(n))$. If only comparisons realized in a prescribed orientation by a motion with $k_{V_i}(g)\le K$ are counted within each $V_i$, one may replace $\log n$ in both estimates by $\log(2K)$ for $K\ge2$.
+\end{proposition}
+\begin{proof}
+Use the real line construction of Guth and Katz~\cite{StGK}, localized as in~\cite[Section 3.4]{StPS} and~\cite[Section 2]{Wang}. Remove all matches of motions of either orientation having at least $H=n/L(n)$ matches. Lemma~\ref{st:rich} removes at most $2nH$ matches, costing $O(n^2H)$ comparisons in all by~\eqref{st:match}.
+
+Fix an orthogonal map $U$ with determinant equal to the designated sign. Use $U$ and $-U$ in turn, so one postcomposition of any realizing motion is direct with nonzero angle. With $y=Uq$ and $J$ the positive quarter turn, assign $(p,q)$ the line
+\begin{equation*}
+ (c,\tau)=(A+\tau B,\tau),\qquad A=(p+y)/2,\qquad B=J(y-p)/2\,.
+\end{equation*}
+The rotation about $c$ through angle $\beta\ne0\bmod 2\pi$ sends $p$ to $y$ exactly when $(c,\cot(\beta/2))$ lies on this line, by the rotation formula. The endpoints are recovered as $p=A+JB,\ y=A-JB$. Fewer than $H$ retained lines pass through any point. The plane $a\cdot c+b\tau=e$, $|a|=1$, contains a line of this family precisely for $y_1=2e-p_1,\ y_2=p_2+2b$ in the basis $(a,Ja)$. This is an opposite motion, so fewer than $H$ lines occur. Horizontal planes contain none.
+
+The maximum number $M_2$ of sites on a nonzero plane polynomial of degree at most two is $O(n^{7/8})$. For a noncircular irreducible conic this follows even with exponent $3/4$ by~\cite[Theorem 1.1]{StPdZ}. Every regulus carries at most $4M_2=o(H)$ lines of this family. Indeed their direction and moment coordinates are
+\begin{equation*}
+ d=(B_1,B_2,1),\qquad m=(A_2,-A_1,A_1B_2-A_2B_1)\,.
+\end{equation*}
+Each endpoint is a linear projective projection of $(d,m)$ with denominator $d_3$. On each ruling of a smooth doubly ruled quadric the line coordinates are homogeneous quadratics in two parameters, as seen by spanning the lines of the standard ruling by $(u,0,v,0),(0,u,0,v)$ and then applying a projective change of coordinates. On a ruling meeting our family, $d_3$ is not identically zero. At least one endpoint projection is nonconstant, by the recovery formulas. Its image lies in a line or conic and each fibre with $d_3\ne0$ has size at most two, by pulling back a line through the endpoint which misses some image point.
+
+For $m$ retained lines the bounds~\cite[Theorems 3.3 and 3.4]{StCPS} give $O(m^{3/2}+mH)$ intersections of at least two lines and $O(m^{3/2}/k^2+mH/k^3+m/k)$ points incident to at least $k$ lines for $k\ge3$. A point of multiplicity $j$ contributes at most $j(j-1)$ ordered comparisons. Count multiplicity two separately, then sum dyadically up to $\min(H,K)$, using $K=n$ in the unrestricted case. This gives $O(m^{3/2}\log(2K)+mH)$, since a bound on the number of matches before deletion also bounds the multiplicity afterwards. Summing over disjoint families and paying the deletion cost once proves the assertions.
+\end{proof}
+
+\begin{corollary}\label{st:parts}
+Partition $P$ into $b\le L(n)^{2/3}$ parts of size at most $2n/b$. Any $\theta n^2$ ordered pairs of distinct sites yield $\gg\theta^2nb^{3/2}/\log n$ different triples consisting of their distance and their ordered parts.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{st:energy} to the matches within a common part, at most $2n^2/b$ in number. The comparison count bounds the sum of squared triple multiplicities. Apply Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{st:local}
+Suppose the matches of $V$ have marks in a fixed $\mathbb R^d$ with uniformly $o(n^2)$ marks in every ball of radius tending to zero. Among comparisons whose two marks differ by $o(1)$ uniformly, only $o_K(n^3)$ have realizing motion of a prescribed sign with $k_V(g)\le K$, for each fixed~$K$.
+\end{lemma}
+\begin{proof}
+Use cubes with side tending to zero but larger than the tolerance, grouping each cube with all its neighbours. The groups split into boundedly many disjoint families by congruences on the indices. Apply the last assertion of Proposition~\ref{st:energy}.
+\end{proof}
+
+We will use this observation also when one of two disjoint match sets $V,V'$ has diffuse marks and the other has a limiting distribution with atoms. Restrict the second marks to a compact ball if the first are bounded and corresponding marks differ by $o(1)$. Cover all atoms of the second limit by open balls whose closures have combined first limiting mass at most~$\eta$ and boundaries null for both limits. Delete second marks in a finite initial union. The corresponding first marks must lie within $o(1)$ of it, so~\eqref{st:match} bounds the cost by $O(\eta n^3)+o(n^3)$. Increase the finite union sufficiently slowly to obtain a diffuse remaining second limit with the same cost bound. Lemma~\ref{st:local} now applies, and $\eta$ is arbitrary.
+
+If $\gg n^3$ comparisons use one match in each of $V,V'$ and bounded total match counts in $V\cup V'$ contribute $o_K(n^3)$ for every fixed bound, their realizing motions give
+\begin{equation}\label{st:return}
+  \sum_{g:k_V(g),k_{V'}(g)\ge2} k_V(g)(k_V(g)-1)\gg n^3\,,
+\end{equation}
+where the sum is restricted to motions occurring in the comparisons. Indeed a motion with only one match on a side and more than $K-1$ on the other costs in aggregate $O(n^3/K)$ by~\eqref{st:motion}. Apply Cauchy--Schwarz to the products of the two remaining counts and use~\eqref{st:motion} again.
+
+\section{Uniform spread at finite places}\label{st:sec-finite}
+
+To obtain the marginal gap of Wang~\cite[Section 4]{Wang} under our hypotheses, we use the selected core. In the notation of Section~\ref{sec:setup}, the sum of the orders of $z_i-z_j$ and $w_i-w_j$ at a finite place depends only on the label of $ij$.
+
+\begin{theorem}\label{st:finite}
+For any finite place of the number field, subtract the respective minima over distinct pairs from the orders of $z_i-z_j$ and $w_i-w_j$. In each coordinate the classes of strictly positive normalized order, with equality of sites included, all have size at most $(1-c)n$ for some $c>0$ depending only on the fixed core bounds and sufficiently large~$n$.
+\end{theorem}
+\begin{proof}
+Write $d_1,d_2$ for these orders, infinite on the diagonal. For $t\ge0$ let $a_i(t)$ count the sites outside a largest class of $d_i>t$ and let $b(t)$ count those outside a largest joint class. We use the following uniform implications, also for varying cutoffs,
+\begin{equation}\label{st:modulus}
+ a_i(t)=o(n)\ \Longrightarrow\ b(t)=o(n),\qquad
+ b(t)=o(n)\ \Longrightarrow\ b(2t)=o(n)\,.
+\end{equation}
+For the first, a site at $i$-order zero from a member of the large class has order zero to that entire class. Such a site exists by normalization and the ultrametric inequality. Labels of sum order at most~$t$ have all their edges touching the exceptional $a_i(t)$ sites. By~\eqref{st:rows} and its consequences, the chosen pin sees only $o(n)$ neighbours on those labels. The remaining class members therefore have opposite order greater than~$t$ to this pin. For the second implication use such a zero-order pin for each coordinate relative to the joint class. All labels of sum order at most~$2t$ avoid its internal edges. Intersect the two surviving subsets, each missing only $o(n)$ sites. The argument also shows that for some fixed small $\epsilon>0$, whenever $b(t)\le\epsilon n$ the two marginal classes containing the joint class cover all sites. Otherwise a pin outside both has sum order at most $2t$ to the entire joint class, contradicting the uniform implication for a sequence with $b(t)/n\to0$.
+
+Suppose some $a_i(0)=o(n)$ along a sequence, so $b(0)=o(n)$. Multiply both orders by the same constant to make the smallest positive finite value one. Choose the last dyadic~$T$ with $b(T)\le\epsilon n$, taking $\epsilon<1/4$. Such a cutoff exists since at large cutoffs the classes are singletons. Then $b(T)$ and both $a_i(T)$ are $\gg n$ by~\eqref{st:modulus}. Relative to a site in the terminal joint class, the two sets $A,B$ outside the first and second marginal classes respectively are disjoint. Write $u_a$ for the first order of~$a\in A$ to the reference and $v_b$ for the second order of~$b\in B$. For each $a,b$ one has $d_1(a,b)=u_a,\ d_2(a,b)=v_b$ by strict ultrametric comparison.
+
+Both lists take unboundedly many distinct values. Indeed at earlier dyadic cutoffs the joint class and both marginal classes through the reference are largest, by nesting and their masses. Thus the cumulative counts of the two lists give $a_1(t),a_2(t)$ there. A bounded number of changes in either count could never take it from $o(n)$ to $\gg n$, since $a_i(t)=o(n)$ implies $a_i(2t)=o(n)$ uniformly. This uses only finitely many iterations even when the gaps between successive changes diverge.
+
+A fixed positive fraction in a single $u$-fibre would force $\gg n$ different labels to that fibre from a pin at each distinct $v$-value, by~\eqref{st:rows}. These lists are disjoint by sum order, impossible with $O(n)$ labels. Thus all $u$-fibres have size $o(n)$. Now compare equal distances $ab,a'b'$ across $A,B$, of which there are $\gg n^3$ comparisons by Cauchy--Schwarz. Use matches $a\mapsto b'$ and $b\mapsto a'$ and the direct real motions. The two match marks $u_a-v_{b'}$ and $u_{a'}-v_b$ coincide. Their fibres are $o(n^2)$, so Proposition~\ref{st:energy} applied to the disjoint fibres excludes bounded total match counts up to $o_K(n^3)$. For any motion occurring here, holding the second match fixed shows that all its first sources have one $u$-value. Indeed the order of its complex multiplier is $u_{a'}-u_a$ up to the common scaling. Consequently~\eqref{st:two} summed over the fibres contradicts~\eqref{st:return} for $V=A\times B,\ V'=B\times A$.
+\end{proof}
+
+\section{Limits of complex embeddings}\label{st:sec-limits}
+
+Apply a common field embedding into~$\mathbb C$ to the two arrays, then translate and scale the coordinates separately by nonzero complex factors. Write $X_i=(Z_i,W_i)$ for the resulting site and put
+\begin{equation*}
+ L_e(X)=e_Z X_W+e_W X_Z\,.
+\end{equation*}
+Both coordinate maps are injective, and the three-site determinants still exclude three sites on a complex affine line. The label $Q(X_i-X_j)$ is a fixed nonzero multiple of the embedded squared distance. A direct and a reversing real motion with at least two matches correspond, respectively, to the complex maps
+\begin{equation}\label{st:forms}
+ (Z,W)\longmapsto (\alpha Z+b,\alpha^{-1}W+c)
+ \quad\text{and}\quad
+ (Z,W)\longmapsto (\alpha W+b,\alpha^{-1}Z+c)\,.
+\end{equation}
+Indeed the two prescribed matches determine $\alpha$ by division of the target $Z$-difference by the source $Z$- or $W$-difference respectively. Their other incidences are identities in the field. This argument also treats embeddings taking $\mathrm i$ to $-\mathrm i$. Thus the real motion estimates apply in these coordinates. As in~\cite[Section 10]{Wang}, the two coordinates need not be conjugate.
+
+\paragraph{Conventions for limits.}
+We may restrict the geometry to a fixed positive proportion of the sites. The bounds on the number of labels, on the row square sums, on conics, and on motions all remain valid with adjusted constants in terms of the new size. We continue to use~$n$ for the size in such local arguments. The sparse-label inequality and the selected triangle condition will only be used on the whole core.
+
+Use a nonprincipal ultrafilter on the sequence indices. A point of a limiting counting space is a sequence of points taken modulo agreement on an ultrafilter set. An internal set is given by a sequence of subsets, with mass the ultralimit of the masses. We use the measure on the generated sigma algebra, completed when needed. To see why nested nonempty internal sets in a sequence share a point, use the following diagonal choice. At index~$j$ satisfy as many of the first~$j$ conditions simultaneously as possible, which includes any fixed initial segment along the ultrafilter. This proves continuity at the empty set for internal sets and hence the measure extension. The same diagonal argument gives internal representatives modulo null sets for measurable sets, by taking a rapidly Cauchy sequence of internal approximations and enforcing its finite mass estimates for a growing initial segment. For products of finite probability spaces the section formula for integrals holds first on internal sets by finite summation and approximation of bounded internal functions by simple functions, then by the monotone class theorem. These arguments work equally for measures of bounded total mass, for example comparison counts divided by $n^3$. In particular one may adjoin an independent uniform site to a comparison. We use ordinary weak limits for the induced laws in compact metric spaces, with an added point at infinity for unbounded coordinates if needed. Restriction of a weak limit to a positive Borel subset can be implemented by continuity sets approximating the subset in measure and a slow diagonal choice. Whenever only countably many limits are at issue one may also use ordinary subsequences realizing them all.
+
+\subsection{Countably many scales}
+
+Positive real sequences have the same scale, denoted by $r\asymp s$, when $r/s$ has positive finite ultralimit. Write $r\prec s$ when this limit is zero. Each specified scale is a countable union of internal conditions.
+
+\begin{lemma}\label{st:scales}
+For a varying complex centre~$a$, almost every $|Z_i-a|$ has scale on a countable list. The same holds in the other coordinate. For two independently sampled sites, both coordinate gaps and their maximum almost surely have scales on countable lists. The pair conclusion holds also for the two sources, or the two images, under the comparison measure.
+\end{lemma}
+\begin{proof}
+We give details of the modification of~\cite[Lemma 10.2]{Wang}. For any real marks on a positive population either countably many classes modulo bounded differences carry the entire mass, or one can retain a positive population on which every unit interval has uniformly $o(n)$ marks. In fact list the positive classes, which are countable, and remove intervals of radius~$j$ around the first~$j$ representatives with $j\to\infty$ sufficiently slowly. If the list missed positive mass this leaves positive mass, and a heavy unit interval would give an additional positive class.
+
+Suppose $a_i=\log|Z_i-a|$ has the small-interval property on a positive set~$A$, discarding the possible site at the centre. For every varying~$b$ we first claim that $b_i=\log|W_i-b|$ has countably many classes almost surely on~$A$. Otherwise restrict to a positive set where both have the small-interval property. Rank each mark separately, breaking ties, and normalize the two ranks to $[0,1]$. Their limiting law has uniform marginals. If there are no two oppositely ordered support points with strict inequalities, the law is supported on the diagonal. Indeed the two lower rank probabilities coincide at almost every point. Take a fixed low interval on the diagonal and arbitrarily many strictly separated higher intervals. Choose one pin in each higher rectangle. Gaps in rank imply unbounded gaps in the corresponding marks, uniformly across each pair of separated rectangles. Thus to the low rectangle the logarithms of the absolute values of the labels at a high pin~$i$ are $a_i+b_i+o(1)$. These ranges are disjoint and each contains $\gg n$ labels, with a common constant determined by the low rectangle and~\eqref{st:rows}. This contradicts the label bound.
+
+In the remaining case choose two positive rectangles $B,D$ with separated projections, with $a_i-a_j,b_j-b_i\to+\infty$ uniformly for $i\in B,\ j\in D$. Then $\log|Q(X_i-X_j)|=a_i+b_j+o(1)$. Compare equal labels $ij,i'j'$ across these sets, giving $\gg n^3$ comparisons. For the matches $i\mapsto j',\ j\mapsto i'$ use the marks $a_i-b_{j'},a_{i'}-b_j$. They differ by $o(1)$ and any unit interval contains $o(n^2)$ marks. Apply Lemma~\ref{st:local} and~\eqref{st:return} to direct motions. Holding the second match fixed, all first matches of each such motion have $\log|\alpha|=a_{i'}-a_i+o(1)$. Hence two first sources differ in $a$-mark by $o(1)$. The cube consequence of~\eqref{st:two} contradicts~\eqref{st:return}, proving the claim about~$b_i$.
+
+Here is the passage from arbitrary centres to pair gaps. It applies to either coordinate or to the maximum metric, once distances from any centre have the countable-scale property. Use either the independent pair law or the source law of comparisons on the population in question. Both individual marginals are bounded by a constant times uniform counting measure by~\eqref{st:match}. For almost every pair of gap~$r$, a ball of radius $C_0r$ about its first site has positive limiting mass for a fixed dimensional~$C_0$. For independent sites one may take $C_0=1$, by ordering neighbours. For comparison sources we justify this extra assertion. Embed the metric in $\mathbb R^d$ with its maximum norm, up to fixed equivalence. For each finite array translate a nested dyadic grid by a uniform shift modulo a sufficiently large top cube. At a side length in $[2dr,4dr)$ the pair belongs to one cube with probability at least $1/2$. This cube lies in the indicated ball. If that ball has mass below~$\eta$, the cube is contained in some maximal cube of mass below~$\eta$ in the grid up to the top level. These maximal cubes are disjoint, so~\eqref{st:two} bounds the normalized number of such same-cube comparisons by $O(\sqrt\eta)$. Average over shifts and let $\eta\downarrow0$. The same proof applies to images.
+
+List now the scales having positive pair mass for the law in question. For every third site~$k$, almost every pair missing the list has gap incomparable with both distances to~$k$. Indeed for fixed~$k$ these distances lie almost surely on its countable list by marginal domination, and each scale there outside the pair list carries zero pair mass. By the section formula, almost every missing pair has this incomparability for almost every~$k$. Yet every~$k$ in the above ball has one of the two distances between $r/2$ and $(C_0+1)r$. This proves the passage.
+
+Apply it first to the $W$-coordinate on~$A$, for independent sites. A positive fraction of pairs have $W$-gap in $[s,2s]$ for some sequence~$s$. Orient them with $a_i>a_j+1$, losing at most a negligible fraction apart from orientation. For $\gg n$ pins~$i$ this gives $\gg n$ labels with logarithmic magnitudes $a_i+\log s+O(1)$, by~\eqref{st:rows}. The small-interval property permits arbitrarily many pins with disjoint ranges, a contradiction. This proves the assertion for $Z$, and interchanging coordinates proves it for $W$. The passage above gives the remaining conclusions.
+\end{proof}
+
+We will also use the following localization. If positive comparison mass has both source coordinate gaps bounded above by prescribed scales in the respective coordinates, one can retain positive mass with both sources in a common translated box of those scales up to constants. Cover by a grid at the prescribed scales and group each cell with its neighbours. Groups of mass at most~$\eta$ cost $O(\sqrt\eta)$ by~\eqref{st:two} and bounded overlap. There are boundedly many remaining groups for fixed~$\eta$. The same holds for images.
+
+\subsection{Conditional match distributions}
+
+The following estimate replaces the bounded completion of three vertices used in~\cite[Sections 5--6 and 10]{Wang}. For each motion of one sign in any chosen family give its $k$ eligible matches equal conditional weights $1/k$, and the motion weight $k^2/n^3$. Eligibility may depend on the motion. Assume every $k$ tends uniformly to infinity. By~\eqref{st:motion} the total weight is bounded. Drawing two independent matches then gives the comparison law for the family, up to the diagonal of total mass $o(1)$. Carry the empirical probability of marked matches as part of the motion data. In a weak limit, with parameter measure~$\pi$ and match probability~$\nu_f$ conditional on the parameter~$f$, the two matches have joint measure
+\begin{equation}\label{st:product}
+ \int \nu_f\otimes\nu_f\,d\pi(f)\,.
+\end{equation}
+Indeed taking a product of probability measures is continuous in the weak topology on compact metric spaces. The one-match marginal is bounded by constant times the product of the two limiting site laws by~\eqref{st:match}.
+
+\begin{lemma}\label{st:dens}
+Let the two endpoint marks have site laws $\mu,\lambda$ on $\mathbb R^d$, allowing extra mass at infinity. Suppose almost every $\nu_f$ is supported on the graph $y=g_f(x)$ with both marks finite of an invertible affine map. Put $\alpha_f=(\operatorname{pr}_1)_*\nu_f$ and $\lambda_f(A)=\lambda(g_f(A))$ on the finite part. Then almost surely $\alpha_f\ll\mu$ and $(g_f)_*\alpha_f\ll\lambda$. More precisely, writing $m_f=\sqrt{d\mu\,d\lambda_f}$ for the measure with geometric mean density relative to $\mu+\lambda_f$, one has $\alpha_f=h_f m_f$. If both Lipschitz constants are uniformly bounded, then
+\begin{equation}\label{st:ui}
+ \int\!\int |h_f|^2\,dm_f\,d\pi(f)<\infty\,.
+\end{equation}
+For every pair of finite Borel partitions $(I),(J)$ the sum
+\begin{equation}\label{st:sum}
+ S_f=\sum_{I,J}\frac{\nu_f(I\times J)^2}{\sqrt{\mu(I)\lambda(J)}}
+\end{equation}
+is bounded by $\int |h_f|^2\,dm_f$, with $0/0=0$.
+\end{lemma}
+\begin{proof}
+We take the affine parameters as measurable data. For continuity cells in the endpoint laws and the averaged marginals,~\eqref{st:two} gives
+\begin{equation*}
+ \int \nu_f(I\times J)^2\,d\pi(f)\le3(\mu(I)\lambda(J))^{3/2}\,.
+\end{equation*}
+In particular all cells of zero denominator in a fixed countable family have zero numerator almost surely. Summing shows that $\int S_f\,d\pi(f)\le3$. Use translated nested dyadic cubes with side $2^{-j}$, counting all finite cubes in the two spaces. Choose translations so that boundaries are null for the needed averaged measures and also for $\lambda_f$ on the source grid for almost all~$f$, by averaging over translations. Then $B_f=\liminf_j S_f(j)$ is integrable. Fix $f$ outside a null set and a subsequence attaining this liminf. Write $D_f$ for an upper bound on the number of target cubes meeting $g_f(I)$ for one source cube~$I$, and on the reverse number. This is finite at every resolution with a common bound depending only on the two Lipschitz constants and dimension.
+
+For any fixed coarser source cube~$A$, Cauchy--Schwarz gives
+\begin{equation*}
+ \sum_{\substack{I\subseteq A,\ J\cap g_f(I)\ne\varnothing}}
+ \sqrt{\mu(I)\lambda(J)}
+ \le D_f \sqrt{\mu(A)\lambda_f(A^{+c_f2^{-j}})}\,,
+\end{equation*}
+where the superscript denotes a neighbourhood and $c_f$ depends on dimension and the inverse Lipschitz constant. Apply Cauchy--Schwarz to the mass in each~$A$, sum over disjoint coarse cubes, and pass to the subsequence. At every coarse level this gives
+\begin{equation*}
+ \sum_A\frac{\alpha_f(A)^2}{\sqrt{\mu(A)\lambda_f(A)}}\le D_f B_f\,.
+\end{equation*}
+For a bounded dyadic simple test function~$\phi$ of bounded support it follows, on refining the level, that
+\begin{equation*}
+ \left|\int\phi\,d\alpha_f\right|^2\le D_f B_f \int|\phi|^2\,dm_f\,.
+\end{equation*}
+Indeed the piecewise averages of the two densities relative to $\mu+\lambda_f$ converge in $L^1$ to the densities by martingale convergence, and hence their geometric means converge in $L^1$ too. By density and uniqueness on the dyadic algebra this gives $\alpha_f=h_fm_f$ with squared norm at most $D_fB_f$. The norm is measurable, for instance by the supremum over a countable family of simple tests in the displayed inequality. This proves~\eqref{st:ui} in the uniform case. Finally the sets $E=I\cap g_f^{-1}(J)$ are disjoint and $m_f(E)\le\sqrt{\mu(I)\lambda(J)}$. Apply Cauchy--Schwarz on each~$E$ to get~\eqref{st:sum}.
+\end{proof}
+
+\subsection{Restrictions on diffuse limits}
+
+\begin{lemma}\label{st:diffuse}
+Consider a bounded limiting law on a positive population after the allowed translations and scalings. For the nonatomic part, every complex affine line with slope other than zero or infinity is null, as is each conic $(Z-a)(W-b)=c$ with $c\ne0$. If this part charges a horizontal line, it gives zero mass to every vertical line.
+\end{lemma}
+\begin{proof}
+We follow the two-sign argument of~\cite[Theorem 5.1 and Lemma 10.3]{Wang}, giving the modifications to the diagonal estimate.
+
+\paragraph{A line of finite nonzero slope.}
+By restriction and a coordinate change suppose that the entire limiting law is diffuse on $Z=W$. Put $x=(Z+W)/2,\ Y=(Z-W)/(2\mathrm i)$, so $Q=x^2+Y^2$. We may arrange $Y=o(1)$ uniformly by discarding a vanishing proportion. The horizontal law $\lambda$ of~$x$ is diffuse. Let $h$ be the smallest radius of a Hermitian tube about a complex affine line containing at least $0.99n$ sites. Compactness of directions and boundedness of translations for competing tubes give a minimum. Noncollinearity rules out radius zero, whereas the tube about the horizontal axis shows that the minimum tends to zero. The central line converges to $Y=0$, since a different limiting line would meet this line in at most one point. If the centre line is $Y=mx+b$, make the change
+\begin{equation*}
+ (x,Y)\longmapsto
+ \frac{(x+m(Y-b),Y-b-mx)}{\sqrt{1+m^2}}
+\end{equation*}
+using the root near one. It preserves the form on differences, with Hermitian distortion tending to one. In the new coordinates use $y=Y/h$ and let $\mu$ be the limiting joint distribution of $(x,y)$, compactifying the $y$-plane by one point. At least $0.99$ of the mass has $|y|\le1$.
+
+For comparisons $(p,p'),(q,q')$ retain those for which the horizontal increments $d_1=x_{p'}-x_p,\ d_2=x_{q'}-x_q$ satisfy $|d_1-d_2|\le |d_1+d_2|$. Then $d_1-d_2=o(1)$ uniformly since $d_1^2-d_2^2=o(1)$. Let $\mathcal Q$ be the limiting measure on the four marked sites, with normalization $n^{-3}$. For every Borel set~$H$ of pairs of marked sites,
+\begin{equation}\label{st:positive}
+ \mathcal Q\{(p,p')\in H,\ (q,q')\in H\}
+ \ge \frac{(\mu\otimes\mu)(H)^2}{4C}\,.
+\end{equation}
+Here $C$ bounds the number of labels divided by~$n$. Indeed at finite stages group the ordered pairs by label and quadrant of the horizontal increment. Pairs in the same group are compatible, so Cauchy--Schwarz gives the inequality at that stage after discarding the diagonal. For a compact~$H$ enlarge it by a closed neighbourhood, counting pairs in the interior for the lower bound. Weak convergence gives the stated upper comparison with the mass of the closed enlargement in the limiting comparison law. Shrink the neighbourhood and then use inner regularity. This argument needs no domination of the source-pair law by the independent pair law. By~\eqref{st:two} and the diffuse horizontal law, the event $x_p=x_{p'}$ has zero comparison mass, and similarly for the targets.
+
+Write the realizing motion of sign $s=\pm1$ in the new coordinates as
+\begin{equation*}
+ (x,Y)\longmapsto (cx-sdY+t,\ dx+scY+b),\qquad c^2+d^2=1\,.
+\end{equation*}
+The match mark $x_q-x_p$ has a diffuse limiting law on all ordered pairs by independence. The two marks of a retained comparison differ by $o(1)$. Thus by Lemma~\ref{st:local}, for either sign we may let the minimum required match count grow sufficiently slowly to infinity and lose only $o(n^3)$ comparisons. Also, in either sign, replacing the comparison restriction by $|c-1|\le1/2$ changes only $o(n^3)$ comparisons. Indeed outside horizontal source gaps of size at most a fixed~$\eta$ the two increments have quotient uniformly near $1$ or $-1$, since the vertical increments are $o(1)$. Solving the two linear equations for the coefficients gives $d=o(1)$ and $c$ near the same sign. The small gaps have vanishing cost as $\eta\downarrow0$ by~\eqref{st:two}.
+
+Take a joint limit recording both motion parameters, including $c,d,t$, the empirical match probabilities, and the triples
+\begin{equation*}
+ (A,B,D)=\frac{(d/h,b/h,1)}{\|(d/h,b/h,1)\|_2}\,.
+\end{equation*}
+The restriction on~$c$ bounds $c,d$ and hence~$t$, since the sites are bounded. For each sign separately the marginal on its parameter~$f$ and the four sites has representation~\eqref{st:product}, where $f$ retains the shift and the empirical match law. No independence conditional on the parameters of both signs is asserted. This follows from the $o(n^3)$ symmetric difference just proved and the negligible diagonal. Almost surely $c=1,\ d=0$ in the limit and the horizontal match is $x\mapsto x+t$, with the same shift in both signs. The conditional horizontal law is diffuse almost surely, since two independent draws have distinct source abscissae.
+
+Let $y,z$ be the vertical marks of one source and its target. On finite-to-finite matches we have $Dz=Ax+sDy+B$. A parameter with positive probability of such matches must have $D>0$, since otherwise a nontrivial affine equation $Ax+B=0$ holds with positive probability under a diffuse law. If $\mu$ gave positive mass to infinity,~\eqref{st:positive} with $H$ consisting of a finite first mark and an infinite second mark would give positive comparison mass with one finite-to-finite and one infinite-to-infinite match. Both signs then have $D>0$ almost surely there. In the finite equations for the second match, subtract the two expressions for~$z$. This gives $(c_++c_-)y$ bounded, since both $d/h$ and $b/h$ are bounded in each sign and $x$ is bounded. Its coefficient tends to two. This contradicts escape of~$y$ along any approximating sequence of such a limiting sample. We conclude that $\mu$ is concentrated on finite marks, and by~\eqref{st:match} the same is true on the comparison law. For either sign almost every parameter now satisfies
+\begin{equation}\label{st:lineeq}
+ z=sy+a_f x+b_f,\qquad a_f=A/D,\quad b_f=B/D\,.
+\end{equation}
+By Lemma~\ref{st:dens} the conditional source and target laws on the full marks are absolutely continuous relative to~$\mu$.
+
+\paragraph{The vertical marks given the horizontal position.}
+Use dyadic squares of side $2^{-j}$ on the bounded horizontal plane, with a common translated grid. For a pair of matches put
+\begin{equation*}
+ W_j=\sum_{I,J}
+ \frac{\mathbf 1_{\{x,x'\in I,\ x+t,x'+t\in J\}}}
+      {\sqrt{\lambda(I)\lambda(J)}}\,,
+\end{equation*}
+omitting zero denominators. Crucially the weight is the same in both signs. Its conditional integral given either sign's parameter is the sum in~\eqref{st:sum} for the horizontal translation. By~\eqref{st:ui} it is bounded uniformly in~$j$ by an integrable function of that parameter. Subtracting the two identities~\eqref{st:lineeq} on the two matches yields $|y-y'|\le R|x-x'|$ whenever both slopes have magnitude at most~$R$. For $\psi(y)=(\arctan\Re y,\arctan\Im y)$ we therefore have
+\begin{equation}\label{st:vertical}
+ \int W_j\|\psi(y)-\psi(y')\|_2^2\,d\mathcal Q\longrightarrow0\,.
+\end{equation}
+Indeed on bounded slopes use the shrinking mesh. On the complement apply the uniform conditional integral bound separately for the two events $|a_f|>R$, then let $R\to\infty$.
+
+For either sign pass to a subsequence on which the conditional integrals in~\eqref{st:vertical} tend to zero almost surely. Fix such a parameter. For two separated rational boxes $U,V$ in the $\psi$-plane let $\alpha_U,\alpha_V$ be the source horizontal measures restricted by these two mark conditions. For the cells $E=I\cap(J-t)$ with $w_E=\sqrt{\lambda(I)\lambda(J)}$ we have
+\begin{equation*}
+ \sum_E\frac{\alpha_U(E)\alpha_V(E)}{w_E}\longrightarrow0\,.
+\end{equation*}
+Only nonempty intersections are needed. Their $\sum_E w_E$ is bounded by Cauchy--Schwarz and bounded overlap for translations. Consequently $\sum_E\sqrt{\alpha_U(E)\alpha_V(E)}\to0$. Any measure dominated by both restrictions has mass at most this last sum, so the restrictions are mutually singular. Testing countably many such boxes proves that the conditional law of $y$ given $x$ is a point mass for almost every~$x$ under this parameter. Otherwise two separated boxes would have positive conditional mass on a common set of positive measure. The same determinacy holds for~$z$ by~\eqref{st:lineeq}. Disintegrate $\mu=\lambda(dx)\rho_x(dy)$, taking a Borel version of the kernel. Absolute continuity on full marks shows that $y,z$ are atoms of $\rho_x,\rho_{x+t}$ respectively at almost every match.
+
+\paragraph{Combining the signs.}
+Fix a shift~$t$ and a sign~$s$. Push $\lambda(dx)\rho_x(dy)\rho_{x+t}(dz)$ to $(x,z-sy)$, taking the kernel zero off the horizontal box. At most countably many complex affine graphs have positive mass, since distinct graphs intersect in at most one abscissa. Almost every parameter gives such a positive graph for its own shift by the conditional atoms just proved and absolute continuity of its horizontal law. The test of positive mass is measurable by integration of a Borel kernel. Disintegrate the joint comparison law over~$t$. For a typical~$t$ and almost every positive-sign parameter, two independent matches then have $(x,z+y)$ and $(x',z'+y')$ on the same member of the countable negative-sign list. A match belongs to at most one such graph almost surely. Independence forces one graph to carry the entire match probability. Together with~\eqref{st:lineeq} this gives a single affine graph for $y$ as a function of~$x$ under this parameter. In this argument the common-graph event is measurable also before conditioning on $t$. The two abscissae are almost surely distinct, so the graph through the two points is determined by them and its positive-mass test is Borel.
+
+All such source graphs have positive $\mu$-mass and hence again form a countable family. Almost every comparison has its two sources on a common graph. Apply~\eqref{st:positive} to the complement of this common-graph relation. Two independent $\mu$-samples lie on a common graph almost surely, and thus $\mu$ is supported on one graph $y=ax+b$. Consequently a proportion $1-o(1)$ of the sites satisfy $|Y-h(ax+b)|<h/2$ in the moved coordinates. Undoing the change gives a tube of radius strictly smaller than~$h$, contradicting minimality.
+
+\paragraph{Conics and coordinate lines.}
+Normalize a putative positive diffuse part on a conic to $ZW=1$. Choose two positive populations $B,D$ approaching small compact parts of the conic uniformly. We may require the quotients $a/b$, where $a,b$ are the respective first coordinates, to lie in a compact set disjoint from zero and from its reciprocal set. This is possible by taking two distinct support points with first coordinates not negatives of one another. On cross edges the label is $2-a/b-b/a+o(1)$. Equal cross labels give $a/b-a'/b'=o(1)$ uniformly. For the crossed matches $i\mapsto j',\ j\mapsto i'$ use the marks $ab',a'b$, whose laws are diffuse. By Cauchy--Schwarz, Lemma~\ref{st:local} and~\eqref{st:return} we obtain $\gg n^3$ comparisons of first matches of the participating direct motions. Holding the second match fixed gives
+\begin{equation*}
+ \alpha=(a'-b')/(b-a)=-a'/a+o(1)\,,
+\end{equation*}
+bounded away from zero. Thus the first coordinates of any two first sources differ by $o(1)$, contrary to~\eqref{st:two}.
+
+For the two coordinate lines translate their intersection to zero and choose populations $B,D$ approaching compact parts of the diffuse laws $(a,0),(0,b)$ away from zero. Equal cross labels give $ab-a'b'=o(1)$. Use matches inside $B$ and inside $D$ with marks $a/a', b'/b$, both diffuse. This time use reversing motions. Their multipliers stay bounded above and away from zero because each participating motion takes a cross segment to another such segment. The first-coordinate gaps of any two targets inside~$B$ are $o(1)$ by~\eqref{st:forms}, contradicting~\eqref{st:return} by the image version of~\eqref{st:two}.
+\end{proof}
+
+We next use the separated-cluster argument of Wang~\cite[Section 6]{Wang}.
+
+\begin{lemma}\label{st:zoom}
+Suppose positive populations $A,B$ converge uniformly to $0,e$ with $Q(e)\ne0$. On any positive subset of~$A$, translate the sites and rescale both coordinates by the same positive factor. Every bounded limiting distribution obtained this way is purely atomic.
+\end{lemma}
+\begin{proof}
+Suppose instead, by restriction, that $Y_i=(X_i-c)/h$ on~$A$ has a bounded diffuse limit, with $c\to0$ and $h\to0$. The law of $L_e(Y)$ is diffuse by Lemma~\ref{st:diffuse}. If both coordinate laws were purely atomic, the pair would lie in the product of two countable supports, contrary to diffuseness. Restrict so that the first coordinate $u_i$ has diffuse law, interchanging coordinates if needed, and call the second coordinate $v_i$.
+
+Compare cross labels of $ii',jj'$ for $i,j\in A$ and $i',j'\in B$. There are $\gg n^3$ comparisons. The direct multipliers tend uniformly to one. By expanding the equality of labels, the two match marks
+\begin{equation*}
+ L_e(Y_i-Y_j),\qquad
+ \frac{Q(X_{i'}-c)-Q(X_{j'}-c)}{h}
+\end{equation*}
+differ by $o(1)$. The first distribution is diffuse, so the extension of Lemma~\ref{st:local} to marks with atoms on the second side applies. By~\eqref{st:return} we get $\gg n^3$ comparisons inside~$A$ with direct multipliers $\alpha\to1$ uniformly. Their matches $i\mapsto j,\ k\mapsto l$ satisfy
+\begin{equation}\label{st:zoomgap}
+ u_l-u_j=\alpha(u_k-u_i),\qquad v_l-v_j=\alpha^{-1}(v_k-v_i)\,.
+\end{equation}
+By~\eqref{st:two} we may bound both $u$-gaps away from zero. By Lemma~\ref{st:scales} for the comparison law, we can take both $v$-gaps in $[c_0r,C_0r]$ for a common sequence~$r$ and fixed $0<c_0<C_0$, preserving positive mass. By the localization following that lemma we may further restrict the two source $v$-coordinates to one disk of radius $O(r)$ and the targets to another. The source and target populations are positive by~\eqref{st:match}.
+
+Translate $v$ separately in these charts and divide it by~$r$ on both sides. In the charts the reversing motions have the second form in~\eqref{st:forms} with bounded translations. The gap restrictions bound both the multipliers and their reciprocals. Use all matches from the source to the target chart. Their mark $u_j-u_i$ has diffuse law, and by~\eqref{st:zoomgap} agrees up to $o(1)$ on the selected comparisons. By Lemma~\ref{st:local} we may require a number of matches tending to infinity sufficiently slowly. Use~\eqref{st:product} for all remaining participating reversing motions. The selected comparisons imply positive limiting mass on
+\begin{equation*}
+ g(Y)-Y=g(Y')-Y'
+\end{equation*}
+for two independently drawn chart sources given the motion parameter, by~\eqref{st:zoomgap} and bounded rescaled gaps. The conditional source law is absolutely continuous with respect to the source chart law by Lemma~\ref{st:dens}. The latter law is diffuse by its first coordinate. The fibres of $g-\mathrm{id}$ are affine lines of finite nonzero slope, which have measure zero by Lemma~\ref{st:diffuse}. Independence gives a contradiction.
+\end{proof}
+
+\section{An obstruction to a hierarchy of clusters}\label{st:sec-tree}
+
+Consider a bounded limiting law on a positive population. We will rule out a pair of atoms separated by a vector~$e$ with $Q(e)\ne0$. This is the tree argument of~\cite[Sections 7--10]{Wang}. The main change is the estimate for the mass of a matched pair of cylinders. Neither the number of children nor the ratios of sibling masses will have a uniform bound.
+
+\subsection{Constructing the hierarchy}
+
+Suppose two such atoms exist. Use populations shrinking uniformly to them as the two children of a root, with root scale one. Within either child, Lemma~\ref{st:zoom} makes every bounded common-scale magnification of any positive subpopulation purely atomic in the limit. We construct a finitely branching tree with nonatomic path measure~$\pi$ and at least two children at every split. Its nodes will have positive masses $\pi([u])$, where $[u]$ is the cylinder of paths passing through~$u$. Finite arrays have cells $P_u$ representing these cylinders to a depth tending to infinity. At each fixed split~$u$ there are a scale~$r_u$ and distinct complex vector marks~$v_{u,i}$ on its children satisfying
+\begin{equation}\label{st:split}
+ X_y-X_x=r_u(v_{u,j}-v_{u,i}+o(1))
+ \qquad(x\in P_{ui},\ y\in P_{uj},\ i\ne j)
+\end{equation}
+uniformly. Child diameters are $o(r_u)$. Scales strictly decrease in comparability class along a path.
+
+Indeed take any positive internal population~$E$ inside a root branch, with probabilities normalized on~$E$. Use Lemma~\ref{st:scales} to list the countably many scales covering almost all pair gaps in the maximum norm. At each scale~$r$ group sites with gap $o(r)$ into classes. Classes of mass greater than $4/5$ over the list are nested, by ordering of scales, and their intersection has mass at least $4/5$ if there are any. Choose a site~$i$ in the intersection, or in~$E$ if there are none, whose gaps to almost all sites lie on the list. This is possible by the section formula. On the shell with gap comparable to~$r$ the nonzero limiting vector $(X_j-X_i)/r$ has purely atomic law by applying Lemma~\ref{st:zoom} on bounded annuli. Its vector atoms are classes disjoint from~$i$ and have mass at most $4/5$ each.
+
+For $\eta\in(0,1/20)$ retain finitely many such atoms of total mass at least $1-\eta$. Use disjoint internal representatives on which the vector limits hold uniformly, taking the tolerances to zero sufficiently slowly. At each used scale in decreasing order separate its vector atoms as children and group all smaller shells in one child with vector zero. Suppress unary splits. The terminal cells of this refinement have mass at most $4/5$ each and negligible diameter at their last split scales. Any earlier parent scale for which the original diameter was negligible strictly dominates all new scales.
+
+Repeat on all terminal cells at stage~$j$ with losses $\eta_j$ summing to less than $1/20$. Each cell has positive eventual mass after all subsequent losses, and the decreasing maximum masses give a nonatomic law after renormalization. Take a diagonal subsequence representing each fixed node by the union of its retained descendants through an increasing number of stages, so that its mass converges to the eventual mass,~\eqref{st:split} holds, and every ratio of two fixed scales has its prescribed limit in $[0,\infty]$. This is possible by imposing finitely many conditions with errors tending to zero and taking sufficiently many stages for all mass limits in the current list. The finite trees reach depths tending to infinity. Denote the retained size again by~$n$. It is a fixed positive proportion of the core size. In particular~\eqref{st:match},~\eqref{st:two}, Proposition~\ref{st:energy} and the label bound all hold here, with constants for this population.
+
+\subsection{Motions with linear part close to the identity}
+
+\begin{proposition}\label{st:treetail}
+Let $\mathcal G_n$ be any family of direct motions with total match counts $k_g\ge2$ on this population and with $\alpha\to1$ uniformly in~\eqref{st:forms}. For constants $c,C_1>0$ independent of the truncation,
+\begin{equation*}
+ \limsup_{n\to\infty}\frac1{n^3}
+ \sum_{g\in\mathcal G_n:k_g\ge K} k_g^2
+ \le C_1\exp(-c\sqrt{\log K})\qquad(K\ge2)\,.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Give each motion weight $w_g=k_g^2/n^3$ and let $\rho_g$ be its uniform probability on matches. The total weight is at most six by~\eqref{st:motion}. By~\eqref{st:match} and $k_g\le2(k_g-1)$, the match marginal $\sum w_g\rho_g$ is bounded by a constant times the uniform probability on~$P^2$. We refer to this as match domination. It holds also upon restriction of the motion family.
+
+\paragraph{A finite sequence of transitions.}
+Fix a finite truncation ending at a cut meeting every path. At each step split all nodes of the same scale class, using the classes in decreasing order. Other active cells take a single child of conditional probability one. Follow a match until its first endpoint reaches the cut, including the transition at which this occurs. At any occupied active rectangle $P_u\times P_v$, all matches with source in $P_u$ have target in $P_v$, and the converse holds. Indeed within the cell the diameter is negligible at every previous split scale, while sites outside the opposite cell diverged at one such scale. The linear parts and their inverses are uniformly bounded. The argument pairs the occupied children one to one on the matched portion, including at the stopping transition.
+
+Express the child marks of the two cells in units of a common scale for this step, multiplying by the positive limiting ratios. Use zero for a single child. Denote the two lists by $(x_i),(y_j)$. All occupied child pairs of this rectangle for a fixed motion have the same difference $y_j-x_i$. To see this, compare the differences of any two sources and their images at the current scale. They differ by $o(1)$ in these units because $\alpha\to1$. A fixed finite truncation has only finitely many possible limiting differences. Ordering both lists by a common real linear functional separating all the finitely many lists individually thus makes the partial bijection increasing for large~$n$.
+
+Write $p_i,q_j$ for the two reference child probabilities under~$\pi$ in this order. Use the midpoint ranks
+\begin{equation*}
+ s_i=\sum_{h<i}p_h+p_i/2,\qquad t_j=\sum_{h<j}q_h+q_j/2,\qquad Z_{ij}=(s_i-t_j)^2\,.
+\end{equation*}
+Let $r_{ij}$ be the conditional child-pair probabilities under~$\rho_g$, with marginal total variation distances $d_1,d_2$ from $(p_i),(q_j)$. The two actual midpoint ranks coincide at every occupied pair, by the increasing matching. Hence $|s_i-t_j|\le d_1+d_2$ there. For probability vectors $a,b$ one has $\sum\sqrt{a_i b_i}\le 1-\|a-b\|_{\rm TV}^2/2$ by Cauchy--Schwarz on the differences and sums of the square roots. Applying this to both marginals and using Cauchy--Schwarz over matched pairs gives
+\begin{equation*}
+ \sum_{i,j}\sqrt{r_{ij}}\,(p_iq_j)^{1/4}\exp(Z_{ij}/8)
+ \le \exp\big((d_1+d_2)^2/8-(d_1^2+d_2^2)/4\big)\le1\,.
+\end{equation*}
+At this first stopping time one cell may not yet be at the cut. The two cells still specify the same match event by the partial bijections. Let $a_*,b_*$ be their reference masses and $r_*$ the mass of that event. Multiplying transitions until stopping gives
+\begin{equation}\label{st:rank1}
+ \mathbb E_{\rho_g}\left[\frac{(a_*b_*)^{1/4}}{\sqrt{r_*}}\,
+ \exp\left(\frac18\sum Z\right)\right]\le1\,.
+\end{equation}
+The product of the conditional $r_{ij}$ is $r_*$ by the partial bijections.
+
+For independent $\pi$-paths put $\delta_u=1-\max_i p_i,\ \delta_v=1-\max_j q_j$. The midpoint ranks have means $1/2$ and variances $(1-\sum_i p_i^3)/12$ and $(1-\sum_j q_j^3)/12$, by partitioning the uniform law on $[0,1]$. Thus $\mathbb E[Z\mid u,v]\ge(\delta_u+\delta_v)/12$. The chord bound for $e^{-Z}$ on $[0,1]$ and multiplication along the tree give
+\begin{equation}\label{st:rank2}
+ \mathbb E_{\pi\otimes\pi}\exp\left(c_0\sum(\delta_u+\delta_v)-\sum Z\right)
+ \le1,\qquad c_0=(1-e^{-1})/12\,.
+\end{equation}
+Any independent path event on this finite truncation has finite-array probability tending to its probability under~$\pi\otimes\pi$.
+
+\paragraph{A preliminary tail bound.}
+First we show
+\begin{equation}\label{st:pretail}
+ \lim_{K\to\infty}\limsup_{n\to\infty}\sum_{g:k_g\ge K}w_g=0\,.
+\end{equation}
+Along a $\pi$-path the sum of $\delta_u$ diverges almost surely. On the event of a finite sum only finitely many choices can differ from a designated largest child, almost surely. Indeed stop just before the sum first exceeds an integer~$J$ and condition step by step. The expected number of such deviations before that stop is at most~$J$. Take a union over~$J$. Eventual largest choices along a path with summable $\delta_u$ would give that path positive mass by the product formula, contrary to nonatomicity. Now impose the same depth cutoff on both paths and let it increase without bound. One of the two paths reaches that full depth before stopping, so $\sum(\delta_u+\delta_v)$ tends to infinity in independent probability. By~\eqref{st:rank2} the same holds for $\sum Z$.
+
+For a fixed truncation let $\mathcal R$ be the terminal rectangles of the two-path procedure, partitioning the independent path space. If their masses are $ab$ and $r=\rho_g(P_u\times P_v)$, then
+\begin{equation}\label{st:cut}
+ \limsup_{n\to\infty}\sum_{g:k_g\ge K}w_g
+ \sum_{\mathcal R}\frac{r^2}{\sqrt{ab}}\le
+ 3+\frac{6}{K\min_{\mathcal R}\sqrt{ab}}\,.
+\end{equation}
+Indeed~\eqref{st:two} bounds the off-diagonal contribution by $3\sum_{\mathcal R}ab$ in the limit. The diagonal contributes at most $6/K$ before division. Thus for large~$K$ after fixing the truncation, terminal matches with $r_*>R\sqrt{a_*b_*}$ cost at most $4/R$ in upper limiting mass. Fix a large $R$, then a large score~$H_0$, then a depth for which $\sum Z<H_0$ has arbitrarily small independent probability. Match domination handles this event. By~\eqref{st:rank1} the remaining mass outside both exceptions is at most $6\sqrt R e^{-H_0/8}$. This proves~\eqref{st:pretail}.
+
+\paragraph{Control at every active rectangle.}
+We need a bound independent of the truncation, replacing~\cite[(18)]{Wang}. Write $\bar a=\max(a,K^{-1/5})$ and similarly for~$b$. For $R>1$, among motions with $k_g\ge K$, except on samples of upper limiting mass $O(\log^2(2K)/R)$ we have at every active rectangle and the stopping rectangle
+\begin{equation}\label{st:rect}
+ \frac{\max(a,b)}{R}\le r\le 128R\sqrt{\bar a\bar b}
+ \quad\Longrightarrow\quad
+ r\le128^2 R^3\min(\bar a,\bar b)\,.
+\end{equation}
+Here the two inequalities preceding the arrow hold simultaneously. For the lower bound take the maximal violating source cylinders and similarly for the targets. The corresponding marginal masses sum to at most $1/R$ on either side, by disjointness and the equality of the two matched masses in an occupied rectangle.
+
+For the upper bound order the sites so every cylinder is consecutive. Partition the normalized ranks into dyadic bins at each level down to the last width at least $K^{-1/5}$. For any pair of levels let $B,C$ be source and target bins of respective widths $b_1,b_2$. By the proof of~\eqref{st:cut}, applied to this product partition,
+\begin{equation*}
+ \limsup_{n\to\infty}\sum_{g:k_g\ge K} w_g
+ \sum_{B,C}\frac{\rho_g(B\times C)^2}{\sqrt{b_1 b_2}}
+ \le3+6K^{-4/5}\,.
+\end{equation*}
+For each motion mark the bin pairs with mass exceeding $R\sqrt{b_1 b_2}$. The total mass sampled in marked pairs over all levels is $O(\log^2(2K)/R)$ in the upper limit. Given an active or stopping rectangle, use widths between $\bar a$ and $2\bar a$ and between $\bar b$ and $2\bar b$. For large $n$ at fixed truncation each interval meets at most four bins. The unmarked mass in the rectangle is thus at most $32R\sqrt{\bar a\bar b}$. If the claimed upper bound fails, at least half the rectangle mass is marked. For each motion the rectangles of first violation are disjoint on the sampled paths. Summing proves the upper bound. To deduce the final inequality in~\eqref{st:rect}, the first two give $\max(\bar a,\bar b)\le128^2R^4\min(\bar a,\bar b)$, trivially also when both masses are below the cutoff.
+
+\paragraph{One multiplicity range.}
+Restrict to $K\le k_g<2K$ for large fixed~$K$. Put
+\begin{equation*}
+ s=\sqrt{\log K},\qquad T=\tfrac1{10}\log K,\qquad
+ \theta=e^{-s/2},\qquad \eta=e^{-s/100},\qquad R=e^{c_2s}
+\end{equation*}
+with $0<c_2<c_0/10000$. Stop each path when its probability first reaches or falls below $e^{-T}$ and stop the pair on the first such occurrence. This is a finite cut by finite branching and nonatomicity. Discard the exceptions of~\eqref{st:rect}, which cost $O(e^{-c_2s/2})$ in upper limiting mass.
+
+First suppose all chosen child probabilities on both paths are greater than $e^{-s}$. Under independent paths the transition cost $B_i=\min(1,\log(1/p_i)/s)$ has conditional mean at most $2\delta_u$, since the largest term contributes at most $\delta_u$ and the remaining probabilities sum to $\delta_u$. Use the corresponding cost $B_j$ for the other path. The chord bound on $e^{B_i}$ gives
+\begin{equation*}
+ \mathbb E_{\pi\otimes\pi}\exp\left(\sum(B_i+B_j)-4\sum(\delta_u+\delta_v)\right)\le1\,.
+\end{equation*}
+Here the first sum has lower bound $T/s=s/10$. Thus $\sum(\delta_u+\delta_v)\ge s/80$, and then $\sum Z\ge c_0s/160$ by~\eqref{st:rank2}, outside events of exponentially small independent probability in~$s$. Match domination handles these events. Both terminal masses exceed $e^{-T-s}\ge K^{-1/5}$ for large~$K$. By~\eqref{st:rect} and~\eqref{st:rank1} the remaining mass is at most $6\sqrt{128R}\exp(-c_0s/1280)$.
+
+Otherwise, say $p_i\le e^{-s}$ at some transition. At its parent $a,b>e^{-T}$, so $a/b\le128^2R^4$. Apply~\eqref{st:rect} to the chosen child pair. It gives
+\begin{equation*}
+ q_j\le 128^2R^4\max(ap_i,K^{-1/5})/b
+ \le128^4R^8 e^{-s}+128^2R^4K^{-1/10}\le\theta
+\end{equation*}
+for large~$K$. Thus both chosen probabilities are at most~$\theta$ at one step. Write $Q_u=\sum_{p_i\le\theta}p_i$ and similarly for $Q_v$. The independent probability that this happens with both $Q_u,Q_v<\eta$ is at most $\eta(1+2T/s)$. Indeed its union bound is at most $\eta$ times the expected sum of $Q_v$ through stopping. This expectation counts choices of size at most~$\theta$, each costing at least $s/2$ in negative log probability, with at most one overshoot of~$T$. Use match domination again.
+
+\paragraph{Many small children at one parent.}
+It remains to count samples visiting $Q_u\ge\eta$ and choosing a child of probability at most~$\theta$, or the interchanged event. Count the source event. Each path visits at most $J=1+T/\eta$ such parents, since there the largest child has mass at most $\max(1-\eta,\theta)=1-\eta$ relative to its parent. Take all pairs of active parents at each step with $Q_u\ge\eta$, and let $k_{g,uv}$ count matches in that rectangle with the specified small source choice. For a fixed~$g$,
+\begin{equation}\label{st:occup}
+ \sum_{u,v:k_{g,uv}>0}\sqrt{ab}\le J\,.
+\end{equation}
+The sum of the $a$'s is at most~$J$ by uniqueness of the occupied target parent and integration over source paths. The same nesting holds on the source side of a fixed target path. A match that survives in a smaller target cell still starts in the source cell paired with its ancestor. Hence the sum of the $b$'s is at most~$J$ by integration over target paths. Apply Cauchy--Schwarz.
+
+Within a rectangle group the possible matches by the limiting difference $z=y_j-x_i$ of child marks. Each group has limiting relative size in~$P^2$
+\begin{equation*}
+ m_{uv,z}=ab\sum_{i,j:p_i\le\theta,\ y_j-x_i=z}p_iq_j\le ab\theta,\qquad
+ \sum_z m_{uv,z}\le ab\,.
+\end{equation*}
+For each~$j$ there is at most one~$i$ in a given group. All matches counted by $k_{g,uv}$ for a given motion lie in a single group. Proposition~\ref{st:energy} with bound $2K$ applied to these finitely many groups gives
+\begin{equation*}
+ \limsup_{n\to\infty} n^{-3}\sum_g k_{g,uv}(k_{g,uv}-1)
+ \ll \log(2K)(ab)^{3/2}\sqrt\theta\,.
+\end{equation*}
+Let $h_g$ count matches encountering at least one indicated event. Motions with $h_g\le K e^{-s/100}$ contribute at most $6e^{-s/100}$ to $\sum_g w_g h_g/k_g$. On the others, by~\eqref{st:occup},
+\begin{equation*}
+ h_g^2\le J\sum_{u,v}\frac{k_{g,uv}^2}{\sqrt{ab}}\,.
+\end{equation*}
+The diagonal part is at most $J^2 e^T k_g$ since each match occurs at most $J$ times and $a,b>e^{-T}$. This is less than $h_g^2/2$ for large~$K$. Also $k_gh_g\le2e^{s/100}h_g^2$. Summing the off-diagonal bounds and using $\sum_{u,v}ab\le J$ over all eligible rectangles by independent integration, the upper limiting cost is
+\begin{equation*}
+ O\big(e^{s/100}J^2\sqrt\theta\log(2K)+e^{-s/100}\big)=O(e^{-c_3s})
+\end{equation*}
+for some $c_3>0$. The target event is bounded by interchanging the paths.
+
+Combining the cases bounds the mass of each range by $O(\exp(-c_4\sqrt{\log K}))$ for some $c_4>0$. Sum over finitely many consecutive dyadic ranges and use~\eqref{st:pretail} for the remainder. Comparison of the resulting series with its integral gives the stated estimate with a smaller constant in the exponent.
+\end{proof}
+
+\begin{corollary}\label{st:treelocal}
+Fix siblings $A,F$ in the hierarchy. Among comparisons with both matches inside $P_A\times P_A$ and $P_F\times P_F$ respectively, restrict both matches further to a set $V\subset P^2$ with $\limsup |V|/n^2\le a\le1$, $a>0$. The comparison count divided by $n^3$ has upper limit $O(a^{3/2}\log^2(2/a))$.
+\end{corollary}
+\begin{proof}
+By~\eqref{st:split} the two cross increments divided by the parent scale approach the same nonzero vector. Taking a quotient in any nonzero coordinate gives $\alpha\to1$ for the direct motions, even when the vector has $Q=0$. For total match counts at most $K$ use Proposition~\ref{st:energy}, with upper limit $O(a^{3/2}\log(2K))$. For the remaining motions use Proposition~\ref{st:treetail}, taking $\log K$ a sufficiently large multiple of $\log^2(2/a)$.
+\end{proof}
+
+\subsection{Information carried by a cross distance}
+
+All entropies use natural logarithms. We write $\mathsf H$ for entropy, $\mathsf I$ for mutual information and $D_{\rm KL}$ for relative entropy. Distances as discrete variables refer to the physical labels.
+
+\begin{lemma}\label{st:infoupper}
+Fix siblings $A,F$. Sample sites $X,Y$ independently and uniformly in subsets of $P_A,P_F$ of sizes at least $\beta n$. Attach labels $U(X),V(Y)$ with integer costs $J(U),L(V)$ satisfying $J\ge L\ge0$ for all choices. Suppose each side has at most $B_0 e^j$ labels of each cost~$j$ and the costs are bounded independently of~$n$. For $D=|X-Y|$ one has
+\begin{equation*}
+ \limsup_{n\to\infty}\left(\mathsf I((U,V);D)
+ -\mathbb E[J/2+11\log(1+J)]\right)\le C_{B_0,\beta,C}\,,
+\end{equation*}
+with no dependence on the maximum cost.
+\end{lemma}
+\begin{proof}
+As in~\cite[Lemma 9.2]{Wang}, refine each label of cost~$j$ into sets of size at most $\lceil ne^{-j}\rceil$. This increases information weakly and changes the bound on the number to $(B_0+1)e^j$. At costs $j\ge l$, the two families of matches within a common refined label have upper limiting densities at most $e^{-j}$ and $e^{-l}$ in $P^2$. Split the second family arbitrarily into $\lceil e^{j-l}\rceil$ nearly equal parts. Apply Corollary~\ref{st:treelocal} to each part together with the first family, with $a=\min(1,2e^{-j})$. Summing gives at most
+\begin{equation*}
+ O(n^3 e^{-l-j/2}(1+j)^2)+o(n^3)
+\end{equation*}
+ordered pairs of cross edges agreeing in both labels and in distance at the specified costs.
+
+Write $W=(U,V)$ for the refined labels and $b_{jl}=\Pr(J=j,L=l)$. Conditional on a positive cost pair the edge is uniform on at least $b_{jl}\beta^2 n^2$ pairs. Dividing the preceding count by the square of this number bounds the collision probability of $(W,D)$. Since entropy is at least minus the logarithm of the collision probability,
+\begin{equation*}
+ \mathsf H(W,D\mid J=j,L=l)
+ \ge \log n+l+j/2-2\log(1+j)+2\log b_{jl}-O_\beta(1)
+\end{equation*}
+for all sufficiently large~$n$. The finitely many $o(n^3)$ errors can be absorbed into the leading bounds at their fixed costs. In the same conditioning the entropies of $W,D$ separately are at most $j+l+2\log(B_0+1)$ and $\log(Cn)$. The chain rule and $\mathsf I((J,L);D)\le\mathsf H(J,L)$ give
+\begin{equation*}
+ \mathsf I(W;D)\le\mathbb E[J/2+2\log(1+J)]+3\mathsf H(J,L)+O_{B_0,\beta,C}(1)\,.
+\end{equation*}
+Nonnegativity of relative entropy against the probability proportional to $(1+j)^{-3}$ on $0\le l\le j$ yields $\mathsf H(J,L)\le3\mathbb E\log(1+J)+O(1)$.
+\end{proof}
+
+\subsection{Pruning and choosing a direction}
+
+\begin{proposition}\label{st:noatomsplit}
+A bounded limiting law on any positive population cannot have two atoms whose difference~$e$ satisfies $Q(e)\ne0$.
+\end{proposition}
+\begin{proof}
+Assume such atoms, and use the hierarchy already constructed. We detail the entropy argument from~\cite[Sections 7 and 9 and Lemma 10.5]{Wang} for the present row bound and complex projections.
+
+\paragraph{Pruning by total variation.}
+For each fixed ordered sibling pair $A,F$ take independent uniform $X,Y$ in the full cells $P_A,P_F$. Put $D=|X-Y|$. At each fixed~$X$, the collision probability of the label is at most $Cn/|P_F|^2$ by~\eqref{st:rows}. Hence
+\begin{equation*}
+ \mathsf I(D;X)\le\log(Cn)-\log(|P_F|^2/(Cn))=O_F(1)\,.
+\end{equation*}
+Let $\nu_w$ be the law of this distance conditional on $X\in P_w$, for each descendant~$w$ of~$A$ including~$A$. Pass to a subsequence with limits $\Delta_{wh}$ of the total variation distances $\|\nu_{wh}-\nu_w\|_{\rm TV}$ for every edge and every such ordered pair. Applying the information chain rule to the successive child choices and $D_{\rm KL}(\rho\Vert\nu)\ge2\|\rho-\nu\|_{\rm TV}^2$ gives
+\begin{equation*}
+ \sum_{w\text{ below or equal to }A}\sum_h\pi([wh])\Delta_{wh}^2<\infty\,.
+\end{equation*}
+Indeed on any finite depth the information is the sum of the relative entropies of child laws against parent laws weighted by the child probabilities conditional on~$A$. Pass to limits and then increase the depth. The relative entropy inequality follows by merging to a binary event attaining total variation, then using the second derivative $1/(p(1-p))\ge4$.
+
+For the $j$-th ordered sibling pair choose positive thresholds $\epsilon_k\to0$ by depth so slowly that the sum still converges on multiplying each summand by $\epsilon_{|w|}^{-2}$. Starting at a sufficiently late depth remove cylinders $[wh]$ with $\Delta_{wh}>\epsilon_{|w|}$, losing at most $\epsilon 2^{-j}$ of path probability. Use a common $\epsilon>0$ smaller than either root branch mass. Normalize the restriction to the surviving paths to a probability~$\sigma$. It is nonatomic, both root branches survive, and for every fixed ordered sibling pair
+\begin{equation}\label{st:prune}
+ \sup_{\substack{w\text{ below }A,\ |w|\ge k\\\sigma([wh])>0}}\Delta_{wh}\longrightarrow0\qquad(k\to\infty)\,.
+\end{equation}
+Keep all positive children and suppress stretches with a single positive child. Such stretches are finite by nonatomicity. We retain the original node~$w$ at which a genuine split occurs and its original child vectors. The prefix just after that split is represented by the original child cylinder. Its $\sigma$-mass stays the same to the next genuine split.
+
+\paragraph{A stopping rule.}
+Write $p_{w,h}$ for the positive conditional child probabilities of~$\sigma$ at a genuine split. Let $S_i$ be minus the logarithm of the mass of the prefix after $i$ such splits, with $S_0=0$. For a positive integer~$T$ stop at the first $\tau$ with $S_\tau\ge T$. The stopping depth is bounded at fixed~$T$, by finite branching and nonatomicity, and tends uniformly to infinity as $T\to\infty$. A direction~$e$ is a nonzero vector in $\mathbb C^2$ modulo nonzero complex multiples. For it put
+\begin{equation*}
+ q^e_{w,h}=\sum_{b:L_e(v_{w,b})=L_e(v_{w,h})}p_{w,b}\,.
+\end{equation*}
+Let $P_i^e$ be the sum of the costs $-\log q^e_{w,h}$ along the first $i$ transitions. Let $d_e$ count the traversed splits through stopping at which the projection has at least two values among positive children. Write
+\begin{equation*}
+ a=S_{\tau-1},\quad g=S_\tau-S_{\tau-1},\quad
+ h_e=P_\tau^e-P_{\tau-1}^e,\quad m_e=\max(T,a+h_e)+2\log(1+\tau)\,.
+\end{equation*}
+Call a path good in direction~$e$ if
+\begin{equation}\label{st:good}
+ P_\tau^e+d_e\ge m_e/2+20\log(2+m_e)\,.
+\end{equation}
+
+For a sequence of $T\to\infty$, the probability of failing in any two fixed distinct directions tends to zero. Indeed for a large integer~$R_0$ choose an integer $T\in[R_0,2R_0]$ with
+\begin{equation*}
+ \Pr_\sigma\{\tau+S_\tau-T<R_0^{1/3}\}=O(R_0^{-1/3})\,.
+\end{equation*}
+For each path the event requires a stopping index less than $R_0^{1/3}$, with at most $1+R_0^{1/3}$ possible integers at each such index. Average over~$T$. For distinct directions $e,f$ the two complex forms determine each child jointly. Thus $\sum_h q^e_{w,h}q^f_{w,h}\le1$, by viewing it as a sum over distinct pairs of projection values under the product of their marginals. Thus $\exp(S_i-P_i^e-P_i^f)$ starts at one and is a nonnegative supermartingale. Stop it when it first exceeds $R_0$. Outside an event of probability at most $1/R_0$ this gives $P_i^e+P_i^f\ge S_i-\log R_0$ simultaneously up to~$\tau$. Applying this at $\tau-1,\tau$ gives
+\begin{equation*}
+ P_\tau^e+P_\tau^f\ge a+\max(g,h_e+h_f)-\log R_0\,.
+\end{equation*}
+Since $g\ge T-a$, one has
+\begin{equation*}
+ \max(T-a,h_e)+\max(T-a,h_f)
+ \le T-a+\max(g,h_e+h_f)\,.
+\end{equation*}
+At least one projection distinguishes some children at each split, so $d_e+d_f\ge\tau$. The sum of the two left sides of~\eqref{st:good} minus $(m_e+m_f)/2$ is therefore at least
+\begin{equation*}
+ (S_\tau-T)/2+\tau-2\log(1+\tau)-\log R_0\,.
+\end{equation*}
+Off the stated exceptions $z=S_\tau-T+\tau\ge R_0^{1/3}$, whereas $m_e,m_f\le S_\tau+2\log(1+\tau)$ and $\log(2+R_0+z)=o(z)$ uniformly. The lower bound exceeds the sum of the two logarithmic allowances in~\eqref{st:good}. This proves the simultaneous failure assertion.
+
+Pass to a subsequence on which good mass in each cylinder converges for every direction of a sibling difference. We claim that one can fix two positive sibling branches $A,F$ so that in the direction joining them each retains positive good mass in the limit. If none existed, one of the two root branches would have limiting good mass zero for the root direction~$f$. Then every other fixed sibling direction would have full limiting good mass on every positive subcylinder in that branch, forcing all positive sibling differences there to be proportional to~$f$. Since $L_f(f)=2Q(f)\ne0$ at the root, every subsequent split there would be fully distinguished by $L_f$. This gives $P_\tau^f=S_\tau-O(1)$ and $d_f\ge\tau-O(1)$ on that branch, which implies~\eqref{st:good} for large~$T$, a contradiction.
+
+\paragraph{Two selected populations.}
+Use the original sibling cells $A,F$ immediately after the chosen split and denote its index among genuine splits by~$j_0$. Let $e$ now be the actual child-vector difference pointing from~$A$ to~$F$, with parent scale~$s_0$. For all large~$T$ on the subsequence, the good masses on each side exceed a fixed $b>0$. Compare medians of the stopping scale class on these good paths on the two sides. Interchange the sides if necessary. For some common scale representative~$R$ we obtain one of the following selections.
+\begin{enumerate}
+\item In $A$ at least $b/4$ good mass stops at or above the class of~$R$, and in $F$ at least $b/4$ good mass stops strictly below it.
+\item In both branches at least $b/4$ good mass stops at the class of~$R$.
+\end{enumerate}
+If the medians differ use the larger, with that side as~$A$. For equal medians use their common class. If either side has the required mass strictly below it, use that side as~$F$. Otherwise the second case holds. In the second case further compare medians of $m_e$ on the indicated paths, taking the side with larger median as~$A$. Select those at or above this median in $A$ and at or below it in~$F$. Both selected masses are at least $b/8$. Reversing direction leaves all projection classes unchanged. We may pass to a subsequence fixing these choices of orientation and case.
+
+In $A$ label the selected paths by the original node~$w$ of their stopping split and the projected child value $L_e(v_{w,h})$ at that split. This determines $a,\tau,h_e$ and hence the integer cost $J=\lfloor m_e\rfloor$. In case 2 use the analogous label and cost $L=\lfloor m_e\rfloor$ in~$F$. There are $O(e^j)$ labels of each cost~$j$. Indeed each label receives weight
+\begin{equation*}
+ \frac{\sigma([w])q^e_{w,h}}{(1+\tau)^2}
+ =\frac{\exp(-a-h_e)}{(1+\tau)^2}\ge e^{-m_e}\,.
+\end{equation*}
+At fixed~$\tau$ the weights sum to at most $(1+\tau)^{-2}$, counting each projected value just once. In case 1 take in~$F$ the maximal original cells immediately before the indicated stopping splits, maximal under inclusion. They cover the selection, are disjoint, have $\sigma$-mass greater than $e^{-T}$ each and diameter $o(R)$. Use the cell as the label with cost $L=T$. In both cases $J\ge L$ for all choices.
+
+Realize the first-side selection by retaining $\lfloor c_*n\sigma(\text{prefix})\rfloor$ arbitrary sites from each selected original child cell at stopping, including the actual final child in the prefix. These are disjoint and the selection is possible for large~$n$ at fixed~$T$ by taking $c_*>0$ with $\pi\ge2c_*\sigma$. Treat the second side in the same way in case 2 and take its entire maximal cells in case 1. Both populations have sizes at least $\beta n$ with fixed $\beta>0$ independent of~$T$. For independent uniform $X,Y$ in them write $W$ for the label pair and $D$ for their physical distance. Let $\mathbb E_*$ be expectation under the limiting selected first-side prefix law, which is $\sigma$ conditioned on the selection there. Lemma~\ref{st:infoupper} yields
+\begin{equation}\label{st:uppercost}
+ \limsup_{n\to\infty}\mathsf I(W;D)
+ \le\mathbb E_*[m_e/2+11\log(1+m_e)]+O(1)
+\end{equation}
+with a constant independent of~$T$.
+
+\paragraph{Information from projections.}
+Choose a real linear functional $\ell:\mathbb C\to\mathbb R$ distinguishing distinct values of $L_e$ on every one of the countably many child lists. Write $\Lambda=\ell L_e$ and use the real variable
+\begin{equation*}
+ D'=\ell(Q(X_Y-X_X))/s_0\,,
+\end{equation*}
+where $X_X,X_Y$ denote the embedded vectors of the two sampled sites. It is a function of~$D$. For clarity, for a replacement of the first vector by its translate by~$v$ in the same branch, the change in $D'$ is
+\begin{equation}\label{st:linear}
+ -\Lambda(v)+o(\|v\|)
+\end{equation}
+uniformly. Indeed $(X_Y-X_X)/s_0\to e$ uniformly and the quadratic term is $O(\|v\|^2/s_0)=o(\|v\|)$ by the branch diameter. Replacing the second vector has the other sign. This calculation also works if $Q(e)=0$ at the chosen split.
+
+For a genuine split~$w$ traversed after $j_0$ by selected paths in~$A$, let $E_w$ be the event of traversal, including as a possible stopping split. It is determined by~$W$, as the first label specifies the final parent. On $E_w$ let $Z_w$ be the projected child value in the scalar projection~$\Lambda$. Say the split is visible if at least two such values occur among all positive children of~$\sigma$. Write $a_w$ for their span, $\xi_w$ for the minimum positive gap, and $t_w=a_wr_w$. All traversed scales are at least the class of~$R$.
+
+Fix a large integer $M_0$ with $\log(\beta M_0/5)-\log42-\log2\ge1$. Omit a fixed initial number of split indices so that at every subsequent node traversed, the limiting discrepancy in total variation for each positive child is below $1/(4M_0^2)$ relative to the original parent law for the pair $A,F$, by~\eqref{st:prune}. Group the remaining traversed visible nodes into nonempty sets $\mathcal W_i$ by scale class. Let $H_i$ be the smallest dyadic width at least $10M_0\max_{w\in\mathcal W_i}t_w$, and $h_i$ the largest at most $\min_{w\in\mathcal W_i}\xi_w r_w/100$. For each $w$ in the class take a dyadic width $l_w\in(t_w/20,t_w/10]$. Use $D'_h=\lfloor D'/h\rfloor$.
+
+We claim
+\begin{equation}\label{st:middle}
+ \mathsf H(D'_{l_w}\mid D'_{H_i},E_w)\ge\log(\beta M_0/5)\,.
+\end{equation}
+Use first the full original cells. The two extreme positive child laws, coupled by the same uniform second point in $P_F$, give $D'$ values differing by $t_w+o(r_w)$ in a suitable order by~\eqref{st:linear}. Passing to $D'$ only decreases total variation discrepancies. Thus the original parent law $\nu$ for $D'$ obeys, for large~$n$ and every finite union of intervals $S$,
+\begin{equation*}
+ \nu(S)\le\nu\big(S+t_w+[-\gamma t_w,\gamma t_w]\big)+M_0^{-2},
+ \qquad \gamma=1/(100M_0)\,.
+\end{equation*}
+Take at most one $l_w$-bin per $H_i$-bin, enlarged by $t_w/100$ at each end. For those in even coarse bins, their union and its translates by $k t_w$ with enlargements $k\gamma t_w$ for $0\le k<M_0$ are disjoint from one another at distinct $k$. Indeed each enlarged fine bin starts with length at most $0.12t_w$, and nonadjacent coarse bins are separated by at least $10M_0t_w$ before enlargement. Iterating and summing the inequality bounds the initial union's mass by $2/M_0$. The same holds in odd bins, giving at most $4/M_0$ altogether. The law at any positive child thus gives the enlargement mass at most $4/M_0+1/(2M_0^2)$. Arbitrary reweighting inside this child changes the coupled $D'$ by $o(r_w)$ for fixed second point, absorbed in the enlargement, since its diameter is $o(r_w)$. Restricting the second point to the selected set costs at most a factor $\beta^{-1}$. Mixing over first children on $E_w$ now shows that choosing one fine bin in each occupied coarse bin has mass at most $5/(\beta M_0)$ for the selected law. Select a most probable bin in each. The entropy bound by the negative logarithm of the largest atom and Jensen's inequality prove~\eqref{st:middle}.
+
+For fixed~$Y$, different projected child values give $D'$ differences at least $\xi_w r_w/2$ for large~$n$ and the full range has diameter at most $2t_w$ by~\eqref{st:linear}. Hence $D'_{h_i}$ determines $Z_w$ given $Y,E_w$ and at most $42$ values of $D'_{l_w}$ are possible there. Independence and nested bins give
+\begin{align*}
+ \mathsf H(D'_{h_i}\mid D'_{l_w},E_w)
+ &\ge\mathsf H(D'_{h_i}\mid Y,E_w)-\mathsf H(D'_{l_w}\mid Y,E_w)\\
+ &\ge\mathsf H(Z_w\mid E_w)-\log42\,.
+\end{align*}
+On $E_w$ a fixed value of $W$ confines $D'$ to an interval of length $o(h_i)$. In fact first sites of a common label differ by $O(r_{\rm final})$ with scalar projection $o(r_{\rm final})$ at their own stopping parent, of scale at most that of~$w$ in class. The change is $o(r_{\rm final})$ by~\eqref{st:linear}. On the second side it is $o(R)$ by the cell diameter in case 1 or the common projected final child value at scale class~$R$ in case 2. These are uniform estimates on the finite tree at fixed~$T$. Consequently $\mathsf H(D'_{h_i}\mid D'_{H_i},W,E_w)\le\log2$. Combining with~\eqref{st:middle} gives
+\begin{equation*}
+ \mathsf I(W;D'_{h_i}\mid D'_{H_i},E_w)\ge\mathsf H(Z_w\mid E_w)+1\,.
+\end{equation*}
+
+Within each class the traversal events are disjoint and their partition with the complement is determined by~$W$. The chain rule bounds $\mathsf I(W;D'_{h_i}\mid D'_{H_i})$ from below by the weighted sum of the displayed lower bounds, with weights $\Pr(E_w)$. Different classes give nonoverlapping bands in the dyadic filtration for large~$n$ at fixed~$T$. Thus their conditional informations sum to at most $\mathsf I(W;D')\le\mathsf I(W;D)$.
+
+Pass to the finite limiting selected prefix law. Its relative entropy against the stopped law under~$\sigma$ is at most $\log(8/b)$. At a traversed node let $r$ be the selected transition law, $p$ the reference transition law, and $r^e,p^e$ their projections. Then
+\begin{equation*}
+ \mathsf H(r^e)
+ =\mathbb E_r[-\log q^e_{w,h}]-D_{\rm KL}(r^e\Vert p^e)
+ \ge\mathbb E_r[-\log q^e_{w,h}]-D_{\rm KL}(r\Vert p)\,.
+\end{equation*}
+By the relative entropy chain rule the weighted sum of the last terms is at most $\log(8/b)$. Invisible nodes have projected cost zero. The omitted initial indices have bounded total cost and count since they lie in a fixed finite tree. We deduce
+\begin{equation*}
+ \liminf_{n\to\infty}\mathsf I(W;D)\ge \mathbb E_*[P_\tau^e+d_e]-O(1)\,.
+\end{equation*}
+All selected paths in $A$ satisfy~\eqref{st:good}. Comparing this lower bound with~\eqref{st:uppercost} forces $9\log(1+T)\le O(1)$, impossible as $T\to\infty$. This proves the proposition.
+\end{proof}
+
+\section{Uniform compactness and holomorphic coordinates}\label{st:sec-compact}
+
+For an embedding $\sigma$ let $U_\sigma$ be the array of the two embedded coordinates after centering each at its arithmetic mean and dividing it by its own diameter. Use the maximum norm on $\mathbb C^2$ and on arrays, and write $\|U\|_2^2=n^{-1}\sum_i\|U(i)\|^2$ for the mean square norm squared.
+
+\begin{theorem}\label{st:compact}
+For every $\epsilon>0$ all the arrays $U_\sigma$ of a given sufficiently large core can be covered by at most $C_\epsilon$ balls of radius~$\epsilon$ in the maximum norm, uniformly in the field and the realization. Every weak limit of their empirical laws as $n\to\infty$ is nonatomic with nonconstant coordinate marginals. Every complex affine line apart from the horizontal and vertical ones has measure zero, as does every conic $(Z-a)(W-b)=c$ for $c\ne0$. Lines of positive measure, if any, must all be parallel.
+\end{theorem}
+\begin{proof}
+We give the changes to~\cite[Corollary 10.6, Lemma 10.7 and Theorem 10.1]{Wang}.
+
+\paragraph{Atoms.}
+In any bounded limiting law on a positive population, an atom at~$x$ of mass $p>0$ forces the support into finitely many levels of $Q(y-x)$. In fact take a weak limit of the measures assigning each distinct label the weight $1/n$. For any support point~$y$, pins approaching~$y$ have $\gg_p n$ distinct labels to the sites approaching~$x$ by~\eqref{st:rows}, so this limiting measure has mass bounded below in terms of~$p$ at $Q(y-x)$. By Lemma~\ref{st:diffuse} the nonatomic part is concentrated on the two coordinate lines through~$x$. By Proposition~\ref{st:noatomsplit} all other atoms also lie on these lines. Another atom forces the support onto one line by applying the argument to both atoms and intersecting the two crosses. With a unique atom the last assertion of Lemma~\ref{st:diffuse} gives the same conclusion. Thus nonconstant coordinate marginals exclude atoms.
+
+\paragraph{Diameter normalization.}
+First use auxiliary scalings and translations. Lemma~\ref{st:scales} gives separate scalings for which a positive fraction of pairs have both coordinate gaps in $[1,2]$, by a countable dyadic subdivision. Regard these pairs as edges. Discarding edges at low-degree vertices shows that some site has $\gg n$ neighbours each of degree $\gg n$. Translate this site to zero. The ball $A$ of radius four in maximum norm contains both endpoints of $\gg n^2$ such edges. Every disk of radius $1/3$ in either coordinate therefore misses $\gg n$ sites of~$A$ in that coordinate.
+
+Let $s_i=\max(1,|Z_i|),\ t_i=\max(1,|W_i|)$. The products $s_it_i$ have only boundedly many scales. If either coordinate exceeds eight in magnitude, all gaps in that coordinate to~$A$ are comparable with that magnitude. In the other coordinate either the same holds or a fixed positive fraction of~$A$ has gap at least $1/3$. By~\eqref{st:rows} the pin thus sees $\gg n$ labels with magnitudes between fixed multiples of $s_it_i$. Only boundedly many pairwise disjoint such ranges can occur. Pins bounded by eight add at most the unit scale.
+
+The individual scales of $s_i,t_i$ have countable lists almost surely. Only finitely many joint classes can have positive mass. Otherwise some product scale would admit infinitely many positive joint classes. Fix one such class $(s_0,t_0)$ with infinitely many others having $s_0\prec s$, interchanging coordinates if necessary. Then $t\prec t_0$. Restrict the initial class to a positive mass with bounded upper and lower ratios to its representatives. A pin in each other class sees $\gg n$ labels to this same population, of scale $st_0$, since each gap is dominated by the larger magnitude. Taking sufficiently many such pins gives disjoint label ranges, a contradiction.
+
+Divide each coordinate by the largest of its listed positive-mass scales, using representative one for the unit scale. Both coordinates are then finite almost surely in the limit and the law is tight. Both marginals are nonconstant. At unit scale this follows from~$A$, and at a larger scale $A$ tends to zero in that coordinate while a positive population stays away from zero. In fact all sites are uniformly bounded. Otherwise take an escaping pin with, say, first coordinate tending to infinity in magnitude and second coordinate converging on the Riemann sphere. A positive fraction of bounded sites have second-coordinate gap from this pin bounded below by nonconstancy. Thus a positive fraction of its incident labels, counted with multiplicities, escape uniformly to infinity. These labels have $o(n^2)$ edges in total by tightness of the independent pair law, contrary to~\eqref{st:rows} and the sparse-label consequence following it. Both diameters are bounded below by nonconstancy. Centering and dividing by the actual diameters now preserves both nonconstant marginals. The claim about weak limits follows from the preceding paragraph and Lemma~\ref{st:diffuse}.
+
+\paragraph{Mean square compactness.}
+Suppose we have lists of unbounded length of arrays on common sites, pairwise separated by a fixed $\epsilon>0$ in mean square norm. Bounded $n$ is excluded by finite-dimensional compactness. Pass to a weak limit $\beta$ of the lists $x=(x_j)_{j\ge1}$ of positions of a common uniform site, padding the finite lists by zero. This is a compact metrizable product. For all distinct $j,k$,
+\begin{equation*}
+ \int x_j\,d\beta=0,\qquad
+ \int\|x_j-x_k\|^2\,d\beta\ge\epsilon^2\,.
+\end{equation*}
+Use $R(x,y)=(Q(x_j-y_j))_j$ for the list of values of the distance label. Take a weak limiting measure $\lambda$ assigning weight $1/n$ to each distinct label at finite stages. For independent $x,y$ with law~$\beta$ the law of $(x,R(x,y))$ has an $L^2(\beta\otimes\lambda)$ density. Indeed before passage to the limit, omitting the diagonal, the density is $a_{pr}$ on the pair of pin and distance class. Its squared integral is $n^{-2}\sum_{p,r}a_{pr}^2\le C$ by~\eqref{st:rows}. Cauchy--Schwarz against continuous tests and passage to the limit give the assertion. Also take a weak limit $\mathcal T$ of the measures of selected triples $(a,b,d)$ of lists, with mass $n^{-2}$ per triple of $\mathcal I$. Each pair marginal is dominated by $2\beta\otimes\beta$, the apex marginal dominates $(1-\kappa_0)\beta/2$, and
+\begin{equation*}
+ Q(a_j-b_j)=Q(a_j-d_j)\qquad\text{for every }j\,.
+\end{equation*}
+
+Pass along a subsequence of indices $j\to\infty$ to a weak limit of $(x,x_j)$ under~$\beta$, disintegrated as $\beta(dx)\alpha_x(du)$. Then
+\begin{equation*}
+ \int \phi(x) f(x_j)\,d\beta\longrightarrow
+ \int \phi(x)\alpha_x(f)\,d\beta
+\end{equation*}
+for every continuous~$f$ and every $\phi\in L^1(\beta)$, by continuous approximation. For independent lists the corresponding limit for the two positions is $\alpha_x\otimes\alpha_y$ against every $L^1(\beta\otimes\beta)$ test, by product approximation. Put $m(x)=\int u\,d\alpha_x(u)$. The aggregate law $\mu_*=\int\alpha_x\,d\beta(x)$ has all the weak-limit properties already proved by a diagonal choice from the finite arrays.
+
+We claim that for almost every independent pair $x,y$,
+\begin{equation}\label{st:const}
+ Q(u)-L_{m(y)}(u)\quad\text{is constant on }\operatorname{supp}\alpha_x\,.
+\end{equation}
+For a fixed bounded measurable test of $x,y$ the integral of
+\begin{equation*}
+ \big(f(x_j)-\alpha_x(f)\big)\,Q(x_j-y_j)
+\end{equation*}
+against this test tends to zero. To see this, push the tested measure forward to $(x,R)$, where it has an integrable density by the preceding $L^2$ bound. Approximate the density in $L^1$ by finite sums of products. The second factor $R_j$ is uniformly bounded, and the first-list integral tends to zero for every product term. On the other hand, two-list convergence evaluates the limit by integrating $Q(u-v)$ against $\alpha_x(du)\alpha_y(dv)$ with the centered function of~$u$. Integration in $v$ leaves $Q(u)-L_{m(y)}(u)$ up to a constant. Using a countable dense family of continuous tests~$f$ proves~\eqref{st:const}.
+
+Let $V$ be the complex affine span of the support of the distribution of $m(y)$. It contains zero since the aggregate mean vanishes. For a fixed~$x$, the set of centres for which~\eqref{st:const} holds is closed affine when nonempty, by subtracting the expressions at pairs of support points. Thus almost surely $Q(u)$ and all $L_e(u)$ for $e\in V$ are constant on $\operatorname{supp}\alpha_x$. If $V=\mathbb C^2$, then $\alpha_x$ is the point mass at $m(x)$ and $\int\|x_j-m(x)\|^2\,d\beta\to0$, by the convergence above and bounded simple approximation of $m$. This contradicts separation. If $V$ is a coordinate line, say $W=0$, then the second coordinate is constant on every such support and equals the second coordinate of $m(x)$, which is zero. This contradicts nonconstancy of that marginal of~$\mu_*$.
+
+In the two remaining cases take a further weak limit under $\mathcal T$ of $(a,b,d,a_j,b_j,d_j)$, writing $A,B,D_1$ for the three new positions. Conditional on the original triple, they have respective laws $\alpha_a,\alpha_b,\alpha_d$ and are pairwise independent. Indeed any bounded test of the original triple with its measure projects onto each pair with a bounded density relative to $\beta\otimes\beta$. Apply two-list convergence to that density and use a countable determining family. We have $Q(A-B)=Q(A-D_1)$ almost surely.
+
+If $V$ is spanned by a vector $e$ with $Q(e)\ne0$, choose $f$ spanning the kernel of $L_e$ and scale both to $Q(e)=Q(f)=1$. In the resulting basis $Q(se+tf)=s^2+t^2$. The law $\alpha_x$ is supported on $s(x)e\pm t(x)f$, with equal probabilities when the points differ since the mean is in~$V$. The distribution of $t(x)^2$ is nonatomic, because each level of the corresponding function on the plane lies on at most two translates of~$V$. Given the original triple the centered second moment of $Q(A-B)$, using the ordinary complex square, is $4t(a)^2t(b)^2$ by pairwise independence. Equality with the moment for $Q(A-D_1)$ forces $t(b)^2=t(d)^2$, since $t(a)^2\ne0$ almost surely by marginal domination. This contradicts leaf-pair domination.
+
+Finally, if $V=\{0\}$, write $q(x)$ for the constant value of $Q$ on the conditional support. Conditional means give $q(b)=q(d)$ by pairwise independence and zero means. The only possible atom of $q$ is zero by the conic restriction on~$\mu_*$. Hence by leaf-pair domination $Q(B)=Q(D_1)=0$ almost surely. Of the two axes at most one can carry positive mass. Both leaves must therefore lie on that axis, say $W=0$. Their first coordinates differ almost surely by domination of the leaf law by $2\mu_*\otimes\mu_*$ and nonatomicity. Equality of the two products forces $A$ onto this line as well. The lower domination for the apex would force $\mu_*$ to be supported there too, which is impossible. This establishes the uniform covering assertion for the mean square norm.
+
+\paragraph{Maximum norm.}
+If two arrays on the same sites have mean square difference tending to zero, discard $o(n)$ sites to get uniform $o(1)$ difference on the rest. All distance labels occurring within the retained set have embedded values agreeing to $o(1)$ uniformly. Every pin sees only $o(n)$ edges on missing labels by~\eqref{st:rows}. If an exceptional pin had distinct limiting positions $p,p'$, the common limiting law of sites would therefore be supported on $Q(X-p)=Q(X-p')$. This is an affine complex line, excluded by the weak-limit properties above. Thus mean square convergence of the difference implies convergence in the maximum norm along every sequence with $n\to\infty$. Applying this uniform implication to maximal separated families gives the required covering.
+\end{proof}
+
+\subsection{Charts and the first height estimates}
+
+For any normalized array~$X$ let $\mathcal F$ be the homogeneous quadratic map on arrays whose coordinates are
+\begin{equation*}
+ Q(X_i-X_j)-Q(X_k-X_l)
+\end{equation*}
+for all equal-length comparisons of the original sites, and write $\mathcal A_X$ for its derivative at~$X$. Then $\mathcal F(X)=0$.
+
+\begin{lemma}\label{st:deriv}
+For all sufficiently large cores there exist fixed $M,C$ such that at each $X=U_\sigma$ one can select at most~$M$ scalar entries, with coordinate projection $\mathcal P_X$, for which
+\begin{equation*}
+ \|V\|_\infty\le C\max\{\|\mathcal A_XV\|_\infty,\|\mathcal P_XV\|_\infty\}
+\end{equation*}
+for every complex array~$V$.
+\end{lemma}
+\begin{proof}
+Following~\cite[Lemma 11.1]{Wang}, we first prove that for some fixed $\delta>0$ and all large $n$ the unit ball with $\|\mathcal A_XV\|_\infty\le\delta$ has bounded packing number at separation $1/2$. Otherwise take unbounded lists $(V_j)$ with this separation, $\delta\to0$ and $n\to\infty$. For each distance label choose one representative edge $ik$ and use the list of values
+\begin{equation*}
+ L_{X_i-X_k}(V_j(i)-V_j(k))\,.
+\end{equation*}
+Changing representatives alters each value by at most~$\delta$. Two of the arrays with mean square difference tending to zero must also have maximum difference tending to zero. Indeed all but $o(n)$ sites have differences uniformly $o(1)$, so all labels with an edge among these sites have corresponding representative values differing by $o(1)$. If an exceptional pin had limiting difference $e\ne0$ and position~$p$, the sparse-label consequence of~\eqref{st:rows} would force the entire limiting site law of $X$ onto $L_{p-u}(e)=0$ in the variable~$u$. This is impossible by Theorem~\ref{st:compact}. Thus we can assume uniform positive mean square separation.
+
+Pass to the limiting law $\beta$ of the lists $x=(u,v_1,v_2,\ldots)$ with $u=X_i,\ v_j=V_j(i)$, and let $\lambda$ be a weak limit of the representative lists with weight $1/n$ per distance label. For independent $x,y$ with initial positions $u,u'$ and entries $v_j,v'_j$, write $R_j=L_{u-u'}(v_j-v'_j)$. The law of $(x,R)$ has an $L^2(\beta\otimes\lambda)$ density by the same argument as in Theorem~\ref{st:compact}, since the representative errors tend to zero. Take conditional limits $\alpha_x$ of $v_j$ along a subsequence of indices as in that theorem, with means $m(x)$. For every continuous~$f$ the integral of $(f(v_j)-\alpha_x(f))R_j$ against any bounded test of $x,y$ tends to zero by projecting to $(x,R)$ and approximating the integrable density by products. Two-list convergence now gives
+\begin{equation*}
+ L_{u-u'}(v-m(x))=0\quad \text{for almost every }x,y,\ v\sim\alpha_x\,.
+\end{equation*}
+If $v-m(x)\ne0$ for such a typical $x,v$, the law of $u'$ lies on an affine complex line, again impossible. Thus $\alpha_x$ is almost surely the point mass at its mean. As before this contradicts mean square separation.
+
+Select a unit vector with derivative norm at most $\delta$, if there is one, and record an entry attaining its maximum. Repeat in the kernel of all previously recorded entry functionals. The vectors have pairwise distances at least one, so the process stops after at most a bounded number~$M$ of steps. On the final kernel the derivative norm bounds $\delta$ times the array norm from below. For general $V$ zero the selected entries and use $\|\mathcal A_X\|\le8$ by the diameter normalization. This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{st:charts}
+There are fixed $M,N_{\rm c}$ such that all the arrays $U_\sigma$ can be covered by $N_{\rm c}$ holomorphic charts. Each chart maps the closed unit polydisc of $\mathbb C^M$ into $(\mathbb C^2)^n$ and extends holomorphically to the open polydisc of radius three, where its maximum norm is at most two.
+\end{theorem}
+\begin{proof}
+For one array $X$, Lemma~\ref{st:deriv} gives an inverse on the range of $V\mapsto(\mathcal A_XV,\mathcal P_XV)$ with norm at most $C\ge1$. By complex Hahn--Banach applied separately to each scalar output coordinate this inverse extends linearly with the same norm, say to $(B_1,E_1)$. Thus $V=B_1\mathcal A_XV+E_1\mathcal P_XV$. For a solution $X+V$ of the equations we have
+\begin{equation*}
+ V=E_1t-B_1\mathcal F(V),\qquad t=\mathcal P_XV\,.
+\end{equation*}
+On the radius-$r$ ball, $\mathcal F$ has norm at most $8r^2$ and Lipschitz constant at most $16r$ by expansion. With $r=1/(64C)$ and $a=r/(8C)$ this is a contraction of that closed ball into itself for $\|t\|_\infty<3a$. Iteration from zero gives a unique fixed point $V(t)$ there, holomorphic by uniform convergence. Every solution within~$a$ of~$X$ is represented. By Theorem~\ref{st:compact} take boundedly many centres among the arrays covering them to accuracy~$a$, first using balls of radius $a/2$. The maps $u\mapsto X+V(au)$ with unused variables appended give the claim. The images may also contain nonsolutions.
+\end{proof}
+
+\begin{corollary}\label{st:height}
+For each real $R\ge1$ the sites can be partitioned into at most $\exp(C_1 R^{M+1})$ cells, with two sites in a common cell at distance at most $e^{-R}$ simultaneously in every array~$U_\sigma$. In particular $H\gg(\log n)^{1/(M+1)}$.
+\end{corollary}
+\begin{proof}
+The Taylor coefficients of each scalar coordinate of each chart are bounded by $2\cdot2^{-|\nu|}$ at multi-index~$\nu$ by Cauchy's inequalities at radius two. Truncation at total degree $C_M R$ gives uniform error at most $e^{-R}/4$ on the unit polydisc, for large enough $C_M$. Round the $O_M(R^M)$ coefficients to a complex grid of mesh $c_M e^{-R}R^{-M}$ for another error at most $e^{-R}/4$. Group sites by their rounded coefficients for both coordinates of all charts. Each coefficient uses at most $\exp(O_M(R))$ values, proving the cell bound. For distinct sites $i,j$ the product formula gives
+\begin{equation*}
+ \sum_v w_v\log\frac{Z_v}{|z_i-z_j|_v}=H\,.
+\end{equation*}
+All terms are nonnegative. Two distinct sites in one cell force $H\ge R$ by the archimedean terms alone. Choose $C_1R^{M+1}=(\log n)/2$.
+\end{proof}
+
+\begin{lemma}\label{st:angular}
+For every $\epsilon>0$ there exists $D_0<\infty$ such that uniformly in the embedding $\sigma$, apart from at most $\epsilon n^2$ of the selected triples in~$\mathcal I$,
+\begin{equation*}
+ D_0^{-1}\le|\sigma\lambda_I|,\ |1-\sigma\lambda_I|\le D_0
+\end{equation*}
+for all sufficiently large~$n$.
+\end{lemma}
+\begin{proof}
+Suppose that on a positive population of triples $I=(a,i,j)$ the first modulus tends uniformly to infinity. In the normalized array, $Z_j-Z_a$ and $W_i-W_a$ then tend uniformly to zero by the two expressions for $\lambda_I$. A weak limit of the measures of these triples with weights $n^{-2}$ has pair marginals dominated by twice the product of the limiting site law. In either coordinate, two independent samples from the site law coincide with positive probability. Each marginal must therefore have an atom. This contradicts Theorem~\ref{st:compact}. The same proof for the reciprocal interchanges the roles of the two leaves in the equations and uses the same pair domination. The triangle inequality now handles the upper bound on the second modulus. If $|1-\sigma\lambda_I|$ tended uniformly to zero on a positive population, both coordinates of the two leaves would agree in the limit, contrary to nonatomicity and pair domination.
+\end{proof}
+
+\begin{theorem}\label{st:low}
+Put $G(n)=F(n)^{1/(M+1)}$. For any fixed integers $a,d$ not both zero there exists $c_{a,d}>0$ such that uniformly over nonzero algebraic scalars~$s$,
+\begin{equation*}
+ \#\{ I\in\mathcal I:h(s\lambda_I^a(1-\lambda_I)^d)\le c_{a,d}G(n)\}=o(n^2)\,.
+\end{equation*}
+\end{theorem}
+\begin{proof}
+We use the argument of~\cite[Theorem 11.5]{Wang}. Suppose that at least $bn^2$ triples satisfy the height inequality along a sequence, where $b>0$. Enlarge the field to contain $s$. By Lemma~\ref{st:angular}, Theorem~\ref{st:compact} and pair domination, we can choose constants $D_0<\infty,\ u>0$ depending on~$b$ so that for at least half of those triples $I=(p,i,j)$ at least nine tenths of the embeddings satisfy both the angular bounds and
+\begin{equation*}
+ \max(|Z_i-Z_p|,|W_i-W_p|)\ge u\,.
+\end{equation*}
+Indeed the fraction of pairs with very small joint gap tends uniformly to zero as the gap threshold tends to zero and $n\to\infty$, by nonatomicity in every subsequential limit. Take the mean exceptional fraction below $1/20$ and apply Markov's inequality.
+
+Set $R=c_0 G(n)$. Fix $c_0>0$ sufficiently small that the cells in Corollary~\ref{st:height} give at most $L(n)^{1/2}$ ordered triples of cells, allowing repetitions. Take a largest ordered triple of cells among the retained triples. For any specific $\lambda\ne0,1$, there are at most $2n^2/L(n)$ selected triples of that ratio. Indeed a physical ratio has modulus one, and the rotations with that multiplier about the distinct possible apices are distinct motions. By Lemma~\ref{st:rich} fewer than $n/L(n)$ have at least $n/L(n)$ matches, giving the bound upon summing over the apices. The rational function $t\mapsto st^a(1-t)^d$ is nonconstant with fibres of bounded size. Hence the chosen triple of cells contains two triangles giving distinct values $Y,Y'$.
+
+Whenever an embedding is good for each triangle, the same cell approximations bound the difference of their rotations by $O_{u,D_0}(e^{-R})$. Indeed use the second ratio if $|W_i-W_p|\ge u$ and otherwise the first, whose denominator then has magnitude at least $u/D_0$. The scalar cancels, giving $|1-\sigma(Y/Y')|\ll_{u,D_0,a,d} e^{-R}$. At least four fifths of the embeddings are good for both. The product formula applied to $1-Y/Y'\ne0$ and the height inequalities imply
+\begin{equation*}
+ \tfrac45 R-O_{u,D_0,a,d}(1)
+ \le h(1-Y/Y')\le h(Y)+h(Y')+\log 2\,.
+\end{equation*}
+Taking $c_{a,d}=c_0/4$ is impossible. This proves the theorem, in particular for the rotation itself and the ratio $-(1-\lambda_I)^2/\lambda_I$ of squared base and leg lengths.
+\end{proof}
+
+\subsection{Recovery from a bounded set of sites}
+
+We give the low-height specialization argument of~\cite[Lemmas 3.1--3.2]{Wang} with our row bound. The number of sign conditions may grow with the configuration.
+
+\begin{lemma}\label{st:sample}
+In a fixed number of real variables let a finite list of real algebraic polynomials of bounded degrees have individual coefficient heights at most~$T$. If a simultaneous sign pattern is attained at a real point, it is attained at an algebraic point of individual coordinate heights $O(1+T)$. The constant is independent of the list length.
+\end{lemma}
+\begin{proof}
+We eliminate one variable at a time, arguing by induction on the dimension. Regard the input as univariate polynomials in the last variable. Mark those that vanish identically. For each remaining polynomial keep its degree, the sign of its leading coefficient and the multiplicities of the real roots in increasing order. For each pair keep the merged order of their real roots, including coincidences. For one or two formal polynomials of the bounded degree these data are given by a bounded list of polynomial sign tests on the coefficients with bounded integer coefficients and degrees. Indeed each of the finitely many possible records can be expressed in the first-order theory of real closed fields using ordered roots, their multiplicities and the absence of additional real roots. Apply quantifier elimination to these finitely many fixed formulas. Substituting the coefficient polynomials leaves one fewer variable. The tests still have bounded degree and their individual coefficient heights are $O(1+T)$, since the arithmetic for each coefficient has bounded size. By induction realize the signs of all tests. The records preserve the ordered union of the roots and all signs at them and between them. Each new real root has height $O(1+T)$ by the local bound on roots of a polynomial after division by its leading coefficient and summation over places. Recover the last coordinate from the required signs. Use the specified root for a singleton and the midpoint for a bounded interval. On an exterior ray take the point one unit beyond its endpoint. If the whole line is available, choose zero. This also starts the induction in dimension one.
+\end{proof}
+
+\begin{lemma}\label{st:anchors}
+For the chosen realizations of Section~\ref{sec:setup} it is impossible along any subsequence to find a fixed positive proportion $S$ of the sites and boundedly many sites $s_1,\ldots,s_b$ with
+\begin{equation*}
+ z_i=\sum_{j=1}^b a_{ij}z_{s_j}\quad(i\in S),\qquad
+ \max_{i,j}h(a_{ij})=o(H)
+\end{equation*}
+for algebraic coefficients~$a_{ij}$.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{st:height}, $H\to\infty$. Treat the Cartesian coordinates of the $s_j$ as variables. The Cartesian coordinates on~$S$ then have linear expressions with real algebraic coefficient heights $o(H)$, by using conjugates. For every site~$p$ the set of squared positive distances from~$p$ to~$S$ has size at least $c_S n$ for fixed $c_S>0$ by~\eqref{st:rows}. Choose a maximal family of sites $p_1,\ldots,p_r$ whose sets intersect pairwise in at most two values. Its size is bounded, since any fixed~$m$ of them give a union of size at least $mc_Sn-2\binom m2$, and at most $Cn$. Include the Cartesian coordinates of these $r$ sites among the variables.
+
+Every other site outside~$S$ shares three distinct squared distances with some~$p_j$. Fix the respective endpoints $a_l,b_l\in S$ for the unknown site~$p$ and the chosen site~$p_j$, for $1\le l\le3$. In the equations
+\begin{equation*}
+ |p|^2-2p\cdot a_l=|p_j-b_l|^2-|a_l|^2
+\end{equation*}
+the coefficient matrix for $|p|^2,x_p,y_p$ is invertible at the given realization since the three~$a_l$ are distinct and noncollinear. Solving this system for each site requires only a bounded number of variables in total. The resulting rational functions have bounded degrees and real algebraic coefficients of height $o(H)$. For each site choose a formula that recovers its coordinates at the initial realization. Substitute these expressions into the sign conditions of Section~\ref{sec:setup}, including the two fixed normalizations, and clear denominators by positive even powers, requiring the denominators nonzero. Each resulting coefficient uses boundedly many operations since any one sign condition involves boundedly many sites. Lemma~\ref{st:sample} supplies a realization of the same pattern in which all individual coordinate heights are uniformly $o(H)$.
+
+Write $Z'_v$ for its first diameter at~$v$. At every finite place at least $\eta n$ sites have $|z'_i|_v=Z'_v$ for a fixed $\eta>0$ by Theorem~\ref{st:finite} applied to the class containing the origin. For an infinite place we obtain at least $\eta n$ sites satisfying $|z'_i|_v\ge\eta Z'_v$ after decreasing~$\eta$, since failure along a sequence $\eta\to0$ would give a subsequential limit with constant first marginal in Theorem~\ref{st:compact}. Neither assertion requires minimality. Since $Z'_v\ge1$, summing over places gives
+\begin{equation*}
+ \sum_v w_v\log Z'_v
+ \le\frac1{\eta n}\sum_i h(z'_i)+\log(1/\eta)=o(H)\,.
+\end{equation*}
+The initial realization was within one unit of the infimum, so this is impossible.
+\end{proof}

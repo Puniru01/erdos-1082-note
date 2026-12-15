@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{19,72,101}
+\usepackage[colorlinks=true,linkcolor=links,urlcolor=links,citecolor=links]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Diameter covers and exact circular structure\\[3pt]
+\large A finite reduction for Erd\H{o}s problem 1082(i)}
+\author{Puniru}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Puniru},pdftitle={Diameter covers and exact circular structure - A finite reduction for Erdos problem 1082(i)},pdfsubject={Erdos 1082(i) - Research note - Version 1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P$ be a finite planar set with at most $k$ distinct positive distances.
+We give explicit criteria forcing $P$ into a regular polygon and its centre.
+We apply them to large vertex covers of the diameter graph.
+Using a common rotation and three consecutive lengths, we obtain a linear gap.
+A second, finite argument using integer chord ranks saves at least three vertices
+over the elementary cover bound $k$ for $k\ge8$ in any counterexample to the half-distance conjecture.
+The reduction does not require a classification of general small distance sets.
+\end{abstract}
+
+\section{Circular sets and an extra point}
+Write $D(P)$ for the number of distinct positive distances.
+Throughout, $k$ is a positive integer and $D(P)\le k$. A \emph{circular conclusion} means containment
+in the vertices of a regular polygon of order at most $2k+1$, together with its centre,
+and the inequality $|P|\le 2k+1$.
+
+\begin{lemma}\label{lem:group}
+Suppose $t>(4k+2)/3$ points of $P$ lie on a circle.
+They belong to a regular $h$-gon, $t\le h\le 2k+1$, and realize
+all $H=\lfloor h/2\rfloor$ of its positive chord lengths.
+If all remaining points are on the circle or at its centre, the circular conclusion follows.
+\end{lemma}
+\begin{proof}
+Let $B$ be the $t$ angles modulo $2\pi$. A chord determines a difference up to sign,
+so $|B-B|\le 2k+1<3t/2$. For $u=a-b$ with $a,b\in B$,
+the sets $B-a$ and $B-b$ in $B-B$ intersect in more than $t/2$ points.
+Equivalently $|B\cap(B+u)|>t/2$. Thus for $u,v\in B-B$ the three sets
+$B,B+u,B+v$ have a common point and $u-v\in B-B$.
+The finite subgroup $B-B$ gives the assertion with $h=|B-B|$.
+If necessary take all points on the circle and apply this argument again.
+A set larger than $2k+1$ could only consist of all $2k+1$ vertices and the centre.
+An odd regular polygon has no chord subtending $\pi/3$, so its radius would give
+a further distance.
+\end{proof}
+
+\begin{lemma}\label{lem:reuse}
+In the situation of Lemma~\ref{lem:group} suppose there is another point $p$
+off the circle and different from its centre.
+The number $L$ of different chord lengths used by segments from $p$ to the $t$ points
+satisfies
+\[
+ \lceil t/2\rceil-k+H\le L,\qquad 3L\le 2H+2.
+\]
+It also satisfies $L\le b$ for \emph{each} integer $b\ge2$ coprime to $h$.
+\end{lemma}
+\begin{proof}
+Put the circle at radius one, write $r$ for the radius of $p$ and $\Delta=2\pi/h$.
+Since $t>k$, two points on the polygon are equidistant from $p$.
+The ray through $p$ is on a reflection axis, so the unsigned angles to our targets lie in
+\[
+ [0,\pi]\cap\Delta(\mathbb Z+\eta),\qquad \eta\in\{0,1/2\}.
+\]
+Each occupied angle $\theta$ accounts for at most two points and gives a distinct
+squared distance $1+r^2-2r\cos\theta$. At most $k-H$ of these are new.
+A reused angle has
+\[
+ F(\theta)=\arccos((1-r^2)/2+r\cos\theta)\ \in\ \Delta\{1,\ldots,H\}.
+\]
+On its domain $F$ increases strictly.
+
+If $0<r<1$ the argument of the arccosine is strictly between $-1$ and $1$, and
+\[
+ \sin^2 F(\theta)-r^2\sin^2\theta
+ =(1-r^2)((3+r^2)/4-r\cos\theta)>0.
+\]
+Hence $F'<1$. Consecutive grid positions cannot both be reused, so
+$L\le\lceil(H+1)/2\rceil\le(2H+2)/3$ for $H\ge2$.
+The case $H=1$ is immediate.
+If $r>1$ then $F(\theta)>\theta$ since
+$\cos F(\theta)-\cos\theta=(r-1)(\cos\theta-(r+1)/2)<0$.
+At the $i$th reused angle in increasing order we have
+$F(\theta)\le(H-L+i)\Delta$ and $\theta\ge(i-1+\eta)\Delta$.
+The positive offsets $F(\theta)-\theta$ thus have at most $H-L+1$ possible values.
+For any such offset $\delta$ the equation
+\[
+ (\cos\delta-r)\cos\theta-\sin\delta\sin\theta=(1-r^2)/2
+\]
+cuts a circle by a line and has at most two solutions. This gives the second inequality.
+
+For the last assertion assume $L\ge2$ and write
+\[
+ X=2\cos\theta,\qquad Y=2\cos F(\theta),\qquad Y=1-r^2+rX .
+\]
+Write $\zeta_h=e^{2\pi i/h}$. Unless $h$ is even and $\eta=1/2$,
+all the $X,Y$ are in $\mathbb Q(\zeta_h)$.
+Indeed, for odd $h$ one has $\zeta_{2h}=-\zeta_h^{(h+1)/2}$.
+For even $h$ with $\eta=1/2$ use $\mathbb Q(\zeta_{2h})$ instead.
+Subtract two equations to see that $r$ belongs to the same field.
+The automorphism $\zeta_h\mapsto\zeta_h^b$ (or $\zeta_{2h}\mapsto\zeta_{2h}^b$
+in the even case) sends $Y$ to $T_b(Y)$ and $X$ to $\epsilon T_b(X)$,
+with a fixed sign $\epsilon$ for the whole list. Here $T_b(z+z^{-1})=z^b+z^{-b}$.
+For odd $h$ the sign for $X$ can be $-1$ when the grid is shifted and $b$ is even.
+By the recurrence $T_{j+1}=X T_j-T_{j-1}$ with $T_0=2,T_1=X$,
+the polynomial $T_b$ is monic of degree $b$ with no term of degree $b-1$.
+Writing $r'$ for the image of $r$, all $X$ are roots of
+\[
+ T_b(1-r^2+rX)-(1-(r')^2)-\epsilon r'T_b(X).
+\]
+The coefficient of $X^{b-1}$ is $br^{b-1}(1-r^2)\ne0$, proving the bound.
+\end{proof}
+
+\begin{theorem}\label{thm:rich}
+Suppose $k\ge 2$ and $P$ has $t$ concyclic points. The circular conclusion holds if
+\[
+ 3\lceil t/2\rceil+\lfloor t/2\rfloor>3k+2.
+\]
+In particular it holds for $t>(3k+3)/2$. It also holds whenever
+$t\ge12$ and $t>(4k+2)/3$. For $k\ge8$ it thus holds when
+$t\ge 2k-4$ or when $P$ contains a full regular $(2k-5)$-gon.
+\end{theorem}
+\begin{proof}
+The first inequality gives $2t+1>3k+2$ and hence $t>(4k+2)/3$.
+Apply Lemmas~\ref{lem:group} and~\ref{lem:reuse}, using $H\ge\lfloor t/2\rfloor$.
+For the full regular odd polygon take $h=t=2k-5$ directly.
+The reflection and reuse arguments apply since $t>k$, giving
+$k-5\le L\le2$, impossible. Use Lemma~\ref{lem:group} on all circular points
+if their number now exceeds $(4k+2)/3$. Otherwise their number plus one is at most
+$2k+1$. For polygon containment when additional points on the circle are possible,
+the following observation suffices. Each new point of the unit circle sees the odd
+polygon by a reflection axis by the same pigeonhole argument. A nonvertex lies
+on the shifted grid, so it has at least $\lceil t/2\rceil$ distances disjoint from the
+old chords, exceeding the available $k-H$.
+
+Now let $t\ge12$ and $t>(4k+2)/3$. In particular $t-k\ge4$.
+Then $L\ge t-k\ge4$. For odd $h$ use $b=2$, and for even $h$ prime to $3$ use $b=3$.
+If $h=6u\ge18$, choose $b=u\pm1$ for even $u$ and $b=u\pm2$ for odd $u$,
+choosing the sign to avoid a multiple of three and taking $b=5$ if $u=3$.
+Thus $b\ge2$, $\gcd(b,h)=1$, and
+\[
+ b\le h/6+2\le h/4+1/2\le h/2-t/4+1/2<\lceil t/2\rceil+H-k\le L.
+\]
+Only $h=12$ remains.
+
+For completeness, a small modular check gives $L\le3$ when $h=12$.
+Send $\zeta_{24}$ to $g=186$ of order $24$ in $\mathbb F_{193}$ and put
+$x_i=g^i+g^{-i}$, $0\le i\le12$. These thirteen elements are distinct.
+If $L\ge2$, express $r$ as a quotient of differences of $Y$ and $X$.
+The denominator stays nonzero, so the displayed equations for $Y$ reduce modulo 193.
+The image $u$ of $r$ cannot be $0$, since distinct $Y$ remain distinct.
+For $u=\pm1$ all matched equations give $Y=\pm X$ even before reduction,
+since $-x_i=x_{12-i}$. Two matches would give $r=\pm1$.
+The following finite maximum is three, as checked by the two nested loops in
+\texttt{field\_checks.py}, function \texttt{chords(12,193)}:
+\[
+ \max_{\substack{2\le u\le191\\ e=0,1}}
+ \#\{i\in\{e,e+2,\ldots\},\ i\le12:
+ 1-u^2+u x_i\in\{x_2,x_4,x_6,x_8,x_{10},x_{12}\}\}.
+\]
+This excludes $L\ge4$ and completes the proof since
+$2k-4>(4k+2)/3$ for $k\ge8$.
+\end{proof}
+
+\section{The diameter graph and strictly increasing fans}
+Assume from now on that $P$ has no three collinear points.
+Write $\tau$ for the vertex cover number of the graph whose edges are the
+pairs at maximum distance. Each endpoint is exposed, since the disc about
+the other endpoint supports the set there. Disjoint edges cross.
+Indeed otherwise they would be opposite sides of a convex quadrilateral
+whose diagonal lengths have strictly greater sum by the triangle inequality.
+
+\begin{lemma}\label{lem:cover}
+If $\tau\ge l\ge2$, one can select either $2l$ vertices with $l$ disjoint
+diameters or all vertices of an odd cycle of $2l-1$ diameters.
+In cyclic order on the selected vertices, the diameters so selected are
+all the step-$m$ chords, where $m$ is half the number selected rounded down.
+\end{lemma}
+\begin{proof}
+For a matching on $2l$ vertices, each selected edge separates the remaining
+vertices into equal halves, proving the order statement.
+In a simple cycle of length at least four, remove the two ends of an edge.
+The remaining path alternates sides of that edge by crossing.
+Its two ends are on the same side, since their respective edges to
+the removed vertices must cross. Thus the cycle has odd length $2r+1$,
+and each of its edges has $r-1$ and $r$ other vertices on the two open arcs.
+This also holds for a triangle, proving the order statement.
+
+If the graph is a forest, its matching and cover numbers agree.
+Indeed matching a leaf to its neighbour and taking the neighbour in a cover
+reduces both problems by one on deleting those two vertices.
+If there is a cycle, an edge disjoint from its vertices would have to
+alternate the sides of its line around an odd cycle. There can be no chord
+since one of the two new cycles would be even. An outside vertex cannot
+meet two cycle vertices since one of the two paths between them has even length.
+If a leaf is present, remove it and its neighbour on the cycle and apply the forest
+argument, again obtaining a matching of size $\tau$.
+For a bare odd cycle, ignoring isolated vertices, $\tau=r+1$ and a matching
+of size $r$ is available. This proves the lemma.
+\end{proof}
+
+Write $v_0,\ldots,v_{n-1}$ for the selected convex polygon in cyclic order,
+with $n=2m$ or $2m+1$. All indices in the polygon are cyclic.
+The integer rank $R(i,j)$ encodes the distance $|v_i-v_j|$, with equal lengths
+assigned equal ranks in strictly increasing order. Unused ranks are allowed.
+
+\begin{lemma}\label{lem:fans}
+In each direction from each vertex the distances strictly increase through
+step $m-1$. For odd $n$ they increase strictly through step $m$.
+If the palette size is bounded by $K=m+s-1+(n\bmod2)$, then
+for any assignment of ranks in $\{1,\ldots,K\}$ in increasing order,
+\[
+  q\le R(i,i+q)\le q+s\qquad(1\le q<m).
+\]
+Moreover $z(i,i+q)=R(i,i+q)-q$ is nondecreasing when the corresponding
+index interval is enlarged at either end within this range.
+\end{lemma}
+\begin{proof}
+Consider $a=v_0,\ b=v_j,\ c=v_q$ with $0<j<q<m$.
+A diameter from $c$ goes to $w=v_{q+m}$, after $c$ and before $a$.
+The point $w$ lies on the $b$ side of the perpendicular bisector of $b,c$,
+possibly on the line. The line crosses the polygon boundary once between $b,c$
+and once on the other arc. Consequently $a$ lies strictly on the $b$ side.
+For the reverse cyclic direction use the corresponding diameter in that direction.
+In the odd case there is no extra diameter between two cycle vertices by the
+no-chord argument. In the even case equality at step $m$ is allowed.
+The remaining assertions follow by counting earlier and later terms of the strictly
+increasing integer list, and using both directions for an interval inclusion.
+\end{proof}
+
+\section{A uniform stability bound without enumeration}
+
+\begin{theorem}\label{thm:stability}
+Suppose a selected diameter polygon has $n=2m$ or $2m+1$ vertices,
+$D(P)\le K=m+s-1+(n\bmod2)$, and $s\ge1$ is an integer.
+If $n\ge21s+28$, the circular conclusion holds with $k=K$.
+\end{theorem}
+
+\begin{proof}
+Write $z_{ij}=R(i,j)-(j-i)$ for a forward interval of length
+$1\le j-i<m$, using periodic indices. Put $z_{ii}=0$ and
+$z_{i,i+m}=s$ as boundary values, whether or not the last value
+encodes the actual diameter rank. By Lemma~\ref{lem:fans} these
+numbers are nondecreasing under inclusion of intervals.
+
+\paragraph{A rotation sending most vertices to their successors.}
+Join two indices when their distance is unchanged by shifting both
+one step forward. Write $W$ for the number of missing unordered pairs.
+Every step-$m$ chord is a diameter, so its pair is present. For each
+$i$ and $j=i+q$ with $1\le q\le m-1$, put
+\[
+ u=z_{i,j+1},\quad v=z_{i+1,j},\quad x=z_{ij},\quad y=z_{i+1,j+1}.
+\]
+We have
+\[
+ u-v=(u-\max(x,y))+|x-y|+(\min(x,y)-v),
+\]
+with all three terms nonnegative. In the sum over $i,q$ the middle
+term contributes at least $W$. The entire sum telescopes to
+$Z_m+Z_{m-1}-Z_1-Z_0\le2ns$, where $Z_q=\sum_i z_{i,i+q}$.
+Thus $W\le2ns$, and the two outer terms together cost at most $2ns-W$.
+
+More than half the vertices have missing degree at most $8s$, so
+two of them are joined since $n/2>8s+1$. Let $T$ be the direct
+isometry sending those two to their successors. Every common
+neighbour is sent correctly as well, by triangle congruence
+with the same orientation in the convex cyclic order.
+Let $d$ count the indices with $Tv_i\ne v_{i+1}$. Then $d\le16s$.
+Each such index is joined to at most one correctly sent index,
+again by oriented congruence. Hence
+\[
+ d(n-d-1)\le W\le2ns.
+\]
+The left side exceeds $2ns$ at both $d=5s/2$ and $d=16s$ for
+$n\ge21s+28$, so concavity gives $d<5s/2$. There are consecutive
+correctly sent indices. Their three successive vertices are distinct
+and noncollinear. Thus $T$ is a rotation about some $O$, with angle
+$\alpha$ satisfying $\sin\alpha\ne0$.
+
+\paragraph{Ranks with both neighbours realized.}
+For $2\le j-i\le m-2$, write $r=R(i,j)$. Call the pair good if
+both of the following choices are possible.
+\begin{itemize}
+\item Shorten the interval by moving $i$ forward or $j$ backward,
+using $T$ or $T^{-1}$ respectively, and obtain rank $r-1$.
+\item Lengthen the interval by moving $i$ backward or $j$ forward,
+using $T^{-1}$ or $T$ respectively, and obtain rank $r+1$.
+\end{itemize}
+A backward move at $i$ is available exactly when $Tv_{i-1}=v_i$.
+
+For each of the two requirements we count failures. If both moves
+skip the desired rank, the shortening failure costs at least one unit
+of the first outer term above, with $(i,j)$ as the top interval
+$(a,b+1)$ in the array for $(a,b)$. A lengthening failure of this
+kind costs one unit of the last term, with $(i,j)$ as the bottom
+interval $(a+1,b)$. These charges sum to at most $2ns-W$.
+If one move is unavailable and the other skips the rank, the cost
+is at most $4ds$ in total. For instance, fixing a failed shift
+at $i$ leaves at most $s$ jumps of $z_{i,j}$ from $z_{i,j-1}$ as
+$j$ varies. The three other choices fix the corresponding end
+of the interval and use the same monotonicity. Finally, at most
+$2d^2$ choices have both moves unavailable, by specifying the two
+failed shifts and whether the move shortens or lengthens.
+Thus the number of failures is at most
+\[
+ 2ns-W+4ds+2d^2\le 2ns-d(n-3d-4s-1)\le2ns .
+\]
+Removing also the three boundary steps $1,m-1,m$, we obtain at least
+\[
+ L=\tfrac12 n^2-2ns-\tfrac72 n
+\]
+good unordered pairs.
+
+\paragraph{Capacity of a rank.}
+If a good pair has radii $a_1,a_2$ about $O$, neither can vanish,
+since either allowed move would then preserve the distance.
+Put $A=a_1^2+a_2^2,\ B=a_1a_2$ and let $\theta$ be the oriented
+angle from the first radius to the second. If $D_r$ denotes
+squared length at rank $r$, then
+\[
+ D_r=A-2B\cos\theta,\qquad
+ D_{r\pm1}=A-2B\cos(\theta\pm\alpha).
+\]
+This holds whichever endpoint was moved for each choice. The
+sum of the two neighbouring values and $D_r$ determine $A$ and
+$B\cos\theta$, since $1-\cos\alpha\ne0$. Their difference determines
+$B\sin\theta$. Hence the rank fixes the unordered pair of radii.
+On a single radius containing $a$ vertices there are at most $a$
+pairs per rank. Between distinct radii of populations $a,b$ the
+bound is $2\min(a,b)$, by intersecting two circles.
+
+Suppose no radius contains more than $(4K+2)/3$ vertices. Let $a\ge b$
+be the two largest populations, counting a possible centre as a
+singleton and using zero for an absent second class. If $b\le n/3$,
+the number of good pairs is at most
+\[
+ U_1=K(4K+2)/3,
+\]
+since $K\ge n/2$. Otherwise $a\ge b>n/3$, and $v=n-a-b<n/3$.
+All ranks other than those between these two classes have capacity
+at most $M=\max(a,2v)$. In the two largest classes there are at most
+$ab$ cross pairs, at most $2b$ per rank. Since $M\le2b$, the total
+is at most
+\[
+ MK+(1-M/(2b))ab .
+\]
+Indeed each cross pair uses at least $1/(2b)$ of a rank. If $M=a$,
+this upper bound is at most
+\[
+ \tfrac32 a(n-a)+sa\le U_2=\tfrac38 n^2+\tfrac12 sn+\tfrac16s^2.
+\]
+If $M=2v$, it is at most
+\[
+ v(n-a)+ab+2sv\le U_3=\tfrac13 n^2+\tfrac23sn .
+\]
+Here $v(n-a)+ab=a(n-a)+v(n-2a)\le n(n-a)/2$ since
+$v\le(n-a)/2$ and $2v\ge a,\ b>n/3$ imply $a<4n/9$.
+
+Each upper bound is strictly below $L$. Using $K\le n/2+s$,
+we have
+\[
+\begin{aligned}
+ 6(L-U_1)&\ge n^2-20ns-23n-8s^2-4s,\\
+ 24(L-U_2)&=3n^2-60ns-84n-4s^2,\\
+ 6(L-U_3)&=n(n-16s-21).
+\end{aligned}
+\]
+All right sides increase for $n\ge21s+28$. At the endpoint the
+first two are $13s^2+129s+140$ and $59s^2+84s$.
+This contradiction gives more than $(4K+2)/3$ vertices of one
+positive radius and at least twelve of them. Theorem~\ref{thm:rich}
+applies.
+\end{proof}
+
+\begin{corollary}\label{cor:cover}
+If $k\ge25$, $D(P)\le k$ and $|P|\ge 2k+2$, then
+$\tau\le\lfloor(21(k+1)+28)/23\rfloor$.
+\end{corollary}
+\begin{proof}
+If $\tau\ge k$, select $l=k$ in Lemma~\ref{lem:cover}. We have
+$2k-1\ge49$, and Theorem~\ref{thm:stability} with $s=1$
+excludes such a selection. Now use $l=\tau$ if $\tau\ge2$.
+Taking $s=k-\tau+1$ gives $2\tau-1<21(k-\tau+1)+28$,
+as claimed.
+\end{proof}
+
+\section{Exact enumeration with three ranks of slack}
+
+\begin{theorem}\label{thm:small}
+In a polygon selected by Lemma~\ref{lem:cover} let $n=2m$ with $m\ge6$
+or $n=2m+1$ with $m\ge5$. If the polygon itself determines at most
+$m+2$ distances in the even case or $m+3$ in the odd case, then its
+vertices are concyclic, with the following possible exception.
+For $n=14$ the polygon may be the union of
+\[
+ \{\omega^j:0\le j<7\}\ \cup\ \{-u\omega^j:0\le j<7\},
+ \qquad \omega=e^{2\pi i/7},\quad u=2\cos(\pi/14)-1
+\]
+up to similarity. This case uses nine distances and cannot be enlarged by
+even one point while retaining that palette. In the odd case the polygon
+is regular.
+\end{theorem}
+
+\begin{proof}
+Set $s=3$ in Lemma~\ref{lem:fans}.
+Take the smallest length as rank 1 and the largest as rank $K$,
+allowing unused intermediate ranks. A shortest chord must be a side by
+strict growth. On a closed polygon rotate the labelling to make $R(0,1)=1$.
+Assign every step-$m$ chord rank $K$. For $m\ge13$ consider instead every
+arc of thirteen consecutive vertices. On such an arc take chord ranks in
+$[q,q+3]$ for step $q$ and impose strict growth from either endpoint.
+We impose no rank-one condition on this arc. If each such arc is concyclic
+then overlapping arcs give the result.
+
+\paragraph{Finite algorithm.}
+Store the symmetric integer table of ranks. Assign entries $(i,j)$ by
+increasing $j=1,\ldots,n-1$ and within each column in order $i=j-1,\ldots,0$.
+For each entry use every integer in the indicated range consistent with
+the fan comparisons already available.
+When a new edge completes a convex ordered quadruple, try each of the six
+choices of base $AB$ and write $C,D$ for the other vertices.
+Use the key
+\[
+ \left(\sigma,\ R(A,B),\
+       R(A,C),R(B,C),R(A,D),R(B,D)\right),
+\]
+where $\sigma$ records whether $C,D$ are on the same side of the base
+line. It is determined by cyclic order. Use the smallest key under independently
+swapping $A,B$ and $C,D$. If on the same side the two ordered pairs
+of distances agree, discard this branch, since $C=D$ would be forced.
+The key uniquely determines $R(C,D)$ by congruence of the two triangles
+on a common base. Store this value and reject any conflict with a prior
+record in the same branch. Undo all new records upon backtracking.
+At entry $(i,j)$ precisely the quadruples with extremes $i,j$ have just been
+completed. The tests therefore omit no possible configuration.
+
+In each completed table mark every cyclic quadruple $A,B,C,D$ with
+\[
+ R(A,C)=R(B,D),\qquad
+ R(A,B)=R(C,D)\ \text{ or }\ R(B,C)=R(D,A).
+\]
+These four vertices are concyclic. In the first case reflection in the
+perpendicular bisector of $BC$ interchanges $A,D$ by congruence and convexity,
+giving an isosceles trapezoid. The second case just changes the labelling.
+Repeatedly merge marked sets with at least three vertices in common until
+there is no such pair. Three noncollinear points determine their circle.
+
+Here are all terminal counts. Columns represent labelled tables, with
+the rank-one condition only for the closed cases. The last row counts
+tables where the merge test has not certified a single circle.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&arc 13&11&12&13&14&15&16&17\\
+\midrule
+Tables&5201&20&1057&35&1926&56&3234&84\\
+Unresolved&0&0&0&0&8&0&0&0\\
+\midrule
+&18&19&20&21&22&23&24&25\\
+\midrule
+Tables&5154&120&7854&165&11539&220&16445&286\\
+Unresolved&0&0&0&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, on the open arc the numbers of surviving prefixes from
+length two through thirteen are
+\[
+ 4,\ 30,\ 330,\ 3837,\ 26494,\ 42838,\ 11641,\ 4535,\ 3214,\ 3553,\ 4296,\ 5201.
+\]
+The enumeration can be checked using \texttt{check\_three.py} and
+\texttt{check\_ranks.py} in standard Python with assertions enabled.
+The faster C implementation \texttt{fans.c} uses the same congruence test.
+Use \texttt{-DS=3 -DARC -DN=13} once, then \texttt{-DS=3 -DN=n}
+for each integer $n=11,\ldots,25$. Do not enable any optional tests
+when reproducing these counts.
+
+\paragraph{The eight exceptional tables.}
+Each uses all nine ranks. The sides are equal, step-two ranks alternate
+between two distinct values, and step-six ranks alternate between $8$ and $9$.
+These three properties, checked directly in the Python verifier, suffice.
+The interior angles alternate by the cosine rule. Shifting by two indices
+is a rotation through $2\pi/7$, since the turning angles in a pair sum to that
+amount and all sides are equal. The two orbits are regular heptagons.
+Their common centre is interior to their convex hull.
+Equal successive sides force the angles between successive rays to be $\pi/7$,
+since the two alternating angles have equal cosine and sum to $2\pi/7$.
+Scale the larger orbit to radius one and call the smaller radius $u$.
+The outer step-six chord has length $2\sin(3\pi/7)=2\cos(\pi/14)$.
+It is the larger step-six chord and has rank nine. The step-seven
+chords join opposite rays and also have rank nine. Thus
+$2\cos(\pi/14)=1+u$, giving the displayed model.
+
+\paragraph{No extension of the exceptional model.}
+The following check needs only a field of 29 elements.
+Write coordinates as $(z,\bar z)$ so that the squared norm is their product.
+All coordinates of the model belong to $\mathbb Z[\zeta_{28}]$.
+Reduce $\zeta_{28}$ to $2\in\mathbb F_{29}$, of order 28.
+Then $\omega$ maps to $2^4$ and $u$ maps to $16$.
+Form the fourteen pairs
+\[
+ U=\{(a\,2^{4j},a\,2^{-4j}):0\le j<7,\ a\in\{1,-16\}\}.
+\]
+Writing $N(x,y)=xy$, the set
+$\mathcal D=\{N(v-w):v,w\in U,\ v\ne w\}$ has nine distinct nonzero elements.
+An additional point would reduce to a pair in the same field.
+Indeed, subtract its squared distance equations to three anchors of the large
+heptagon. Two linear equations determine the two coordinates and their determinant
+is a unit at the reduction, since a line meets $xy=1$ in at most two points.
+Consequently we can reduce the two coordinates even if they were initially
+arbitrary complex numbers.
+
+For clarity the full finite exclusion after reduction is the following loop,
+with all arithmetic in $\mathbb F_{29}$.
+\begin{quote}\ttfamily\small
+count = 0\\
+for x in 0,...,28 and y in 0,...,28:\\
+\hspace*{1em}if (x-a)(y-b) belongs to D for every (a,b) in U:\\
+\hspace*{2em}count = count + 1\\
+assert count == 0
+\end{quote}
+The file \texttt{field\_checks.py} includes this test and a second version
+using the three distance equations. Neither uses an assumption about a new
+point preserving convexity.
+
+Finally, in the odd case the equal chords of the cycle on one circle all have
+the same unsigned angle. The cycle cannot take an immediate reverse step,
+so its steps all have the same directed angle. Closing for the first time after
+$n$ vertices gives the regular $n$-gon.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+For $k\ge8$ any set $P$ of at least $2k+2$ points with no three collinear
+and $D(P)\le k$ must have $\tau\le k-3$. Thus some $k+5$ of its points
+determine at most $k-1$ distances.
+\end{corollary}
+\begin{proof}
+If $\tau\ge k-2$, select $l=k-2$ in Lemma~\ref{lem:cover}.
+Theorem~\ref{thm:small} supplies $2k-4$ concyclic points, a regular
+$(2k-5)$-gon, or the exceptional fourteen at $k=9$. The first two cases
+contradict Theorem~\ref{thm:rich} and the last cannot be extended.
+Delete a smallest cover to remove the diameter, proving the second assertion.
+\end{proof}
+
+\paragraph{Context.}
+The extremal examples with interwoven regular polygons occur already in
+Fishburn's work on convex polygons~\cite[Section~6]{Fishburn}.
+For related asymptotic results on convex subsets see~\cite{JFM,Davis}.
+The arguments here use explicit diameter hypotheses and give finite thresholds.
+The circle tests and the cover reduction do not require those asymptotic results
+or any classification of general eight-distance sets.
+
+\begin{thebibliography}{9}\small
+\bibitem{Fishburn} P.~Fishburn,
+\href{https://doi.org/10.1016/0925-7721(94)00020-V}{Convex polygons with few intervertex distances},
+Comput. Geom. \textbf{5} (1995), 65--93.
+\bibitem{JFM} jeanfelixM,
+\href{https://github.com/jeanfelixM/open-math-agents/blob/21a60438428c648c1628e4da329c0d1feb13df8c/research/erdos-132/new-motion/fishburn-exact.md}{Manuscript on Fishburn's threshold}, December 2026.
+\bibitem{Davis} Solved conjectures,
+\href{https://itsdavis.com/solved-conjectures/results/fishburn-polygon-rigidity/proof/}{The regular-polygon threshold for intervertex distances}, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,857 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{22,70,101}
+\usepackage[colorlinks=true,linkcolor=links,urlcolor=links,citecolor=links]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Explicit linear bounds for distinct distances\\without collinear triples}
+\author{Puniru}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Puniru},pdftitle={Explicit linear bounds for distinct distances without collinear triples},pdfsubject={Erdos 1082(i) - Research note - Version 1}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $P$ be a set of $N\ge4$ points in the Euclidean plane with no three
+collinear. Write $D(P)$ for the number of distinct positive distances.
+Using the vector sums of the distance layers and projecting separately for
+each distance, we obtain $D(P)>69N/200$ at every order. We give a second
+bound $D(P)>\min(0.35N,0.3501N-51)$, which gives $D(P)>7N/20$ for
+$N\ge510\,000$. It uses a vertex cover for the longest distance classes
+and a fourth-moment inequality for the two endpoints of an edge. Both
+proofs use finite rational certificates. The coefficient table and
+verification programs are included.
+\end{abstract}
+
+\section{The bounds and geometric preliminaries}
+
+The proposed lower bound in Erd\H{o}s problem 1082(i) is
+$\lfloor N/2\rfloor$. We obtain the following partial results without
+restrictions on the numbers of interior or concyclic sites. They do not
+rely on any asymptotic structure theorem or classification of small sets.
+All decimals denote exact rational numbers. For a real number $r$ we
+write $(r)_+=\max(r,0)$.
+
+\begin{theorem}\label{main}
+If $P$ consists of $N\ge4$ distinct points in the Euclidean plane with no
+three collinear, then $D(P)>69N/200$.
+\end{theorem}
+\begin{theorem}\label{long-main}
+Under the same hypotheses,
+\[
+ D(P)>\min\{0.35N,\ 0.3501N-51\}.
+\]
+In particular, $D(P)>0.35N$ for $N\ge510\,000$.
+\end{theorem}
+
+A diameter column in the isosceles-triangle count is already used by
+\'Agoston and Bhowmick~\cite{ab} and in the estimates of
+Bhowmick~\cite[Lemmas 2.3 and 2.4]{bhow}. Here it forces a large
+deficit in at least one column. We then exploit a nonnegative weight
+on the pairs of targets, a projection over all realizations of a
+distance, and a tail estimate using deletions. The second theorem
+combines the first with additional moment and covering inequalities.
+We give all geometric arguments, including the following background
+results.
+
+\begin{lemma}[Altman~\cite{alt,altsecond}]\label{hull}
+The vertices of a strictly convex $h$-gon determine at least
+$\lfloor h/2\rfloor$ distances.
+\end{lemma}
+\begin{proof}
+We give the chain argument of~\cite[Sections III and IV]{altsecond}.
+The claim is immediate for $h\le4$, since there cannot be four pairwise
+equidistant points in the plane. Among all diameters $AB$ and both
+boundary arcs between their ends choose an arc having the largest number
+$m$ of sides. In its order the vertices are
+$A,v_1,\ldots,v_{m-1},B$, where $m\ge\lceil h/2\rceil\ge3$.
+
+Take three internal vertices $C,E,D$ in that order. We claim that
+$|CE|<|CD|$ or $|DE|<|CD|$. The line $CD$ separates $E$ from both
+$A,B$. Reverse the order and exchange the names $C,D$ and $A,B$ if
+necessary so that $A$ is at least as far from this line as $B$.
+The segments $EA,EB$ meet $CD$ at points $Q,R$ respectively, with
+$C,Q,R,D$ in that order by convexity. The parallel to $CD$ through
+$B$ meets the segment $EA$ at $P_0$ on the portion from $Q$ to $A$.
+If $|CE|\ge|CD|$, strict triangle inequality gives
+$|EQ|>|QD|\ge |QR|$. By similarity $|EP_0|>|P_0B|$. Then
+\[
+ |AB|\le |AP_0|+|P_0B|<|AP_0|+|P_0E|=|AE|,
+\]
+contradicting maximality of $|AB|$.
+
+Starting with the chord $v_1v_{m-1}$, shorten the interval of indices
+by one at each step until only one side remains. To see that a
+strict reduction in length is available at each step, the preceding
+argument with a fixed $C,D$ works for \emph{every} intermediate $E$
+with the same choice of which of $A,B$ is farther from $CD$. Thus one
+can choose the appropriate neighbour of $C$ or $D$. This gives $m-2$
+distinct lengths. The diagonals of the quadrilateral
+$A,v_1,v_{m-1},B$ have sum strictly exceeding $|AB|+|v_1v_{m-1}|$,
+by the triangle inequalities at their intersection. Both diagonals
+have length at most $|AB|$, so $|AB|>|v_1v_{m-1}|$.
+We have $m-1$ lengths already. If $m=h/2$, every diameter bisects
+the boundary into two arcs with $h/2$ sides by the choice of $m$.
+Neither diagonal of this quadrilateral can then be a diameter, and
+at least one has length strictly between $|v_1v_{m-1}|$ and $|AB|$.
+This supplies the remaining length.
+\end{proof}
+
+\begin{lemma}\label{diam}
+If the convex hull has $h$ vertices, the number of unordered pairs
+realizing the diameter is at most $h$.
+\end{lemma}
+\begin{proof}
+Each diameter has endpoints which are the unique opposite supporting
+extrema in its direction. As a direction rotates, this ordered pair of
+extrema stays fixed on each open arc between successive hull edge normals
+and their negatives. There are at most $2h$ such arcs, and every
+diameter gives two ordered pairs.
+\end{proof}
+
+\begin{lemma}[\'Agoston and Bhowmick~\cite{ab}]\label{round}
+For $n\ge4$ sites with no three collinear, the number $k$ of distinct
+positive distances satisfies $3k>n$.
+\end{lemma}
+\begin{proof}
+We recall the argument of~\cite[Theorem 1]{ab}. Let $a_{xd}$ be the
+number of neighbours of site $x$ at distance $d>0$, including zero
+entries for missing labels. The sum of $a_{xd}(a_{xd}-1)$ is at most
+$2n(n-1)$ since the perpendicular bisector of each ordered target pair
+contains at most two sites. Thus $\sum_{x,d}a_{xd}^2\le3n(n-1)$.
+
+Write $b_x$ for the diameter degree. For all other columns use
+$a^2\ge7a-12$, valid for integers. At hull vertices use
+$b_x^2-7b_x\ge-2b_x-6$, also valid for integers. All other $b_x$ vanish
+and $\sum b_x\le2h$ by Lemma~\ref{diam}. Hence
+\[
+ 3n(n-1)\ge \sum_{x,d}a_{xd}^2
+ \ge n(7n+5-12k)+\sum_x(b_x^2-7b_x)
+ \ge n(7n+5-12k)-10h .
+\]
+If $3k\le n$, this and Lemma~\ref{hull} give
+$4n/5\le h\le2k+1\le2n/3+1$. Thus $n\le7$, and integrality leaves
+only $n=6$, $h=5$, $k=2$. The one interior site sees all five other
+sites at the shorter length $r$. On this circle every vertex sees two
+others at length $r$, since each of the two lengths occurs at most
+twice there. Thus the five sites are closed under rotation through
+$\pi/3$ about the centre, impossible since each orbit on the circle
+has six members.
+\end{proof}
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{main}.}
+The next five sections establish the first bound.
+
+\section{Counting and normalization}
+
+Suppose otherwise and take a counterexample $P$ of minimal order $n=|P|$. Write $\mathcal D$ for its positive distances, $k=|\mathcal D|$, $C=69/200$ and $\alpha=3C-1=7/200$. Since $3k>n$ by~Lemma~\ref{round}, we have
+\[
+ 1\le 3k-n\le\alpha n,\qquad n\ge29,\qquad
+ u=1/n\le\alpha,\qquad
+ \eps=(3k-n+1)/n\le\alpha+u.
+\]
+All decimals in this proof are exact rationals. Take the centroid as origin and normalize $\E_x |x|^2=1$. The notation $\E_{x,y}$ averages over all $n^2$ ordered pairs, including the diagonal. For functions on distance labels we use a separate notation
+\[
+ \langle g\rangle=\frac1n\sum_{d\in\mathcal D}g_d .
+\]
+In particular, $\langle1\rangle=k/n$, and a sum using these brackets always excludes zero distance. Write
+\[
+ r_x=|x|^2-1,\quad v^2=\E_x r_x^2,\quad S=\E_x xx^{\mathsf T},
+ \quad L^2=2\operatorname{tr}(S^2)\ge1 .
+\]
+Here $S$ is positive semidefinite of trace one and has two eigenvalues.
+
+For each $d\in\mathcal D$ put
+\[
+ a_{xd}=\#\{y:|x-y|=d\},\qquad m_d=\E_x a_{xd},\qquad
+ \delta_y=\frac1n\sum_{x\ne y}(3-a_{x,|x-y|}),\qquad
+ \Delta=\E_y\delta_y .
+\]
+The sum over $x\ne y$ of $a_{x,|x-y|}-1$ counts the witnesses for equidistance from $y$ and another target $z$. For each $z\ne y$ there are at most two such witnesses on the perpendicular bisector of $yz$. Hence $0\le\delta_y\le2$. Direct expansion gives
+\[
+ \frac1{n^2}\sum_{x,d}a_{xd}^2=3(1-u)-\Delta,\qquad
+ \frac1{n^2}\sum_{x,d}(a_{xd}-3)^2=3\eps-\Delta.
+\]
+Put
+\begin{equation}\label{H}
+ U=\langle(3-m)^2\rangle,\qquad
+ H=\frac1{n^2}\sum_{x,d}(a_{xd}-m_d)^2=3\eps-U-\Delta.
+\end{equation}
+
+\section{Column deficits}
+
+Write $g_d=\pos{3-m_d}$, $Z=\max_d g_d$ and $w=U-uZ^2\ge0$.
+If $h$ is the number of hull vertices, Lemma~\ref{hull} gives $h\le2k+1$. By Lemma~\ref{diam} the diameter has at most $h$ unordered realizations, and its mean degree is at most $2h/n$. Consequently
+\begin{equation}\label{Z}
+ 1.55=3-4C-2\alpha\le Z<3 .
+\end{equation}
+Equations~\eqref{H} and~\eqref{Z} imply
+\begin{equation}\label{R}
+ H\le R:=3\alpha+(3-Z^2)u-w-\Delta,\qquad
+ w+\Delta\le0.126 .
+\end{equation}
+In fact $3\alpha+(3-1.55^2)\alpha=0.1259125$.
+
+Since $\langle3-m\rangle=\eps$, singling out one label with deficit $Z$ and using Cauchy--Schwarz on all other labels gives
+\begin{equation}\label{P}
+ \langle g\rangle\le G:=\frac{\alpha+(1+Z)u+\sqrt{Cw}}2,\qquad
+ \langle gm\rangle=3\langle g\rangle-\langle g^2\rangle
+ \le B:=3G-uZ^2 .
+\end{equation}
+Indeed $2\langle g\rangle=\eps+\langle|3-m|\rangle$ and $\langle|3-m|\rangle\le uZ+\sqrt{Cw}$.
+
+\section{Two bounds for the long distances}
+
+Write $\lambda_d=d^2-2$, $t_d=\pos{d^2/4-1}$, and $M=\langle\lambda^2\rangle$. Also define
+\[
+ b_d=\E_x a_{xd}r_x.
+\]
+The average over all $y$ of $\lambda_{|x-y|}$ equals $r_x$, with the convention $\lambda_0=-2$. Subtracting the mean over $x$ removes this diagonal constant, and $\E_x r_x=0$. Thus
+\[
+ r_x=\langle (a_{x\cdot}-m)\lambda\rangle,\qquad
+ b_d=\E_x(a_{xd}-m_d)r_x .
+\]
+Applying Cauchy--Schwarz to these two identities gives
+\begin{equation}\label{twoCS}
+ v^2\le H M,\qquad \langle b^2\rangle\le H v^2.
+\end{equation}
+
+\begin{lemma}\label{tails}
+Let $c=0.35$ when $u\le0.01$, and $c=0.36$ otherwise. Then
+\[
+ \langle t^2\rangle\le\beta v^2,\qquad
+ \beta=\min\left(c,\frac R{(3-Z)^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+If $a>0$ points are removed and at least four remain, the number of lost labels is at most $Ca$ by minimality. With two or three survivors at least one label remains. With zero or one survivor the loss is at most $Cn$. In all cases the loss is at most $ca$. For the last two cases use $Cn-1\le c(n-3)$ and $Cn\le c(n-1)$, since $n\ge100$ when $c=0.35$ and $n\ge29$ otherwise.
+
+For $s\ge0$, remove all points with $r_x>s$. Every surviving squared distance is at most $4(1+s)$. Thus
+\[
+ \#\{d\in\mathcal D:t_d>s\}\le c\,\#\{x:r_x>s\}.
+\]
+Integration against $2s\,ds$ gives $\langle t^2\rangle\le cv^2$.
+
+For an edge $xy$ of length $d$, its two endpoints satisfy $d^2/4\le (|x|^2+|y|^2)/2$. Averaging over all ordered realizations of $d$ yields $d^2/4-1\le b_d/m_d$. It follows that $t_d^2\le b_d^2/(3-Z)^2$, as $m_d\ge3-Z>0$. The second inequality of~\eqref{twoCS} and $H\le R$ give the other bound.
+\end{proof}
+
+Since $\lambda_{|x-y|}=r_x+r_y-2x\cdot y$, independence and centering give
+\[
+ \langle m\lambda^2\rangle=2v^2+2L^2-4u.
+\]
+Here $4u$ removes the diagonal. Using $\lambda_d^2\le4+16t_d+16t_d^2$, Lemma~\ref{tails}, $\langle g^2\rangle\le U$ and~\eqref{P}, we get
+\begin{align*}
+ 3M&=\langle m\lambda^2\rangle+\langle(3-m)\lambda^2\rangle\\
+ &\le 2L^2-4u+4G+(2+16Z\beta)v^2+16\sqrt{\beta U}\,v.
+\end{align*}
+Put $V=v/L$. Since $v^2\le R M$, $L\ge1$ and $G\ge u$, we conclude
+\begin{equation}\label{root}
+ A V^2\le J V+R Q,\quad
+ A=3-(2+16Z\beta)R,\quad J=16R\sqrt{\beta U},\quad
+ Q=2+4(G-u).
+\end{equation}
+
+\section{Projection over a whole distance class}
+
+For each $x,d$ let $Y_{xd}=\sum_{y:|x-y|=d}y$ and $F_d=\E_x x\cdot Y_{xd}$. Set
+\[
+ \mathcal E=\frac1{n^2}\sum_{x,d}|Y_{xd}|^2.
+\]
+
+\begin{lemma}\label{energy}
+The following bounds hold simultaneously.
+\[
+ \frac32 L^2-3u-\frac32v^2-B-2\sqrt{UR}\,v
+ \ \le\ \mathcal E\ \le\
+ 1-3u+\Delta+v\sqrt{2\Delta}.
+\]
+\end{lemma}
+\begin{proof}
+For a layer of $a$ targets $T$, we have
+\[
+ \sum_{\{y,z\}\subset T}|y+z|^2
+ =(a-2)\sum_{y\in T}|y|^2+\left|\sum_{y\in T}y\right|^2 .
+\]
+Summing over the positive-distance layers and dividing by $n^2$ gives $\mathcal E+1-u-\E_y\delta_y |y|^2$. By nonnegativity and the witness bound, the same sum is at most $2\sum_{\{y,z\}\subset P}|y+z|^2/n^2=2-4u$. The upper estimate now follows from
+\[
+ \E_y\delta_y |y|^2\le \Delta+v\sqrt{2\Delta},
+\]
+using $0\le\delta_y\le2$.
+
+For the lower estimate, Cauchy--Schwarz and $\E_x |x|^2=1$ give $\mathcal E\ge\langle F^2\rangle$. For a fixed label $d$, the conditional mean of $x\cdot y$ over ordered realizations of $d$ is $F_d/m_d$, while the conditional mean of $(r_x+r_y)/2$ is $b_d/m_d$. Their conditional variances are equal because the difference is the constant $-\lambda_d/2$. After weighting by $m_d/n$ and summing, this gives
+\begin{equation}\label{variance}
+ \left\langle\frac{F^2}{m}\right\rangle
+ =\frac{L^2}2-u-\frac{v^2}2+
+       \left\langle\frac{b^2}{m}\right\rangle .
+\end{equation}
+Indeed the unconditional second moments of $x\cdot y$ and $(r_x+r_y)/2$ are respectively $L^2/2$ and $v^2/2$. Their diagonal contributions are $u(1+v^2)$ and $uv^2$.
+
+The elementary inequality $|x\cdot y|\le(|x|^2+|y|^2)/2$ gives $|F_d|\le m_d+b_d$. In particular, using $0\le g_d\le3$,
+\begin{align*}
+ \langle F^2\rangle
+ &\ge 3\left\langle\frac{F^2}{m}\right\rangle
+             -\left\langle g\frac{(m+b)^2}{m}\right\rangle\\
+ &=\frac32L^2-3u-\frac32v^2
+       -\langle gm\rangle-2\langle gb\rangle
+       +\left\langle(3-g)\frac{b^2}{m}\right\rangle\\
+ &\ge\frac32L^2-3u-\frac32v^2-B-2\sqrt{UR}\,v .
+\end{align*}
+The last line uses~\eqref{P},~\eqref{twoCS} and Cauchy--Schwarz. Thus the cost of using a small $m_d$ in the projection is partly offset by the positive term in~\eqref{variance}.
+\end{proof}
+
+Compare the bounds in Lemma~\ref{energy}, cancel $3u$, and divide by $L^2$. Since $L\ge1$ and $B\ge0$, a counterexample must satisfy
+\begin{equation}\label{target}
+ \frac12\le \Delta+B+V\left(\sqrt{2\Delta}+2\sqrt{UR}\right)+\frac32 V^2.
+\end{equation}
+
+\section{Rational interval check}
+
+We give full instructions for checking that~\eqref{target} is impossible subject to~\eqref{root}. The accompanying \texttt{check\_column.py} implements them using integer and rational arithmetic. The initial closed box for $(u,Z,w,\Delta)$ is
+\[
+ [0,0.035]\times[1.55,3]\times[0,0.126]\times[0,0.126],
+\]
+which suffices by~\eqref{Z} and~\eqref{R}. For a subbox use subscripts $0,1$ for lower and upper endpoints, writing $z$ for the coordinate $Z$. Define
+\[
+ R_+=3\alpha+\max_{j=0,1}(3-z_0^2)u_j-w_0-\Delta_0,
+ \qquad U_+=u_1 z_1^2+w_1.
+\]
+Exclude the box when $R_+<0$. Otherwise put $c_+=0.35$ when $u_1\le0.01$, and $c_+=0.36$ otherwise. Let $\beta_+$ be the smaller of $c_+$ and $R_+/(3-z_1)^2$, using $c_+$ alone if $z_1=3$. Set
+\begin{align*}
+ B_+&=\tfrac32(\alpha+\sqrt{C w_1})+
+    \max_{j=0,1}\big(\tfrac32(1+z_0)-z_0^2\big)u_j,\\
+ Q_+&=2+2\left(\alpha+(z_1-1)u_1+\sqrt{C w_1}\right),\\
+ A_-&=3-(2+16 z_1\beta_+)R_+,\qquad
+ J_+=16R_+\sqrt{\beta_+ U_+}.
+\end{align*}
+These are bounds in the indicated directions, using the fact that $\tfrac32(1+z)-z^2$ decreases for $z\ge1.55$. If $A_->0$ then~\eqref{root} gives
+\[
+ V\le V_+=\frac{J_++\sqrt{J_+^2+4A_-R_+Q_+}}{2A_-}.
+\]
+Accept the box if $A_->0$ and
+\[
+ \Delta_1+B_++V_+\left(\sqrt{2\Delta_1}+2\sqrt{U_+R_+}\right)
+           +\tfrac32 V_+^2<0.497.
+\]
+Every square root in this check is rounded up, replacing $\sqrt{p/q}$ by $(1+\lfloor\sqrt{\lfloor 10^{16}p/q\rfloor}\rfloor)/10^8$.
+
+When neither excluded nor accepted, bisect the box in the coordinate with largest width after multiplying the respective widths by $(4,1/20,1,1)$, breaking ties by first occurrence. The children are closed and cover the parent. Starting from the initial box, this visits $24\,575$ nodes to depth at most $35$, excluding $24$ terminal boxes and accepting all $12\,264$ others. The check can be reproduced with \texttt{python -B check\_column.py}. Thus~\eqref{target} cannot hold, proving Theorem~\ref{main}.
+\hfill$\square$
+
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{long-main}.}
+We now work with a new subset of the initial point set. All averages
+and label multiplicities in this proof refer to that subset. The
+notation for radial variance and distance parameters is reset below.
+The rational coefficients in the verification were found by numerical
+optimization. Their verification is independent of the search that
+produced them.
+
+\section{A set with a deletion bound}
+
+Suppose Theorem~\ref{long-main} fails. Maximize $0.3501|Q|-D(Q)$ over subsets $Q\subseteq P$, and fix a maximizer. Its value is at least $\max(0.0001N,51)$. Theorem~\ref{main} excludes $4\le |Q|<10\,000$, and smaller sets are also impossible. Hence
+\[
+ n=|Q|\ge10\,000,\quad u=1/n\le0.0001,\quad
+ k=D(Q)\le0.35n .
+\]
+Removing $a$ points from $Q$ loses at most $0.3501a$ distance labels.
+
+From now on we work with $Q$. Translate its centroid to zero and scale to $\E_x|x|^2=1$. All point averages use denominator $n$ in each index, including averages restricted by indicators. Write
+\[
+ f_x=|x|^2,\quad r_x=f_x-1,\quad t=\E_x r_x^2,\quad
+ L^2=2\operatorname{tr}\big((\E_x xx^{\mathsf T})^2\big)\in[1,2].
+\]
+For the positive distances $d$ put $\lambda_d=d^2-2$, $z_d=d^2/4$, and
+$\langle b\rangle=n^{-1}\sum_d b_d$. At each $x$ and $d$ let $a_{xd}$ be the number of targets at distance $d$, and $Y_{xd}$ their vector sum. Let
+\[
+ m_d=\E_x a_{xd},\qquad
+ p_d=\E[r_x\mid |x-y|=d],\qquad q_d=\E[x\cdot y\mid |x-y|=d],
+\]
+where $x,y$ are independent uniform points. Then $p_d-q_d=\lambda_d/2$ and
+\[
+ \ell_d=1+p_d-z_d=\E[|(x+y)/2|^2\mid |x-y|=d]\ge0,\qquad
+ q_d=\ell_d-z_d.
+\]
+
+\section{Moment constraints}
+
+Define
+\[
+ \delta_y=\frac1n\sum_{x\ne y}(3-a_{x,|x-y|}),\qquad \Delta=\E_y\delta_y,\qquad
+ U=\langle(m-3)^2\rangle,\qquad H=\frac1{n^2}\sum_{x,d}(a_{xd}-m_d)^2 .
+\]
+There are at most two observers equidistant from two given targets. Thus $0\le\delta_y\le2$, by counting the other targets on the layers containing $y$. Summing over $y$ gives $n^{-2}\sum_{x,d}a_{xd}^2=3(1-u)-\Delta$, whence
+\begin{equation}\label{bud}
+ H+U+\Delta=9k/n-3+3u\le0.1503 .
+\end{equation}
+
+The following list contains the scalar constraints used by the certificate.
+\begin{align}
+ \langle 1\rangle&=k/n,\quad \langle m\rangle=1-u,\quad
+ \langle m\lambda\rangle=2u,\quad
+ \langle m\lambda^2\rangle=2L^2+2t-4u,\label{first}\\
+ \langle mp\rangle&=0,\qquad\langle mp\lambda\rangle=t,\label{second}\\
+ \langle m^2p^2+t(m-3)^2\rangle&\le t(9k/n-3+3u-\Delta),\label{third}\\
+ \langle\pos{\lambda-2}^2\rangle&\le16(0.3501)t,\label{fourth}\\
+ \langle m\pos{q^2-1-2p}^2\rangle&\le t^2.\label{fifth}
+\end{align}
+Indeed $\lambda_{|x-y|}=r_x+r_y-2x\cdot y$, including the value $-2$ on the diagonal. Averaging this identity, its square, and its product with $r_x$, then removing the diagonal, gives~\eqref{first} and~\eqref{second}. Next
+$m_dp_d=\E_x(a_{xd}-m_d)r_x$, so Cauchy--Schwarz gives
+$\langle m^2p^2\rangle\le tH$, proving~\eqref{third}. For $s\ge0$, deleting the points with $r_x>s$ loses every distance with $\lambda_d>2+4s$. Integrate the resulting counting inequality against $2s\,ds$ to obtain~\eqref{fourth}.
+
+For~\eqref{fifth}, conditional Jensen and $f_x f_y\ge(x\cdot y)^2$ give
+\[
+ \E[r_x r_y\mid |x-y|=d]\ge q_d^2-1-2p_d.
+\]
+After taking the positive part and squaring, the right side is bounded by $\E[r_x^2 r_y^2\mid |x-y|=d]$. Independence gives~\eqref{fifth}.
+
+\section{Projection energy and the radial variance}
+
+Put $E_d=\E_x |Y_{xd}|^2$, $F_d=\E_x x\cdot Y_{xd}=m_dq_d$, and $\mathcal E=\langle E\rangle$. By Cauchy--Schwarz $E_d\ge F_d^2$. As in Lemma~\ref{energy},
+\begin{equation}\label{upper}
+ \mathcal E\le 1-3u+\Delta+\sqrt{2t\Delta}.
+\end{equation}
+Indeed the sum of $|y+y'|^2$ over unordered pairs in every layer of size $a$ equals $(a-2)$ times the sum of squared norms in that layer plus the squared norm of its vector sum. Summing over observers and positive-distance layers, dividing by $n^2$, and applying the witness bound to the nonnegative pair weight gives
+\[
+ \mathcal E+1-u-\E_y\delta_y f_y\le 2-4u .
+\]
+Now $\E_y\delta_y f_y\le\Delta+\sqrt{2t\Delta}$.
+
+We record that
+\begin{equation}\label{trange}
+ 0.005\le t\le50.
+\end{equation}
+For the upper bound, the row identity $r_x=\langle(a_{x\cdot}-m)\lambda\rangle$ gives
+\[
+ \sqrt{t}\le\sqrt H\sqrt{\langle\lambda^2\rangle}
+ \le\sqrt{0.1503}\big(2\sqrt{0.35}+4\sqrt{0.3501t}\big)
+ \le0.46+0.92\sqrt t,
+\]
+using $|\lambda|\le2+\pos{\lambda-2}$ and~\eqref{fourth}. Hence $t<50$.
+
+For the lower bound, the conditional variances of $x\cdot y$ and $(r_x+r_y)/2$ agree for each label. Their unconditional second moments are $L^2/2$ and $t/2$, and their diagonal contributions differ by $u$. Thus
+$\langle m q^2\rangle=L^2/2-u-t/2+\langle m p^2\rangle$.
+Write $g_d=\pos{3-m_d}$. Since $|q_d|\le1+p_d$,
+\[
+ \mathcal E\ge 3\langle m q^2\rangle-\langle gm(1+p)^2\rangle
+ \ge 3L^2/2-3u-3t/2-3\langle g\rangle-2\sqrt{UHt}.
+\]
+Here $g\le3$ and $\langle m^2 p^2\rangle\le tH$. Also $2\langle g\rangle\le0.0501+\sqrt{0.35U}$. Combining with~\eqref{upper} gives
+\[
+ 0.5\le \Delta+\tfrac32(0.0501+\sqrt{0.35U})
+          +\tfrac32t+\sqrt t(\sqrt{2\Delta}+2\sqrt{UH}).
+\]
+If $t\le0.005$, use $\Delta\le0.1503-U-H$ from~\eqref{bud},
+$2\sqrt{UH}\le0.1503$ and
+$\tfrac32\sqrt{0.35U}-U\le(3/4)^2(0.35)$.
+The right side is at most
+\[
+ 0.1503+1.5(0.0501)+\tfrac9{16}(0.35)+0.0075
+ +0.071(0.549+0.1503)=0.4794753,
+\]
+a contradiction.
+
+\section{Long distance classes}
+
+For $t\le0.48$ use the weight
+\[
+ W(z)=
+ \begin{cases}
+ 1 & 0\le z<6,\\
+ \dfrac{25(z-1)^2}{64z} & z\ge6.
+ \end{cases}
+\]
+We claim that
+\begin{equation}\label{weighted}
+ \langle W(z)m^2 q^2\rangle\le \mathcal E+0.0216 t^2.
+\end{equation}
+For $t\ge0.48$ we instead use $W=1$ everywhere and the corresponding statement with zero error. Both choices are valid for $t=0.48$.
+
+For $z_d\ge6$ take $S_d=\{x:f_x\ge z_d\}$ and $M_d=\E_x f_x\mathbf 1_{S_d}(x)$. This is a vertex cover of the edges of length $d$, since an edge of length $d$ has an endpoint at distance at least $d/2$ from the origin. In particular $M_d>0$. As $f/(f-1)^2$ decreases on $(1,\infty)$,
+\[
+ M_d\le \frac{t z_d}{(z_d-1)^2}.
+\]
+Let $T_d$ denote $n^{-1}$ times the sum of $x\cdot y$ over ordered realizations of $d$ with both ends in $S_d$. The cover and symmetry give
+\[
+ F_d+T_d=2\E_x\mathbf 1_{S_d}(x)\, x\cdot Y_{xd}.
+\]
+Thus
+\[
+ E_d\ge\frac{(F_d+T_d)^2}{4 M_d}
+ \ge\frac{3F_d^2}{16M_d}-\frac{3T_d^2}{4M_d}
+ \ge W(z_d)F_d^2-\frac{3T_d^2}{4M_d}.
+\]
+The last bound uses $t\le0.48$.
+
+To bound the errors, set $S_*=\{x:f_x\ge6\}$, $p_* = |S_*|/n$ and $M_*=\E_x f_x\mathbf 1_{S_*}(x)$. We have $p_*\le t/25$ and $M_*\le6t/25$. Since every $S_d$ under consideration lies in $S_*$, Cauchy--Schwarz gives
+\[
+ \frac1n\sum_{d:z_d\ge6}\frac{T_d^2}{M_d}
+ \le \frac1{n^2}\sum_{x\in S_*,d}
+             \left(\sum_{y\in S_*:|x-y|=d}|y|\right)^2
+ \le 3p_*M_*.
+\]
+Indeed, expansion gives diagonal terms at most $p_* M_*$ and off-diagonal terms at most $2(\E_x\mathbf 1_{S_*}(x)|x|)^2\le2p_*M_*$ by the witness bound. This proves~\eqref{weighted} because $(3/4)3p_*M_*\le0.0216t^2$.
+
+\section{Dual inequalities}
+
+Each row in \texttt{long\_duals.txt}, divided by $10^8$, gives
+\[
+ (t_0,t_1,h,a,b,c,e,f,\gamma,\kappa,\eta).
+\]
+The intervals $[t_0,t_1]$ cover $[0.005,50]$. Use the row's $t_0$ to choose $W$ as above, with error coefficient $\rho=0.0216$ for $t_0<0.48$ and $\rho=0$ otherwise. In the former case $t_1\le0.48$. In all rows
+\[
+ \gamma t_0>1,\qquad \kappa,\eta\ge0,\qquad h<9\gamma t_0.
+\]
+
+\begin{lemma}\label{certificate}
+For each row and all $m,z,\ell\ge0$, set $\lambda=4z-2$, $p=z+\ell-1$, $q=\ell-z$. Then for $t_0\le t\le t_1$,
+\begin{align}
+ W(z)m^2 q^2
+ &\ge h+a m+b m\lambda+c m\lambda^2+e m p+f m p\lambda \notag\\
+ &\quad-\gamma\big(m^2 p^2+t(m-3)^2\big)
+ -\kappa\pos{\lambda-2}^2-\eta m\pos{q^2-1-2p}^2 .
+ \label{dual}
+\end{align}
+For $0\le u\le0.0001$ the same row satisfies
+\begin{align}
+ &0.35h+a(1-u)+2bu+c(\chi+2t-4u)+ft
+       -\gamma t(0.15+3u) \notag\\
+ &\quad-16\kappa(0.3501)t-(\eta+\rho)t^2-1+3u
+       -\frac{t}{2(\gamma t-1)}
+ > 0.001 ,
+ \label{margin}
+\end{align}
+where $\chi=2$ if $c\ge0$ and $\chi=4$ otherwise.
+\end{lemma}
+
+Assuming the lemma, average~\eqref{dual} over the actual labels and apply~\eqref{first}--\eqref{fifth}. In the resulting lower bound replace $k/n$ by $0.35$, since its coefficient $h-9\gamma t$ is negative, and use $2cL^2\ge c\chi$. On the other hand the left side of that averaged inequality is at most $1-3u+\Delta+\sqrt{2t\Delta}+\rho t^2$ by~\eqref{upper} and~\eqref{weighted}. The difference between the lower and upper bounds is at least the left side of~\eqref{margin}, since
+\[
+ (\gamma t-1)\Delta-\sqrt{2t\Delta}\ge
+ -\frac{t}{2(\gamma t-1)}.
+\]
+This contradiction proves Theorem~\ref{long-main}.
+
+\section{Exact verification of Lemma~\ref{certificate}}
+
+The script \texttt{check\_long.py} verifies the interval endpoints, the stated sign conditions and~\eqref{margin} using rational arithmetic. For~\eqref{margin} it suffices to check both endpoints in $u$ and both endpoints in $t$, since the expression is affine in $u$ and concave in $t$ on each interval. The remaining verification is polynomial. We specify the details to make the treatment of unbounded variables and the rounding directions reproducible.
+
+Since the right side of~\eqref{dual} decreases weakly with $t$ on a fixed row, verify it at $t=t_0$. Move all terms to the left, giving $A m^2-Bm+C$, where
+\begin{align*}
+ A&=W(z)q^2+\gamma(p^2+t_0),\\
+ B&=a+b\lambda+c\lambda^2+ep+fp\lambda+6\gamma t_0-\eta\pos{q^2-1-2p}^2,\\
+ C&=9\gamma t_0-h+16\kappa\pos{z-1}^2 .
+\end{align*}
+Here $A,C>0$. It suffices to show $4AC\ge B_+^2$, where $B_+=\max(0,B)$.
+
+Use three regions $0\le z\le1$, $1\le z\le6$, $6\le z<\infty$. In the middle region one may use $W=1$ at $6$. Homogenize with a third coordinate $r$, so ordinary coordinates are $(z/r,\ell/r)$ for $r>0$. Intersect the positive cones of these regions with the simplex $z+\ell+r=1$. The three closed triangles have a common vertex $(0,1,0)$ and successive pairs of vertices
+\[
+ (0,0,1),\quad (1/2,0,1/2),\quad (6/7,0,1/7),\quad (1,0,0).
+\]
+Thus the unbounded parameter range is covered. Each subdivision joins all three edge midpoints, producing four triangles.
+
+On each triangle replace $W$ by a constant lower bound. In the weighted third region use the minimum over vertices with $r>0$ of $25(z-r)^2/(64zr)$ rounded down to a multiple of $10^{-4}$. This is valid because the weight increases on $z/r\ge6$, and vertices with $r=0$ cannot decrease the ratio. Elsewhere use one. To obtain an upper bound on $B$ we replace $\pos{x}^2$ by $2jx-j^2$ for $x=q^2-1-2p$ and a chosen $j\ge0$. The script tries $j$ equal to $\pos{x}$ at the barycentre rounded down to a multiple of $10^{-4}$, and also $0,100,20,5,1$. Any successful choice suffices.
+
+These replacements yield three quadratic polynomials, which we homogenize to degree two. On a triangle with vertices $v_1,v_2,v_3$, denote their symmetric polarizations at $(v_i,v_j)$ by $A_{ij}, B_{ij}, C_{ij}$. Replacing each $B_{ij}$ by $D_{ij}=\max(0,B_{ij})$ bounds the positive part of the middle polynomial from above, because barycentric coordinates are nonnegative. If all $D_{ij}=0$ the test succeeds. Otherwise, for each multiset of four vertex indices, sum
+\[
+ 2A_{ij}C_{kl}+2C_{ij}A_{kl}-D_{ij}D_{kl}
+\]
+over the three pairings of its four positions. If each sum is nonnegative, expansion in barycentric coordinates gives the required quartic inequality. Indeed the symmetrized coefficient is that sum divided by three, followed by the positive multinomial factor. A triangle which fails all tests is subdivided.
+
+The script uses common integer scales for the vertices and quadratic forms. Run \texttt{python -B check\_long.py} in the directory containing both files. For the $39$ rows the check visits $56\,329$ triangles, accepting $42\,276$ terminal triangles with maximum depth $12$. The smallest rational endpoint margin rounded down to nine decimal places is $0.001029403$. This completes the certificate.
+\hfill$\square$
+
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ab} P.~\'Agoston and K.~Bhowmick, \emph{A refinement of Szemer\'edi's distinct-distance bound for points in general position}, \href{https://arxiv.org/abs/2611.25148}{arXiv:2611.25148}, Theorem 1.
+\bibitem{alt} E.~Altman, \href{https://doi.org/10.1080/00029890.1963.11990057}{\emph{On a problem of P.~Erd\H{o}s}}, Amer. Math. Monthly \textbf{70} (1963), 148--157.
+\bibitem{altsecond} E.~Altman, \href{https://doi.org/10.4153/CMB-1972-060-0}{\emph{Some theorems on convex polygons}}, Canad. Math. Bull. \textbf{15} (1972), 329--340.
+\bibitem{bhow} K.~Bhowmick, \emph{A linear improvement of Szemer\'edi's $n/3$ bound for distinct distances}, \href{https://hal.science/hal-05864246v1}{HAL 05864246v1}, Lemmas 2.3 and 2.4.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Rational data for the long-distance certificate}
+The following table is the entire file \texttt{long\_duals.txt}.
+Each row has eleven entries in the order
+$(t_0,t_1,h,a,b,c,e,f,\gamma,\kappa,\eta)$, scaled by $10^8$.
+The two programs in the following appendices require only the Python
+standard library. For a direct reproduction save the table beside the
+second program and run each program with Python~3.10 or later. Filenames
+of preliminary notes in the program docstrings refer to the first and
+second proofs, respectively.
+
+{\fontsize{6.95}{9.4}\selectfont
+\begin{verbatim}
+500000 656000 -293367675 87234552 -76467 71078330 -44379147 2441440 23800678142 269889 6905268
+656000 968000 -291163530 86813004 -97031 70965893 -44253497 7127329 18556061009 373433 7862170
+968000 1280000 -287546316 86117806 -136226 70746622 -43822893 14361816 13060950936 593592 9468675
+1280000 1592000 -284290588 85458175 -171232 70527562 -43659648 19916321 10201367109 825145 10798309
+1592000 2217000 -281375743 84852259 -203108 70313863 -43549677 24280353 8439229042 1062100 11946863
+2217000 2842000 -276028820 83691433 -253713 69902815 -43888719 30745085 6373704933 1539261 13796089
+2842000 3467000 -271086062 82566995 -292300 69513555 -44290825 35607064 5199979378 2013287 15239206
+3467000 4717000 -266437692 81472130 -320295 69148548 -44732922 39340980 4440859565 2473731 16411493
+4717000 5967000 -257447596 79251257 -345379 68480431 -45890081 44954932 3516249408 3345250 18083253
+5967000 7217000 -248569152 76948241 -334803 67881216 -47279045 49512812 2975610166 4156019 19179585
+7217000 8467000 -239673827 74555540 -296613 67339936 -48731085 53535560 2621807413 4909339 19855639
+8467000 9717000 -230600656 72043516 -239691 66844255 -50050270 57533231 2375021343 5618770 20246831
+9717000 10967000 -221233856 69385887 -161008 66383049 -51499079 61723272 2194928725 6296745 20401497
+10967000 12217000 -211554587 66583778 -68921 65948774 -52888354 66157058 2059014501 6950885 20415415
+12217000 13467000 -201606003 63655264 39177 65537479 -54377718 70872287 1954228745 7588081 20285218
+13467000 14717000 -191163506 60533433 155619 65138842 -55772642 76115191 1873307028 8223660 20051522
+14717000 15966000 -180302824 57243363 282452 64750512 -57196410 81821616 1810095285 8860732 19745485
+15966000 17215000 -168952528 53763561 424097 64374229 -58775770 88031339 1761973777 9494539 19508600
+17215000 18464000 -156982398 50053351 579172 64009138 -60485792 94776171 1726688837 10117825 19613823
+18464000 19714000 -144294069 46080519 743029 63637699 -62232916 102379318 1701817406 10777739 19513679
+19714000 20964000 -130570418 41741130 919983 63273179 -64130756 110570558 1686862106 11449787 19103932
+20964000 22214000 -116436312 37237421 1088885 62873697 -65744875 119754667 1676236977 12199468 18771994
+22214000 23464000 -101123536 32318563 1268361 62467593 -67465657 129926696 1674601835 12993815 18158876
+23464000 24713000 -84715610 27008839 1458458 62039567 -69313487 141213975 1679755664 13857846 17356314
+24713000 25962000 -68039763 21582860 1615385 61562459 -70387937 153004494 1683245128 14823528 16836185
+25962000 27212000 -49503723 15511963 1804343 61096508 -72072030 165827161 1697522701 15790444 16035585
+27212000 28462000 -29820365 9031301 1988065 60622167 -73618524 179056296 1715063881 16764969 15203275
+28462000 29712000 -8474142 1967392 2183266 60101888 -75296966 194132208 1739842254 17885266 14293043
+29712000 30962000 13783015 -5429529 2367403 59551973 -76709141 209751535 1765477447 19069712 13447555
+30962000 32212000 38374179 -13636241 2566453 58972005 -78362544 227057875 1799495505 20349888 12531399
+32212000 33462000 64546750 -22400751 2750254 58357421 -79665602 245522682 1837509745 21721155 11642485
+33462000 34712000 94152139 -32350152 2968113 57691633 -81579604 266661460 1887324284 23229692 10944521
+34712000 35962000 126877223 -43378964 3178095 56965861 -83272838 290204394 1945932985 24896619 10269028
+35962000 38461000 163637596 -55807623 3444216 56171956 -85990457 316292863 2013527092 26732605 9586561
+38461000 40845000 251778775 -85696041 3898027 54321095 -89684299 378729252 2184618248 31094311 8201597
+40845000 48000000 353342556 -120275072 4462158 52173330 -95422516 453693056 2399448610 36311576 6862506
+48000000 57999000 849613783 -288938544 5971639 43359911 -113870238 777744927 3418395270 58993917 6362004
+57999000 60000000 3447853903 -1178343012 10617166 -1338830 -198700919 2457440598 8926034068 171837253 1000000
+60000000 5000000000 3623650388 -1239199074 10895313 -2342171 -203902851 2495417288 9048073256 174411006 1000000
+\end{verbatim}
+}
+\section*{Expected verification results}
+\begin{verbatim}
+nodes 24575 depth 35 excluded 24 verified 12264
+all verified boxes have bound below 497/1000
+maximum rounded up in units of 10^-9 496998369
+rows 39 triangles 56329 depth 12 accepted 42276
+minimum margin rounded down in units of 10^-9 1029403
+\end{verbatim}
+\clearpage
+\section{Program for Theorem~\ref{main}}
+Save as \texttt{check\_column.py} and run \texttt{python -B check\_column.py}.
+{\fontsize{7.25}{8.05}\selectfont
+\begin{verbatim}
+"""Rational certificate for ColumnProjection.tex. Run python -B check_column.py.
+
+A box is a Cartesian product of closed intervals in (u, Z, w, Delta).
+Rational interval endpoints and outward-rounded square roots are used throughout.
+"""
+from fractions import Fraction as F
+from math import isqrt
+
+ALPHA = F(7, 200)
+C = F(69, 200)
+LIMIT = F(497, 1000)
+SCALE = 10**8
+WEIGHTS = (4, F(1, 20), 1, 1)
+
+
+def sqrt_upper(t):
+    if t < 0:
+        raise ValueError("negative square-root argument")
+    return F(1 + isqrt((t.numerator * SCALE**2) // t.denominator), SCALE)
+
+
+def upper_bound(low, high):
+    u0, z0, w0, d0 = low
+    u1, z1, w1, d1 = high
+    slope = 3 - z0**2
+    h = 3 * ALPHA + max(slope * u0, slope * u1) - w0 - d0
+    if h < 0:
+        return None
+    variance = u1 * z1**2 + w1
+    beta = F(7, 20) if u1 <= F(1, 100) else F(9, 25)
+    if z1 < 3:
+        beta = min(beta, h / (3 - z1)**2)
+
+    root = sqrt_upper(C * w1)
+    p_slope = F(3, 2) * (1 + z0) - z0**2
+    p = F(3, 2) * (ALPHA + root) + max(p_slope * u0, p_slope * u1)
+    q = 2 + 2 * (ALPHA + (z1 - 1) * u1 + root)
+    a = 3 - (2 + 16 * z1 * beta) * h
+    if a <= 0:
+        return LIMIT  # subdivide
+    j = 16 * h * sqrt_upper(beta * variance)
+    v = (j + sqrt_upper(j**2 + 4 * a * h * q)) / (2 * a)
+    return d1 + p + v * (sqrt_upper(2 * d1) + 2 * sqrt_upper(variance * h)) + F(3, 2) * v**2
+
+
+def check():
+    initial_low = (F(0), F(31, 20), F(0), F(0))
+    initial_high = (ALPHA, F(3), F(63, 500), F(63, 500))
+    todo = [(initial_low, initial_high, 0)]
+    nodes = excluded = accepted = depth_max = 0
+    maximum = F(0)
+    while todo:
+        low, high, depth = todo.pop()
+        nodes += 1
+        depth_max = max(depth_max, depth)
+        upper = upper_bound(low, high)
+        if upper is None:
+            excluded += 1
+        elif upper < LIMIT:
+            accepted += 1
+            maximum = max(maximum, upper)
+        else:
+            if depth >= 64:
+                raise ArithmeticError(("unverified box", low, high))
+            j = max(range(4), key=lambda i: WEIGHTS[i] * (high[i] - low[i]))
+            middle = (low[j] + high[j]) / 2
+            left = high[:j] + (middle,) + high[j+1:]
+            right = low[:j] + (middle,) + low[j+1:]
+            todo.extend(((right, high, depth + 1), (low, left, depth + 1)))
+    if nodes != 2 * (accepted + excluded) - 1 or maximum >= F(1, 2):
+        raise ArithmeticError("incomplete covering")
+    print("nodes", nodes, "depth", depth_max, "excluded", excluded, "verified", accepted)
+    print("all verified boxes have bound below", LIMIT)
+    print("maximum rounded up in units of 10^-9", 1 + maximum.numerator * 10**9 // maximum.denominator)
+
+
+if __name__ == "__main__":
+    check()
+\end{verbatim}
+}
+\clearpage
+\section{Program for Theorem~\ref{long-main}}
+Save as \texttt{check\_long.py} and run \texttt{python -B check\_long.py}.
+{\fontsize{7.35}{9.05}\selectfont
+\begin{verbatim}
+"""Exact dual certificate for LongColumns.tex, using only integer arithmetic
+inside the homogeneous polynomial test. Invoke with python -B check_long.py.
+"""
+from fractions import Fraction as F
+from itertools import combinations_with_replacement
+from pathlib import Path
+
+D = 10**8
+N = 10**4
+PAIRS = tuple((i, j) for i in range(3) for j in range(3))
+FOURS = tuple(combinations_with_replacement(range(3), 4))
+RAYS = ((0, 0, 14), (7, 0, 7), (12, 0, 2), (14, 0, 0), (0, 14, 0))
+
+
+def require(condition, *message):
+    if not condition:
+        raise ArithmeticError(message)
+
+
+def dual_margin(row, t, u):
+    t0, t1, h, a, b, c, e, f, g, k, p = [F(x, D) for x in row]
+    require(t0 <= t <= t1 and g * t0 > 1 and h < 9 * g * t0, row)
+    require(k >= 0 and p >= 0)
+    weighted = t0 < F(12, 25)
+    require(not weighted or t1 <= F(12, 25))
+    return (
+        h * F(7, 20) + a * (1-u) + 2*b*u
+        + c * ((2 if c >= 0 else 4) + 2*t - 4*u) + f*t
+        - g*t*(F(3, 20)+3*u) - 16*k*F(3501, 10000)*t - p*t*t
+        - (F(27, 1250)*t*t if weighted else 0)
+        - 1 + 3*u - t/(2*(g*t-1))
+    )
+
+
+def certified(tri, row, sector):
+    """Sufficient nonnegativity tests for 4AC-B_+^2 on a projective triangle."""
+    t, _, h, a, b, c, e, f, g, k, p = row
+    weight = N
+    if sector == 2 and t < 48 * 10**6:
+        # Floor a valid monotone lower bound for W(z), scaled by N.
+        weight = min(
+            25*N*(z-r)**2 // (64*z*r) for z, ell, r in tri if r
+        )
+    z, ell, r = map(sum, zip(*tri))
+    require(r > 0, tri)
+    tangent = max(0, N*((z-ell)**2 + r*r - 2*(z+ell)*r) // (r*r))
+    # All polarized quadratics below are scaled by D**2.
+    vertices = [(z-l, z+l, r, z+l-r, 4*z-2*r, z-r) for z, l, r in tri]
+    A, B0, C, X, R = [], [], [], [], []
+    for i, j in PAIRS:
+        q, s, r, v, y, zz = vertices[i]
+        Q, S, RR, V, Y, ZZ = vertices[j]
+        A.append(weight*N*D*q*Q + g*(D*v*V + t*r*RR))
+        C.append((9*g*t-h*D)*r*RR + (16*k*D*zz*ZZ if sector else 0))
+        B0.append(
+            (a*D+6*g*t)*r*RR + (D//2) * (
+                b*(y*RR+r*Y) + 2*c*y*Y + e*(v*RR+r*V) + f*(v*Y+y*V)
+            )
+        )
+        X.append(q*Q + r*RR - s*RR - r*S)
+        R.append(r*RR)
+    for slope in dict.fromkeys([tangent, 0, 100*N, 20*N, 5*N, N]):
+        B = [max(0, y - p*slope*(2*N*x-slope*v)) for y, x, v in zip(B0, X, R)]
+        if not any(B):
+            return True
+        for i, j, l, m in FOURS:
+            value = 0
+            for left, right in (
+                (3*i+j, 3*l+m), (3*i+l, 3*j+m), (3*i+m, 3*j+l),
+            ):
+                value += (2*A[left]*C[right]+2*C[left]*A[right]-B[left]*B[right])
+            if value < 0:
+                break
+        else:
+            return True
+    return False
+
+
+def plus(x, y):
+    return tuple(a+b for a, b in zip(x, y))
+
+
+def subdivide(tri):
+    x, y, z = tri
+    a, b, c = plus(x, y), plus(y, z), plus(z, x)
+    return ((plus(x, x), a, c), (a, plus(y, y), b), (c, b, plus(z, z)), (a, b, c))
+
+
+def check():
+    rows = [tuple(map(int, line.split())) for line in
+            Path(__file__).with_name("long_duals.txt").read_text().splitlines() if line.strip()]
+    lower = D // 200
+    margin = F(1)
+    nodes = accepted = maxdepth = 0
+    for row in rows:
+        require(lower == row[0] < row[1], row)
+        lower = row[1]
+        for t in row[:2]:
+            for u in (F(0), F(1, 10000)):
+                margin = min(margin, dual_margin(row, F(t, D), u))
+        require(margin > F(1, 1000), row, margin)
+        for sector in range(3):
+            tri = (RAYS[sector], RAYS[sector+1], RAYS[4])
+            todo = [(tri, 0)]
+            while todo:
+                tri, depth = todo.pop()
+                nodes += 1
+                maxdepth = max(maxdepth, depth)
+                if certified(tri, row, sector):
+                    accepted += 1
+                else:
+                    require(depth < 24, row, sector, tri)
+                    todo.extend((child, depth + 1) for child in subdivide(tri))
+    require(lower == 50*D, lower)
+    require(4*(nodes-accepted)+3*len(rows) == nodes)
+    print("rows", len(rows), "triangles", nodes, "depth", maxdepth, "accepted", accepted)
+    print("minimum margin rounded down in units of 10^-9", margin.numerator*10**9//margin.denominator)
+
+
+if __name__ == "__main__":
+    check()
+\end{verbatim}
+}
+\end{document}

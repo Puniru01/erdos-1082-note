@@ -1,0 +1,65 @@
+\section{Heights of the selected rotations}\label{sec:heights}
+
+We record the two estimates needed from W12--13, with proofs to make clear the role of the selected triangles and of the allowed circle populations.
+
+\begin{proposition}\label{prop:lower}
+For some fixed~$\gamma>0$ we have
+\begin{equation*}
+ B\ge(\log n)^\gamma\,,\qquad H\ll B(\log n)^2\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The first inequality follows from~\ref{st:low} and the positive density of~$\mathcal I$, decreasing~$\gamma$ if necessary. We give the linear algebra for the second inequality, following Wang's walk and rank arguments~\cite[Section 12]{Wang}.
+
+Suppose on a subsequence that~$(B+1)(\log n)^2=o(H)$. At least half the selected triangles have height at most~$T=2B$. By nonatomicity in~\ref{st:compact} at the physical embedding, after normalizing the diameter to one we can discard all bases of length less than a fixed small~$\tau>0$ and still retain~$\gg n^2$ such triangles. Indeed we may first take a weak limit, and each unordered base occurs at most four times. Forget the orientation of the leaves. Each retained wedge satisfies~$|1-\lambda|\ge\tau$ and~$h(\lambda)\le T$ in either orientation.
+
+For a coefficient row~$c$ let~$h_0(c)=h([1:c])$ be the projective height with a leading one. We show that a positive proportion of the points can be expressed on~$O(1)$ sites by rows of height~$O((1+T)(\log n)^2)$. This contradicts~\ref{st:anchors}.
+
+Take~$d>0$ small enough that at least~$4dn^2$ wedges remain. Peel off vertices incident to fewer than~$dn$ current wedges. At least~$3dn^2$ wedges survive. Each vertex is apex of at most~$n$ wedges by the cycle rule, so at least~$2dn$ apices support at least~$dn$ wedges each. Among these apices choose a maximal list~$J$ of at most~$M=\lceil C_d\log n\rceil$ members admitting no nonzero relation with algebraic coefficients of row height at most~$D_0=10M(1+T)$. If~$|J|<M$, every such apex outside~$J$ has a representation on~$J$ within this bound by maximality and projective invariance.
+
+Otherwise draw the multigraph on the surviving vertices whose edges are pairs of leaves with label in~$J$, the label being their apex. It has at least~$dnM$ edges, maximum degree at most~$2M$, and at most two incident edges of each label at a vertex. Prune to minimum degree~$dM/2$, keeping at least~$dnM/2$ edges. From any remaining vertex~$x$, walks of length~$\ell=\lfloor dM/16\rfloor$ without repeated labels realize at least
+\begin{equation*}
+ (dM/4)^\ell/(2^\ell\ell!)\ge 2^\ell>n
+\end{equation*}
+different sets of labels, taking~$C_d$ large. A step transforms the formal coefficient row on~$(z_x,(z_j)_{j\in J})$ by~$c\mapsto\lambda c+(1-\lambda)e_j$, using the appropriate orientation. The used labels are exactly the nonzero label slots, even if the initial vertex is also a label. The local triangle inequality gives row height at most~$\ell(T+\log 3)$. Two different rows have the same actual endpoint. Their difference has height less than~$D_0$ and has nonzero first coefficient by the defining property of~$J$. Hence all these~$\gg n$ starting vertices have the required representations on~$J$.
+
+In either case~$\gg n^2$ surviving wedges touch expressed sites. Put one expressed site first and order the other two positions arbitrarily. For each vertex in the second position take its list of possible third partners, and likewise in the other direction. Remove wedges involving lists shorter than~$\epsilon n$ in either role, at a cost of at most~$12\epsilon n^2$ by the six-wedge bound. Fix~$\epsilon$ sufficiently small. Two independent extra uniform anchors hit both original lists on average for at least an~$\epsilon^2$ fraction of the remaining wedges. Here a hit for a vertex means its partner list contains the anchor assigned to that role. Solving the corresponding equation with one expressed site and one anchor expresses that vertex as well. This adds~$O(T+1)$ to the row height, by using homogeneous coordinates before division. Thus on~$O(\log n)$ anchors we have rows~$c_x$ for all vertices of~$\gg n^2$ wedges, with~$h_0(c_x)\ll (T+1)\log n$.
+
+Prune these wedges again to minimum incidence~$\eta n$ for some fixed~$\eta>0$. Let~$C$ have rows $c_i$ and let~$A$ be the wedge matrix with entries~$1,-\lambda,-(1-\lambda)$ on the three sites of each wedge. Each residual row~$c_i-\lambda c_j-(1-\lambda)c_a$ annihilates the anchor column. Take a row basis~$E$ of $AC$ and pivot columns~$I$ with $E_I$ invertible. Replace $C$ by
+\[
+ C'=C-C_I E_I^{-1}E,\qquad AC'=0,
+\]
+where $C_I$ uses the same columns. If $AC=0$, leave $C$ unchanged. The new rows still represent the sites, satisfy every wedge equation exactly, and have height~$O((T+1)(\log n)^2)$. Indeed, the common denominator is the pivot determinant, the numerators are bordered minors, and the height bound is the sum of the participating row heights plus~$O(\log n\log\log n)$ from determinant expansion.
+
+The projected columns lie in its kernel. In~$A^*A$ at the physical embedding the diagonal entries are at least~$\eta n\tau^2$ (take~$\tau\le1$), and the off-diagonal entries have modulus at most~$24$. Scaling the rows to diagonal one leaves the identity plus a matrix of bounded Frobenius norm. The kernel therefore has bounded dimension, since the error acts as minus the identity there. Expressing the projected rows on a row basis by a common minor of bounded size gives the claimed representation with boundedly many sites. The number of these represented sites is~$\gg n$ by the retained wedge count and bounded pair multiplicity.
+\end{proof}
+
+\begin{proposition}\label{prop:det}
+Put~$\delta_*=(\log n)^{-6}$. Then
+\begin{equation}\label{eq:big-balls}
+ B\ \ll\ \sum_v w_v\int_0^{T_v(\delta_*)}\Delta_v(t)\,dt+o(B)\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For~$I=(a,i,j)$ the product formula gives the identity of~\cite[Proposition 13.2]{Wang},
+\begin{equation*}
+ h(\lambda_I)=\sum_v w_v\big(l_v(i,j)-\min(l_v(i,a),l_v(j,a))\big)\,.
+\end{equation*}
+Indeed the summand before weighting is~$\log\max(1,|\lambda_I|_v)-\log|1-\lambda_I|_v$, by the two expressions for~$\lambda_I$. It suffices for an upper bound to retain the first depth~$l_v(i,j)$ alone. On the interval in~\eqref{eq:big-balls} the number of choices of ordered leaves with depth at least~$t$ is at most~$n^2\Delta_v(t)$, each with at most two apices.
+
+We bound the remaining integral by the determinant argument of~\cite[Theorem 13.1]{Wang}. Take~$m=\lfloor(8\delta_*)^{-1/2}\rfloor$ and~$M=m^2$. Sample~$M$ distinct sites uniformly in order. Let~$\mathcal D$ be the determinant of the evaluations of~$z^a w^b$ for~$0\le a,b<m$. Even conditional on any prescribed two rows its vanishing probability is~$o(1)$. Indeed those rows are independent, and a next dependent row must lie on a nonzero polynomial of degree at most~$2m$ vanishing on the preceding independent rows. After changing coordinates take a nonzero real or imaginary part. Its line and circle components contain~$O(mn^{7/8})$ sites in all. On the remaining curve the theorem of Pach and de Zeeuw~\cite[Theorem 1.1 and the remark after its proof]{StPdZ} bounds the number by~$O(m^{O(1)}n^{3/4})$, since~$D(P)=O(n)$. The asserted probability follows by a union bound because~$m$ is polylogarithmic.
+
+Separately translate and normalize the two coordinates at each place. Triangular column operations and scaling give normalized determinant modulus~$|\mathcal D|_v (Z_v W_v)^{-M(m-1)/2}$. For a tree on the sample, subtract parent rows from child rows in order from the leaves to the root. A difference row is bounded entrywise by~$e^{-l_v(i,j)}$ times a factor~$2m$ at infinity and one elsewhere. At each place choose a maximum spanning tree of depths by processing edges from largest depth to smallest. On~$\mathcal D\ne0$, determinant expansion followed by summation over places bounds the weighted total depth of the chosen trees by
+\begin{equation*}
+ M(m-1)H+\log(M!(2m)^M)\,.
+\end{equation*}
+
+At depth~$t>T_v(\delta_*)$ every ball has fewer than~$\delta_* n$ sites. Condition on a sampled pair with depth at least~$t$. The chance that any other sampled row lies in either of their balls is at most~$2(M-2)\delta_* n/(n-2)$. With probability at least~$1/2$ the pair is therefore isolated at this level and the determinant is nonzero. Every isolated edge belongs to the chosen tree. Integrate this count over the tail and take expectations, counting zero on determinant failure. The weighted average tail depth over distinct pairs is bounded by
+\begin{equation*}
+ \frac{2}{\binom M2}\left(M(m-1)H+\log(M!(2m)^M)\right)
+ \ll H/m+(\log M)/M=o(B)
+\end{equation*}
+by Proposition~\ref{prop:lower}. Bounded base multiplicity and~$|\mathcal I|\gg n^2$ give the same order for the selected leaves.
+\end{proof}

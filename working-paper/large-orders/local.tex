@@ -1,0 +1,154 @@
+\section{A local obstruction to small product sets}\label{sec:local}
+
+The proof below adapts the reflection and ring arguments of Wang~\cite[Section 20]{Wang}. We use a common estimate for nonarchimedean and complex coordinates. At infinity the translations produced by reflections will be counted by a lattice discretization. The final argument uses the largest real part of a finite set, so that a separate incidence theorem for approximate complex curves will not be needed.
+
+\begin{proposition}\label{prop:local}
+Consider a sequence of fields, either complex or finite extensions of $\mathbb Q_p$ with the absolute value extending the usual one. Put $\rho=e^{-s}$ with $s>0$, requiring $s\to\infty$ in the complex case, and take $R\to\infty$. Use the maximum norm for vectors. Let $U,V$ be sets of at most $m$ vectors in the unit ball in two coordinates, $m\to\infty$. Within each set require separations at least $\rho$. Suppose there are $m^{2-o(1)}$ pairs $(x,y)\in U\times V$ with
+\[
+ |Q(x-y)|\ge\rho,\qquad |Q(x-y)-d|\le\rho^R
+ \quad\text{for some }d\in\mathcal D,\qquad
+ |\mathcal D|\le m^{1/2+o(1)}.
+\]
+Then no such sequence exists in the complex case. At finite places necessarily
+\[
+ s=O(\log m),\qquad p\le m^{1/2+o(1)}.
+\]
+Also there is $Y\subset U$ of size $m^{1-o(1)}$ for which every set
+\[
+ \{x\in Y: |Q(x-c)-d'|\le\rho^{10}\}
+\]
+has at most $m^{1/2+o(1)}$ members, uniformly in $c,d'$.
+\end{proposition}
+
+\subsection{Conventions and elementary bounds}
+
+In the proof of Proposition~\ref{prop:local} write $A\lesssim B$ for $A\le m^{o(1)}B$ in cardinality estimates, and $A\asymp_* B$ for both inequalities. Put $q=\sqrt m$. All estimates use only a bounded number of such losses. In particular $q$ dominates any product of these losses. Say that two quantities agree to precision $r$ when their distance is at most $\rho^r$. We use this for the parameters of a map as well. Write $\mathcal N_r(X)$ for the least number of balls of radius $\rho^r$ covering a finite set $X$. At a finite place this is just the number of congruence classes. At infinity every fixed enlargement of the radius changes the covering count by at most a fixed factor in the dimensions in use, by a grid cover. In precision estimates we may absorb any fixed factor in an error by losing one unit of precision at infinity, since $\rho\to0$. At a finite place all sums of errors use the ultrametric inequality with no factor, even when $s$ tends to zero.
+
+Call the indicated pairs edges, choosing one eligible $d$ per edge. Keep $U_0$ of degrees at least half the total edge count divided by $m$, then $V_0$ with degrees into $U_0$ at least one fourth of that quotient, then $U_1\subset U_0$ with degrees into $V_0$ at least one eighth. The remaining edge count is $\asymp_*m^2$ and each of these sets has size $\asymp_* m$.
+
+For either $U_0$ or $V_0$, any tube
+\[
+ |Az+Bw-C|\le\rho^8,\qquad \max(|A|,|B|)=1
+\]
+contains $\lesssim q$ points. To see this, fix an opposite pin and a value $d$. Solve for a coordinate with unit coefficient on the central line, using the other coordinate as parameter. The solved coordinate is accurate within $\rho^8$, and the slope has modulus at most one. Three solutions in the set would have parameters pairwise separated by at least $\rho^2$, by separation of the points. On substitution into the product equation minus $d$ one gets a quadratic of modulus at most $\rho^7$ at these parameters. At the pin's free coordinate its value is $-d$. Interpolation directly at that coordinate gives modulus at most $\rho^2$ (at most $\rho^3$ at a finite place), impossible since $|d|\ge\rho$ at a finite place and $|d|\ge\rho/2$ at infinity. Thus at most two edges per pin and per $d$ come from the tube. Count these edges using the lower degree bound.
+
+The level estimate in the proposition holds on both $U_0,V_0$. Except for at most one opposite pin $y$ we have $\|y-c\|\ge\rho^2$. Subtract the two product equations, one for the level and one for the edge to $y$. After normalizing the largest linear coefficient this gives a tube of precision $8$ at a finite place. At infinity, before normalizing, the error is at most $\rho^{10}+\rho^R$ and we can instead use $\|y-c\|\ge\rho/3$ off one exceptional pin, giving the same precision. As above at most two points are possible per pin and value. The exceptional pin contributes at most $m$ edges. This gives the claimed count. In particular each coordinate ball of precision $8$ contains $\lesssim q$ points.
+
+\subsection{Obtaining many maps}
+
+Fix any $Y\subset U_1$ of size $\asymp_*m$. There are $\gtrsim m^2$ edges from $Y$ to $V_0$. Group them by pin $u\in V_0$ and chosen $d$. Cauchy--Schwarz over $\lesssim mq$ groups, omitting at most $m^2$ diagonal pairs, gives $\gtrsim q^5$ triples $(x,y,u)$ with $x,y\in Y$ distinct, both edges in one group. The identity
+\[
+ Q(x-u)-Q(y-u)=(x_z-y_z)(x_w-u_w)+(y_z-u_z)(x_w-y_w)
+\]
+shows that each coordinate gap between $x,y$ has modulus at least $\rho^4$. Indeed the larger gap is at least $\rho$, each pin factor has modulus at least $\rho^2$, and the two terms cancel to precision $R-1$. Define
+\[
+ \alpha=-\frac{x_z-y_z}{x_w-y_w},\qquad
+ b'=\frac{Q(x)-Q(y)}{x_w-y_w},\qquad
+ L:\ z-\alpha w=b'.
+\]
+The corresponding reflection is
+\[
+ s_L(z,w)=(\alpha w+b',\alpha^{-1}(z-b')) .
+\]
+This involution swaps $x,y$. We have $|\alpha|,|\alpha^{-1}|\le\rho^{-4}$ by the pin-factor ratio (equivalently use the cancellation identity), $|b'|\le\rho^{-5}$ and
+\[
+ |u_z-\alpha u_w-b'|\le\rho^{R-6}.
+\]
+Hence each pair has $\lesssim q$ eligible pins by the tube bound. We may retain $\gtrsim m^2$ ordered pairs each with $\gtrsim q$ pins. Here and below such selections follow by discarding contributions below half the mean over the ambient number of choices and dividing the retained total by the upper bound per choice.
+
+Take a maximal family of these lines with parameters mutually more than $\rho^{R/2}$ apart. Assign each retained ordered pair to a representative within that radius. For a representative use its own eligible pins. Two representatives cannot share two pins. If they did, the two pins would have $w$-gap at least $\rho^6$ by separation and the line equations. Subtracting the equations at the two pins gives agreement of both parameters to precision $R-16$. Thus there are $\lesssim m^2/q^2=m$ representatives by counting pairs of pins. Each representative reflection takes the assigned sources to their targets to precision $R/3$. Indeed changing line parameters to precision $r\ge100$ changes the reflection on unit inputs by at most $\rho^{r-20}$, by the displayed formula and the bounds on the inverses. Separation gives at most $m$ assignments per representative. Retain $\gtrsim m$ representatives with $\gtrsim m$ assignments each. Thin once more by taking a maximal family $\mathcal S$ separated by more than $\rho^{100}$ in parameters. All representatives within $\rho^{100}$ of one of these together have at most $m$ assignments, since their reflections agree on unit inputs to precision $80$ with the central one. No ordered pair was assigned twice. Thus $|\mathcal S|\asymp_*m$.
+
+The sets of matched sources of two representatives have intersection of size $\gtrsim m$ for $\gtrsim m^2$ ordered pairs $L,M\in\mathcal S$ by Cauchy--Schwarz. For each $L$ only $\lesssim q$ representatives have slopes within $\rho^{110}$ of its slope, since the pins of those representatives are pairwise disjoint. A shared pin would force their intercepts and slopes to agree to precision $100$. Discard these pairs. For each remaining pair the map
+\[
+ g=s_Ls_M:\ (z,w)\longmapsto(az+b_1,a^{-1}w+b_2)
+\]
+has $\gtrsim m$ matches in $Y\times Y$ at precision $R/4$. Apply the involution $s_M$ to its matched targets and then $s_L$ to the common sources. The two coordinate multipliers and their inverses have modulus at most $\rho^{-10}$ and the shifts at most $\rho^{-15}$. In particular matched sources have distinct targets, by separation and the inverse bounds. We also have $|1-a|,|1-a^{-1}|\ge\rho^{115}$ since $a=\alpha_L/\alpha_M$. The fixed point is the line intersection and has norm at most $\rho^{-130}$.
+
+Select a maximal family $G$ of the products with parameters $(a,b_1,b_2)$ mutually more than $\rho^{2000}$ apart. There are $\lesssim q$ pairs giving products within $\rho^{2000}$ of a given representative. In fact their fixed points agree with its fixed point $c$ to precision $1500$, by division in the formulas $b_1/(1-a),b_2/(1-a^{-1})$. All their first lines therefore have residual at $c$ at most $\rho^{1400}$. Off the at most one pin with $\|u-c\|<\rho^2$, these lines have disjoint eligible pins. For a shared pin the $w$-gap from $c$ would be at least $\rho^8$ by the slope bounds. Subtraction as before gives parameter agreement to precision $100$, even allowing the norm of $c$ in estimating the intercept. Thus there are $\lesssim q$ possible first lines. For a fixed first line the relation $s_M=s_Lg$ determines the second line parameters to precision $100$, by the formulas for the maps. We have proved
+\[
+ |G|\gtrsim q^3,\qquad
+ \#\{x\in Y:g(x)\text{ matches some }y\in Y
+          \text{ to precision }R/4\}\gtrsim m\quad(g\in G).
+\]
+
+\subsection{Conjugation and additive structure}
+
+Two bounds for $G$ will be useful. First, any ball of radius $\rho^{50}$ in the multiplier $a$ contains $\lesssim m$ members, and only $\lesssim1$ with a specified match $x\mapsto y$. In fact the images of any common matched source under maps in that ball with this match agree to precision $20$, by subtracting $x$ and using the bounds on the inverses. Hence they are matched to the same target. Two specified matches with different sources determine all parameters to precision $2000$, by division using a source gap at least $\rho$ in one coordinate and inversion if necessary. The maps in the ball with a specified match therefore use disjoint sets of other sources, proving the second count. Sum over the $m^2$ possible matches for the first count.
+
+Second, for fixed $u,v$ of norms at most $\rho^{-200}$ we have
+\begin{equation}\label{eq:map-pair}
+ \#\{g\in G:\|g(u)-v\|\le\rho^{10000}\}\lesssim q.
+\end{equation}
+For each source $x$ except the at most one with $\|x-u\|<\rho^2$, a possible matched target $y$ must satisfy $|Q(y-v)-Q(x-u)|\le\rho^{10}$, since $g$ preserves the product on differences. By the level estimate there are $\lesssim q$ such targets. For fixed $x,y$, comparison with $u,v$ determines the multiplier to precision $50$, so the first bound leaves $\lesssim1$ maps. Count all matches and divide by $\gtrsim m$.
+
+Write $B_g$ for the matched sources, and $g^*:B_g\to Y$ for their injective assignment of targets. For $g,g_1,g_2$ sampled independently uniformly from $G$, consider
+\[
+ g_1^*(B_g\cap B_{g_1})\cap g_2^*(B_g\cap B_{g_2}).
+\]
+Its mean size is $\gtrsim m$: the mean of $|B_g\cap B_{g_1}|$ is $\gtrsim m$ by Cauchy--Schwarz, and conditionally on $g$ the mean intersection in the display is at least the square of the conditional mean size of the first set divided by $m$. Average again. By the first map bound, pairs $g_1,g_2$ with multiplier gap at most $\rho^{50}$ have probability $\lesssim1/q$. Thus we can fix a pair with larger gap giving intersection size $\gtrsim m$ for $\gtrsim q^3$ maps $g$.
+
+Let $h=g_1^{-1}g_2$. Its multiplier and inverse have modulus at most $\rho^{-20}$, each differs from one by at least $\rho^{60}$, and its shifts have modulus at most $\rho^{-26}$. Its fixed point $u$ has norm at most $\rho^{-86}$. The conjugates $ghg^{-1}$ all have the same multiplier and each selected one has $\gtrsim m$ matches at precision $R/10$. Indeed a common target in the display gives $x_i\in B_g\cap B_{g_i}$ with $h(x_2)$ agreeing with $x_1$ to precision $R/4-12$. Replacing $gx_i$ by the assigned targets in $Y$ loses at most another $50$ in precision, by the multiplier bounds.
+
+Take conjugate shifts separated by more than $\rho^{100000}$, using a maximal such subset. Shifts within this tolerance give fixed points $g(u)$ agreeing to precision $10000$, of norms at most $\rho^{-200}$. Estimate~\eqref{eq:map-pair} therefore yields $\gtrsim m$ representatives. There are $\lesssim m$ by counting matches since the multiplier is fixed. For $\gtrsim m^2$ ordered pairs of these representatives the matched source sets overlap in $\gtrsim m$ sources. The differences of their shifts have $\gtrsim m$ representations to precision $R/20$ as differences of targets. In a ball of radius $\rho^{R/20}$ there are $\lesssim m$ of these shift differences counted with multiplicity: specifying the first representative determines the second uniquely by separation. Taking a maximal selection separated by more than $\rho^{R/20}$, we get $\gtrsim m$ such differences. Each ordered pair of targets occurs for only boundedly many selected differences by packing in a ball of the same radius.
+
+At a finite place reduce the points of $Y$ modulo precision $R/20$ in the additive quotient. At infinity round their four real coordinates to a lattice of mesh $\rho^{R/20}$. Both maps are injective on $Y$. Each of the selected shift differences gives $\gtrsim m$ pairs of points with one common discretized difference, as at infinity only boundedly many lattice differences occur within a fixed multiple of the mesh. Any discretized difference serves only boundedly many of the selected shift differences by the same packing observation. Thus the additive energy of this discretization is $\gtrsim m^3$.
+
+First use this with $Y=U_1$. By the polynomial Balog--Szemer\'edi--Gowers theorem and the Pl\"unnecke--Ruzsa inequalities~\cite{StRS,StTV}, we obtain a subset $Y\subset U_1$ of size $\asymp_*m$ whose discretized difference set has size $\lesssim m$. In particular $\mathcal N_{R/20}(Y-Y)\lesssim m$, also at infinity by the fixed enlargement observation. Run the reflection construction again with this $Y$. By the first map bound there are $\gtrsim q$ multipliers mutually more than $\rho^{50}$ apart. Write $A_0$ for a selection of these and $D_a=(a,a^{-1})$, acting by coordinatewise multiplication. For each $a\in A_0$ a translate of $D_aY$ matches $\gtrsim m$ distinct points of $Y$ to precision $R/4$. Both $Y$ and $D_aY$ have difference sets with covering count $\lesssim m$ at precision $R/30$, since the multiplier loses at most $10$ units of precision. Therefore
+\begin{equation}\label{eq:small-sums}
+ \mathcal N_{R/30}(Y+D_aY)\lesssim m
+ \qquad (a\in A_0\ \text{or}\ a^{-1}\in A_0).
+\end{equation}
+For detail, discretize at $R/30$ as before. The discretized sets have $\lesssim m$ differences each and, after a translation, intersection of size $\gtrsim m$, by pigeonholing the bounded number of rounded translation values. Ruzsa's triangle inequality with this intersection and the small doubling consequence of the Pl\"unnecke--Ruzsa inequalities give the sum bound. Inverse multipliers use the inverse matches with precision loss at most $10$. Discretized estimates transfer to covers with a bounded factor.
+
+\subsection{A gap in the precision of operators}
+
+We include details of the passage from small sumsets to a finite arithmetic argument. Use diagonal operators identified with their pairs of entries. Start with the family $\mathcal M_0$ of $0,(1,1)$ and all $D_a$ in~\eqref{eq:small-sums}. Set
+\[
+ C_j=32\cdot2^j,\qquad t_0=R/30,\qquad t_{j+1}=t_j-(C_j+10)
+       \quad(0\le j<12).
+\]
+For the next family keep the preceding one and adjoin pairwise sums, differences and products, and entrywise inverses whenever both entries have modulus at least $\rho^{C_j+4}$. The families are invariant under interchange of entries. Eventually $t_{12}\ge R/31$. For each $M\in\mathcal M_j$,
+\begin{equation}\label{eq:op-cover}
+ \|M\|\le\rho^{-C_j},\qquad \mathcal N_{t_j}(Y+MY)\lesssim m.
+\end{equation}
+The norm bound is immediate by induction. For the second bound, the base case follows from~\eqref{eq:small-sums} and small doubling for $Y$. At precision $t_j$ the set $MY$ is covered up to this tolerance by $\lesssim1$ translates of $Y-Y$. Indeed discretize both sets at that precision. Their discretized sumset has size $\lesssim m$ by the covering hypothesis and the bounded rounding error. Use Ruzsa's covering lemma and transfer back, allowing a fixed multiple of the tolerance at infinity. Also every fixed sum and difference of copies of $Y$ has covering count $\lesssim m$ at that precision, by the same discretization and Pl\"unnecke--Ruzsa. For sums and differences of operators substitute the coverings directly. For $MN$, multiply the covering of $NY$ by $M$ and use the covering of $MY$ twice. For inverses multiply $Y+MY$ by the inverse. The chosen precision loss covers all errors, proving~\eqref{eq:op-cover}.
+
+Any subfamily of $\mathcal M_{12}$ separated by more than $\rho^{R/100}$ has $\lesssim m$ members. For each operator the number of quadruples in $Y^4$ with
+\[
+ \|y_1+My_2-y_3-My_4\|\le \rho^{t_{12}-1}
+\]
+is $\gtrsim m^3$ by covering and Cauchy--Schwarz. Those with at least one coordinate of $y_2-y_4$ of modulus at most $\rho^8$ number $\lesssim m^2q$ by the coordinate bound, since $y_3$ is determined by the other entries. For every remaining quadruple the operator is determined within $\rho^{R/100}$ by division (the error from two possible operators is at most $\rho^{t_{12}-10}$). Counting proves the assertion.
+
+If $M\in\mathcal M_j$ has norm less than $\rho^3$, the translates $y+MY$ for $y\in Y$ are disjoint even at resolution $\rho^{t_j}$ by separation. Hence $\mathcal N_{t_j}(MY)\lesssim1$. Were any entry of modulus greater than $\rho^{t_j-10}$, a ball of radius $\rho^{t_j}$ in $MY$ would have preimage in a coordinate ball of radius $\rho^8$ in $Y$, giving at least $\gtrsim q$ balls, impossible. Both entries are therefore at most $\rho^{t_j-10}$ in modulus.
+
+For each $j\le11$ every \emph{individual} entry has modulus either at least $\rho^{C_j+4}$ or at most $\rho^{R/40}$. To see this, let one entry be smaller than $\rho^{C_j+4}$. If the other is smaller than $\rho^3$, the preceding argument applies directly. Otherwise multiply by the swapped operator. The resulting scalar has modulus less than $\rho^3$, hence at most $\rho^{t_{j+1}-10}$. Divide by the other entry to obtain the claim.
+
+\subsection{The finite arithmetic argument}
+
+Record the entries of expressions of depth at most ten by identifying values at distance at most $\rho^{R/100}$. This is an equivalence relation even at infinity. Indeed, differences are entries at depth at most eleven, so agreement implies distance at most $\rho^{R/40}$ by the gap just proved. This also shows that the operations used below respect the records. Multiplication of representatives can enlarge errors by at most the norm bound times two, and inversion by at most $\rho^{-2(C_{10}+4)}$. Nonzero recorded factors have nonzero product whenever the indicated operations are made. Inverse operations on pairs with both entries nonzero are allowed. We use ordinary identities on actual representatives and then record the results. There are $\lesssim m$ different operator records in total by the separated-family estimate. A single entry can be compared across all expressions since coordinate swaps are allowed.
+
+Write $A$ for the first entries from $A_0$ in these records, still of size $\gtrsim q$. Consider the set of pairs
+\[
+ \mathcal B=\{D_a+D_b:a,b\in A\}.
+\]
+It has size $\asymp_*m$. Indeed at most $|A|$ ordered pairs have first sum zero. For all the others both entries are nonzero, since the second is $(a+b)/(ab)$. The sum and product are recovered in records. For another first entry $a'$ giving the same sum and product, $(a'-a)(a'-b)$ is zero in records, forcing $a'=a$ or $a'=b$. These claims follow by cross multiplication on representatives, with all products and differences of depth at most six. This proves the lower bound and the operator count gives the upper bound.
+
+Suppose first that $\mathcal B-\mathcal B$ contains a nonzero pair with a zero entry. After a swap write it as $(u,0)$. The set of all first-entry records up to depth six has size $\lesssim q$. Indeed multiply by $(u,0)$ and add an independently chosen swapped result. This gives the square of the projection size in operator records at depth at most eight. Define, omitting zero denominators,
+\[
+ E=(A-A)/(A-A).
+\]
+These ratios are first entries of operator records at depth at most three, by using $D_a$ since nonzero differences are nonzero in both coordinates. For every $t\in E+1$, the set $A+tA$ has size $\lesssim q$ by the projection bound, since these expressions have depth at most six. If $t\notin E$, the map $(a,b)\mapsto a+tb$ is injective in records. This contradicts $|A|^2\gtrsim m$. Thus $E+1\subset E$, $0\in E$, and $|E|\lesssim q$.
+
+If instead all nonzero differences in $\mathcal B-\mathcal B$ have both entries nonzero, let
+\[
+ \mathcal R=(\mathcal B-\mathcal B)/(\mathcal B-\mathcal B)
+\]
+with the same exclusion. For $M$ in either $\mathcal R+(1,1)$ or $\mathcal R+D_a$ with $a\in A$, the set $\mathcal B+M\mathcal B$ has $\lesssim m$ records by the operator count. The expressions have depth at most seven. Since $|\mathcal B|^2\gtrsim m^2$, collision and division give $M\in\mathcal R$. Taking $E$ to be the first projection of $\mathcal R$ gives $E+1\subset E$, $0\in E$ and $|E|\lesssim m$.
+
+At infinity these conclusions are impossible. Of a chosen list of representatives for $E$ take one of largest real part. Its translate by one would have to agree within $\rho^{R/100}<1/2$ with some representative in the list. This rules out the complex case.
+
+At a finite place the additive congruence is exact. With fresh representatives for each step, $E$ contains the classes of all nonnegative integers. The integers from $0$ to $\lfloor e^s\rfloor$ are distinct in these classes since a nonzero integer $d$ has $-\log|d|_v\le\log |d|_{\mathbb R}$. Thus $s=O(\log m)$. The classes of $0,\ldots,p-1$ are always distinct. In the first case this gives $p\lesssim q$. In the second choose $a\in A$ with $a-a^{-1}$ nonzero in records, possible since otherwise $(a-1)(a+1)$ vanishes, giving only two choices. Translation invariance puts
+\[
+ i(1,1)+jD_a\in\mathcal R\qquad(0\le i,j<p)
+\]
+in additive classes. These $p^2$ pairs are distinct, as is seen by subtracting coordinates and using that every nonzero difference of the indices is a unit. Hence $p^2\lesssim m$. This completes the proof of Proposition~\ref{prop:local}.

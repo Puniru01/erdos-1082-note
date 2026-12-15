@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,enumitem,microtype}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{20,74,94}
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,bookmarksnumbered]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\tor}{\mu_\infty}
+\title{Large rotation orbits and distinct distances\\[4pt]
+\large Explicit sufficient conditions for Erd\H{o}s problem 1082(i)}
+\author{Puniru}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Puniru},pdftitle={Large rotation orbits and distinct distances - Explicit sufficient conditions for Erdos problem 1082(i)},pdfsubject={Erdos 1082(i) - Research note - Version 1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count directed angle differences giving the same distance on different pairs of circles. A point set of size $n$ containing at least $(5\sqrt{11}/2)\sqrt n$ vertices of one regular polygon determines at least $\lfloor n/2\rfloor$ distances, regardless of the order of the polygon. Collinear triples are allowed. More generally, $10\sqrt{n/c}$ such vertices and at most $(1-c)n$ distances imply an explicit classification. We also treat rotations of infinite order. The estimates do not establish that arbitrary sets with few distances have a large orbit.
+\end{abstract}
+
+\section{A count with directed angles}
+Let $P$ be a set of $n\ge2$ distinct points of the real plane and $k$ its number of positive distances. Fix a centre $O$ and put $\delta={\bf1}_{O\in P}$, $N=n-\delta$. Identify directions with complex numbers of modulus one. For a subgroup $\Gamma\le\T$, group the noncentral points by their positive radius and their direction modulo $\Gamma$. Write $R$ for the number of positive radii, $B$ for the number of nonempty groups and $M$ for the largest group size.
+
+An earlier count in this project used arbitrary phases and gave the threshold $20\sqrt n$ for regular polygons~\cite{notes}. We retain the direction of each angular difference when counting coincidences and use only selected groups in the first estimate. We bound the number of \emph{solutions} before passing to common distance values.
+
+\subsection{An intersection hypothesis}
+
+For an unordered pair of positive radii $\rho=\{r,s\}$, repetitions allowed, put
+\[
+ f_\rho(z)=r^2+s^2-rs(z+z^{-1}) .
+\]
+A squared distance has this form with $z$ the ratio of the directions, in either order. Suppose that whenever $\rho\ne\sigma$ and $u,v\in\T$,
+\begin{equation}\label{hyp}
+ \#\{(X,Y)\in\Gamma^2:f_\rho(uX)=f_\sigma(vY)\}\le C .
+\end{equation}
+Here $C\ge2$. Equal pairs of radii are excluded, including equality after swapping the entries.
+
+\begin{lemma}\label{torsion}
+For the group $\tor$ of all roots of unity, \eqref{hyp} holds with $C=44$.
+\end{lemma}
+\begin{proof}
+The equation is
+\begin{equation}\label{laurent}
+ A+BX+B'X^{-1}+DY+D'Y^{-1}=0 ,
+\end{equation}
+where $B,B',D,D'$ are nonzero and either $A\ne0$ or $BB'\ne DD'$. In fact the two products are $(rs)^2$ and its counterpart, and the sum of the squares and the product determine the unordered pair of positive radii. The Newton polygon has area two. By Beukers and Smyth~\cite[Section 4.1]{BS}, for complex coefficients there are at most $44$ torsion solutions unless a binomial $X^aY^b-\omega$ with $(a,b)\ne(0,0)$ and $\omega$ a root of unity is a factor. Such a factor would give an identity on $X=x_0T^b$, $Y=y_0T^{-a}$ with nonzero $x_0,y_0$. Comparing exponents gives $|a|=|b|>0$. The constant term must vanish and cancellation of both remaining coefficients gives $BB'=DD'$, a contradiction. This also treats the case of equal sums of squared radii.
+\end{proof}
+
+\subsection{Lists and multiplicities}
+
+A list for $\rho$ consists of distinct directions $z$ in one coset of $\Gamma$ such that each $f_\rho(z)$ is a positive squared distance in $P$ realized on the indicated pair of circles. Several lists for the same $\rho$ must be disjoint as sets of directions. They can give the same squared distance. Both $z$ and $z^{-1}$ may be used if distinct.
+
+\begin{lemma}\label{charge}
+Let $S$ be the total number of entries, and $J$ the number of unordered pairs of lists with different radius pairs. Then
+\[
+ S^2\le k(2S+2CJ),\qquad
+ k\ge S/2-CJ/4.
+\]
+In particular for every $1\le l\le B$ one has
+\begin{equation}\label{star}
+ M\le \frac{2k+1}{l}+\frac C4(l-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each squared distance $d$, let $h_\rho$ count its entries for $\rho$ and $h=\sum_\rho h_\rho$. Since $z+z^{-1}$ determines $z$ up to inversion, $h_\rho\le2$. By~\eqref{hyp} the sum of $p=\sum_{\rho<\sigma}h_\rho h_\sigma$ over $d$ is at most $CJ$, using any order of the pairs. We have $h^2\le2h+2p$ and $h-2\le p/2$. For the latter, $h=3$ gives $p\ge2$, and $h\ge4$ gives $p\ge h(h-2)/2\ge2(h-2)$. Summing gives the second bound, and Cauchy--Schwarz gives the first.
+
+Take one point from each of $l$ distinct groups and for each such point list the directions of the $M$ targets in a largest group divided by the direction of the chosen point. Omit zero distance. At most one entry is omitted in total. For a common pair of radii the pin directions are in distinct cosets, so the lists for that pair are disjoint, even if two of the cosets are inverse to one another. Thus $S\ge lM-1$ and $J\le\binom l2$. The second inequality gives~\eqref{star}.
+\end{proof}
+
+\section{The half bound}
+\begin{theorem}\label{half}
+Suppose $k<\lfloor n/2\rfloor$ and~\eqref{hyp} holds. For every choice of $O$,
+\[
+ R\ge2,\qquad CB^2>N,\qquad M<\tfrac54\sqrt{C(2k+1)} .
+\]
+In particular at least $(5\sqrt{11}/2)\sqrt n$ vertices of a regular polygon suffice to prove the half bound, with no condition on the other points.
+\end{theorem}
+\begin{proof}
+We have $2k\le n-2\le N-1$. If $R=1$, the differences of the $N$ angles give at least $N$ distinct directed angles, counting zero, so $2k+1\ge N$. Equality requires $N=2k+1$ and the centre to be present. In this case the angle set is a whole coset of a subgroup of order $N$, since all its translates by negatives of its members coincide. The radius is not a chord of an odd polygon, a contradiction.
+
+For each radius $r$ let $b_r$ be the number of groups there and $N_r$ the population. Pick a pin on each circle and list its directions to its own circle, meaning the ratios of target and pin directions, omitting the pin itself. Split the entries by target group to give at most $b_r$ lists. This gives $N-R$ entries. If $R\ge3$, put the circles in cyclic order, chosen arbitrarily. Take one pin from each to all targets on the next, using at most $B$ further lists with pairwise distinct radius pairs for different source circles. Then $S=2N-R$ and $J\le\binom{2B}{2}$. By Lemma~\ref{charge},
+\[
+ N+1-R\le S-2k\le CB^2-CB/2.
+\]
+Since $B\ge R$ and $C\ge2$, this gives $CB^2>N$.
+
+If $R=2$, let the larger circle by population have $a\ge N/2$ points in $u$ groups and the other $N-a$ points in $v$ groups. Use one additional pin on the latter directed to the former. Now $S=N-2+a$ and $J\le uv+uB=B^2-v^2$. Consequently
+\[
+ N-2\le 2a-2\le 2(S-2k)\le C(B^2-v^2).
+\]
+Thus $CB^2\ge N$. Equality would require $C=2$, $v=1$, $a=N/2$ and $2k=N-1$ simultaneously, which is impossible by parity.
+
+Take $l=\lceil\sqrt{(2k+1)/C}\rceil\le B$. By~\eqref{star},
+\[
+ M\le(2k+1)/l+C(l-1)/4<\tfrac54\sqrt{C(2k+1)} .
+\]
+For $\Gamma=\tor$ a group lies on a single regular polygon by taking a common multiple of the finitely many orders of the direction ratios. Use Lemma~\ref{torsion} to finish.
+\end{proof}
+
+\begin{corollary}\label{missing}
+In a counterexample set $m_*=\lceil (5\sqrt{11}/2)\sqrt{2k+1}\rceil$. Let $g$ be a rotation about $O$ of finite order $q\ge m_*$, and $P'=P\setminus\{O\}$. Then
+\[
+ N-|gP'\cap P'|>\sqrt{N/44}.
+\]
+Also the number of unordered pairs on the same circle about $O$ with angular ratio a root of unity is at most $N(m_*-2)/2$.
+\end{corollary}
+\begin{proof}
+Every full orbit has size $q$ away from the centre, so none is contained in $P'$. In the graph of the arrows $x\to gx$ with both endpoints in $P'$, every component is a directed path, allowing singletons. The number of paths is the displayed deficit. Every path belongs to one of the $B$ groups for $\tor$. Apply Theorem~\ref{half}. For the pair count sum the binomial coefficients of group sizes, which are all at most $m_*-1$.
+\end{proof}
+
+\input{orbitstructure}
+\input{orbitinfinite}
+\input{orbitcircle}
+
+\begin{thebibliography}{9}\small
+\bibitem{notes} Puniru, \emph{Sources and contributions}, section on rotation orbits and the original $\sqrt n$ count, \path{THIRD_PARTY.md} in this release. The difference-set classification and the constant $37$ also occur in our work on large orders. All arguments needed here are given above.
+\bibitem{BS} F.~Beukers and C.~J.~Smyth, \emph{Cyclotomic points on curves}, Number Theory for the Millennium, I, A.~K.~Peters, 2002, 67--85. \href{https://webhomes.maths.ed.ac.uk/~chris/preprints/beukers_smyth.pdf}{Author's copy}.
+\bibitem{Kn} M.~DeVos, \emph{A short proof of Kneser's addition theorem for abelian groups}, \href{https://arxiv.org/abs/1303.3539}{arXiv:1303.3539}.
+\bibitem{ESS} J.-H.~Evertse, H.~P.~Schlickewei and W.~M.~Schmidt, \emph{Linear equations in variables which lie in a multiplicative group}, \href{https://arxiv.org/abs/math/0409604}{arXiv:math/0409604}, Theorem 1.1.
+\bibitem{SZ} V.~Dimitrov, \emph{The Schinzel--Zassenhaus conjecture}, \href{https://annals.math.princeton.edu/articles/22975}{Annals of Mathematics}, to appear. \href{https://arxiv.org/abs/1912.12545}{Preprint}.
+\bibitem{Yu} Y.~Yu, \emph{Erd\H{o}s Problem \#1082(i): The $\lfloor n/2\rfloor$ Distance Bound for Sets with a Rich Circle}, \href{https://zenodo.org/records/24730456}{Zenodo 24730456}.
+\end{thebibliography}
+\end{document}

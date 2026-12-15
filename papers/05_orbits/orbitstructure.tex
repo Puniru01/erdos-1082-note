@@ -1,0 +1,93 @@
+\section{An explicit classification}
+We use additive notation for angles in $\mathbb R/2\pi\mathbb Z$ and for their images in $\T/\tor$. The latter group is torsion-free. In particular every finitely generated subgroup can be linearly ordered compatibly with addition, by taking a free basis and using lexicographic order.
+
+\begin{theorem}\label{structure}
+Suppose $0<c<1$, $k\le(1-c)n$ and $M\ge10\sqrt{n/c}$ for $\Gamma=\tor$. Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item All points except possibly $O$ lie on one circle about $O$. Its angle set $A$ meets $q$ cosets of a subgroup $H$ of order $h$, and $A-A$ is a union of $2q-1$ whole cosets. Moreover
+\[
+ 2(qh-N)\le h-2cn+1+2\delta.
+\]
+\item The noncentral points are on two regular $h$-gons about $O$ of distinct radii, aligned or shifted by half a step relative to each other. Each carries at least $cn$ points, $h\le N-cn$ and $k\ge 3N/4-37$. If no three points are collinear, then $\delta=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $t=n/M\ge1$. We have $cn\ge100t^2$. First
+\begin{equation}\label{Bbound}
+ B<2t.
+\end{equation}
+Indeed if $l=\lceil 2t\rceil\le B$, then~\eqref{star} with $C=44$ gives
+\[
+ 2k+1\ge l(M-11(l-1))>2t(M-22t)=2n-44t^2.
+\]
+Here $M\ge100t/c$ gives positivity. This contradicts $2k+1\le2n-200t^2+1$.
+
+If $R\ge3$ use the cycle of lists in Theorem~\ref{half}. It gives
+\[
+ k\ge N-R/2-11\binom{2B}2\ge n-1-22B^2>n-1-88t^2,
+\]
+which is impossible. We next show that in the case $R=2$ each circle has a single group.
+
+Let the two populations be $a\ge b$, with $u,v$ groups respectively. Suppose at least one has more than one group. On a circle of population $a$ with $u\ge2$ take a pin in the smaller of the first and last groups in the order defined above. Write $s$ for its group size, so $s\le a/2$. Use all $a-1$ target directions relative to the pin and also their inverses for targets outside the pin's group. All these entries are distinct. Indeed all nonzero classes of the relative directions have one sign, and the newly added inverse classes have the opposite sign. This gives at least $a-1+a/2$ entries in at most $2u-1$ lists. For $u=1$ take just $a-1$ entries in one list. Use the same rules with $b,v$ on the other circle.
+
+Choose additional lists with the cross pair of radii as follows.
+\begin{itemize}[leftmargin=*]
+\item If $u,v\ge2$, take a pin on the second circle to the whole first circle. This adds $a$ entries in at most $u$ lists.
+\item If $u=1<v$, choose a pin on the second circle whose class differs from that on the first. Take all the ratios to the first circle as well as their inverses. The two classes are distinct, so we get $2a$ entries in two lists.
+\item If $v=1<u$, take either a pin on the second circle to the first or a pin in a different class on the first circle to the second, including inverses in this latter choice. Use whichever gives more entries. We obtain $\max(a,2b)\ge a/2+b$ entries in at most $u$ lists.
+\end{itemize}
+In all cases $S\ge2N-2$. There are at most $(2u-1)(2v-1)+\max(u,2)(2B-2)$ pairs of lists with distinct radius pairs. For $u\ge2$ this is at most $4u(B-u)+2uB\le9B^2/4$. For $u=1$ it is at most $6B-7\le9B^2/4$. Therefore
+\[
+ k\ge n-2-99B^2/4>n-2-99t^2\ge n-cn,
+\]
+since $2t>B\ge3$. This rules out the case.
+
+\paragraph{One circle.}
+We use Kneser's theorem~\cite{Kn}, in the form
+\[
+ |X-Y|\ge |X+H|+|Y+H|-|H|,\qquad H=\operatorname{Stab}(X-Y)
+\]
+for nonempty finite sets in an abelian group. The stabilizer is the group of translations preserving its argument. It is finite here. For the angle set $A$ take $X=Y=A$, $h=|H|$, $qh=|A+H|$. Then
+\[
+ (2q-1)h\le |A-A|\le 2k+1\le 2n-2cn+1<2N\le2qh .
+\]
+Divisibility by $h$ gives (i).
+
+\paragraph{Two circles.}
+We have $u=v=1$. If the two angular classes modulo $\tor$ differ, the ratios from one pin on the smaller circle to the $a$ points on the larger and their inverses are all distinct. Using also the two internal lists gives $S\ge N-2+2a\ge2N-2$ and $J\le5$. Hence $k\ge n-2-55$, contradicting $cn\ge100$.
+
+Thus all relative directions, even across circles, are roots of unity. Use the three full positive distance lists, two internal and one cross list, now counting distinct lengths. For any two lists each common length gives four solutions to~\eqref{hyp} by independent inversion, losing at most two solutions for each endpoint angle $0,\pi$. The two lists together have at most three such endpoints, since the internal lists exclude zero. Hence each overlap is at most $\lfloor(44+6)/4\rfloor=12$. For the two angle sets $A_1,A_2$ put $F=A_1-A_2$. We get
+\begin{equation}\label{complete}
+ |A_1-A_1|+|A_2-A_2|+|F\cup(-F)|\le2k+74\le 2N-cn .
+\end{equation}
+The last inequality uses $cn\ge100$. The additional $2$ on the first right hand side accounts for the zero angle in each internal list.
+
+Let $H=\operatorname{Stab}(F)$ have order $h$, and let $A_1,A_2$ meet $u',v'$ cosets. Kneser's theorem gives $|F|\ge (u'+v'-1)h$. With the lower bounds $a,b$ on the self-difference sizes this implies
+\[
+ (u'h-a)+(v'h-b)\le h-cn .
+\]
+If $u'\ge2$, any two distinct occupied cosets carry together more than $h$ points of $A_1$. Their differences fill a whole coset, while one of them has more than $h/2$ points and supplies the entire zero coset of differences. In the quotient by $H$, the image of $A_1$ has at least $u'+1$ differences. Otherwise all translates by negatives of its members coincide, giving a nonzero period of the image of $F$, which is impossible by the choice of $H$. Thus $|A_1-A_1|\ge(u'+1)h$. Adding $b$ and $(u'+v'-1)h$ already gives at least $2N$, contrary to~\eqref{complete}. Likewise $v'\ge2$ is impossible.
+
+Now $F$ is one coset of $H$, $h\le N-cn$ and $a\ge b\ge N-h\ge cn$. If $F$ and $-F$ were disjoint, their union would have size $2h\ge N$, impossible. Thus $F=-F$, giving the required two offsets. Since $a>h/2$, an even $h$ forces antipodes on the first circle. For odd $h$ the two polygons lie on the same $h$ unoriented lines through $O$ and $N>h$. In either case the presence of the centre would give three collinear points. Finally $A_1-A_1=H$. The three full lists give
+\[
+ k\ge\lfloor h/2\rfloor+\lfloor b/2\rfloor+\lceil h/2\rceil-36
+ \ge 3N/4-37 .
+\]
+\end{proof}
+
+\begin{corollary}\label{gap}
+Suppose $P$ has no collinear triple and $M\ge20\sqrt n$ for $\tor$. If $k<3n/4-37$, then $P$ is contained in a regular polygon of order at most $2k+1$ and its centre. At $k\le3n/4$, in every exception to this containment the noncentral points lie on two regular $h$-gons about $O$. If the two polygons lie on the same circle, at most one of their vertices is missing in total, and $O$ may also belong to $P$. If they lie on distinct circles, at most $48$ of their vertices are missing in total and $O\notin P$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{structure} with $c=1/4$, so $n\ge400$. In (i), $q\ge3$ gives $2k+1\ge (2-1/q)N\ge5N/3$, impossible. If $q=2$, then $3h\le 2k+1\le 3n/2+1$, so $2h-N\le\delta+2/3$ and $k\ge 3N/4-1/2$. If $q=1$ the containment follows. In (ii), $N=n$ and $k\ge(h+n)/2-36.5$, whence $h\le n/2+73<2n/3$ for $n>438$. In this case $b\ge n-h>h/2$ and all internal chord lengths occur, yielding $k\ge3h/2-36.5$ and $2h-n\le48$ by integrality. To see that $n>438$ here, use $20\sqrt n\le M=a\le h\le n/2+73$. For $400\le n\le438$ the right side is at most $292$ whereas $20\sqrt n\ge400$.
+\end{proof}
+
+The possible centre in the same-circle case is necessary. For example,
+take two full regular $h$-gons on the unit circle, differing by an
+irrational multiple of $\pi$, and add their centre. For odd $h$ there
+is no antipodal pair. The difference set has $3h$ elements, and the
+radius is absent from the chord list. Thus $n=2h+1$ and
+$k=(3h+1)/2\le3n/4$. For $h=1001$ we have $M=h\ge20\sqrt n$.
+Any proposed containing polygon would have to use the unit circle
+as its circumcircle by intersection, contrary to the irrational offset.

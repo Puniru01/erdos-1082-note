@@ -1,0 +1,88 @@
+\begin{lemma}\label{lem:pre-circle}
+Fix $0<\rho_0<1$. Let $D(P)\le\rho_0N$ and suppose some circle about $O$ contains at least $K N^{7/8}$ points, with $K=K(\rho_0)$ sufficiently large and $N$ sufficiently large. Then at most two positive radii about $O$ occur. Moreover, if $\rho_0=1/2$, at most one occurs.
+\end{lemma}
+
+\begin{proof}
+We adapt the argument in~\cite[Sections 2--3]{Yu}, using extra lists from the more populated circles. With the given centre as origin let~$m$ be the largest population at one positive radius, normalized to one. For every circle about this origin the set~$B$ of occupied angles modulo~$2\pi$ satisfies
+\begin{equation*}
+ |B-B|\le 2D(P)+1\le 2\rho_0N+1\,,
+\end{equation*}
+since a chord determines its angle difference up to sign.
+
+Put $\alpha=(1-\rho_0)/10>0$. Consider the positive squared distances from a pin of radius~$r>0$ to points of a circle of radius~$R>0$ containing at least~$\alpha m$ points. This list has parameters~$(u,v)=(r^2+R^2,2rR)$ and entries~$u-v\cos x$ for angular separations~$0\le x\le\pi$. Lists with distinct parameters have at most~$O_\alpha(N^{4/3}m^{-2/3})$ common entries. Indeed, the pairs of angles satisfy~$\cos y=a+b\cos x$ with~$b>0$ and~$(a,b)\ne(0,1)$. On the interior the second derivative of~$y$ as a function of~$x$ has sign given by
+\begin{equation*}
+ (1-a^2-b^2)\cos x-ab(1+\cos^2 x)\,.
+\end{equation*}
+This polynomial is nonzero. After removing boundedly many endpoints and inflections there are at most three arcs with strictly monotone derivative. For each common entry choose one witnessing pair of targets. Fix an arc and the two signs of the angular offsets from the pins. Translate the angle pairs independently by the negatives of the signed target angle sets, taking translation representatives in~$[0,2\pi)$. This yields~$L\ge \alpha^2m^2$ translates on a grid of~$V=O(N^2)$ possible points by the difference bound and the bounded range of the lifts. Distinct translates intersect at most once by monotonicity of the derivative. Joining consecutive grid points on each translate gives a simple graph with at most~$\binom L2$ crossings after local perturbation. If there are $E$ edges, sample vertices independently with probability $p$. Two arcs intersecting in the interiors of edges cannot also share an endpoint. Deleting a single edge per remaining crossing leaves a planar graph, so $p^2 E\le 3pV+p^4 L^2/2$. Taking $p=4V/E$ when $E\ge4V$ bounds the incidence count $E+O(L)$ by $O((VL)^{2/3}+V+L)$. Divide by~$L$, use~$m\ge\sqrt N$, and sum over the arcs and signs.
+
+Write $t$ for the number of occupied positive radii. Order them so that their populations are $m=m_1\ge m_2\ge\cdots\ge m_t$. Suppose $t\ge3$. If $t\ge\lceil 2N/m\rceil$, use one pin on each of the first $\lceil 2N/m\rceil$ circles with the first circle as target. The sum of list sizes is at least $N-1/2$, since each positive value has at most two targets and only one zero distance is omitted.
+
+Otherwise for $i=1,2,3$ use circle $i$ as target and one pin from each circle $j\ge i$, skipping target circles with $m_i<\alpha m$. All parameter pairs are distinct since they determine the unordered pair of radii. Twice the sum of list sizes is at least
+\begin{align*}
+ t m_1+(t-1)m_2+(t-2)m_3-2t\alpha m-3
+ &\ge 2(N-1)-4\alpha N-3 .
+\end{align*}
+Indeed $N-1\le m_1+m_2+(t-2)m_3$, $(t-2)m_1+(t-3)m_2\ge(t-2)m_3$ and $t<2N/m$. In both cases we used $O(N/m)$ lists, so the total cost of pairwise overlaps is $O_\alpha(N^{10/3}m^{-8/3})$. Choose $K$ large enough to make this at most $\alpha N$. Their union then has size greater than $\rho_0N$ for large $N$, a contradiction.
+
+Finally take $\rho_0=1/2$ and suppose $t=2$. Put $a=m_1$ and $b=m_2$. Use a pin on each circle directed to the first circle. When $b<N/4$ these lists alone have total size at least $a-1/2>3N/4-2$. When $b\ge N/4$ add an internal list on the second circle, for a total of at least $(2a+b-2)/2\ge3N/4-2$. All target populations used are at least $N/4$, so the total overlap is $O(N^{2/3})$ by the arc argument. This contradicts $D(P)\le N/2$.
+\end{proof}
+
+\begin{corollary}[Direct deduction of the half bound]\label{cor:elementary}
+Assuming only Theorem~\ref{thm:sparse} at $\rho_0=1/2$, the bound $D(P)\ge\lfloor N/2\rfloor$ and the equality cases of Corollary~\ref{cor:gap} hold for all sufficiently large $N$ with no collinear triple.
+\end{corollary}
+\begin{proof}
+It suffices to consider $D(P)\le N/2$. Fix $K$ as in Lemma~\ref{lem:pre-circle}. By Theorem~\ref{thm:sparse}, some circle has more than $KN^{7/8}$ points. The lemma puts all points on that circle and possibly its centre. Its occupied angles $A$ satisfy $|A-A|\le 2D(P)+1\le N+1<3|A|/2$. For $d=x-y$ in $A-A$, the sets $A-x,A-y$ meet in more than $|A|/2$ elements. Equivalently $|A\cap(A+d)|>|A|/2$. Thus $A,A+d,A+d'$ have a common point for any $d,d'\in A-A$, giving $d-d'\in A-A$. This finite subgroup is the full set of differences of a regular polygon. If its order is $h$, all $\lfloor h/2\rfloor$ chord lengths occur. Without the centre $h\ge N$. With the centre $h\ge N-1$ is odd by noncollinearity and the radius adds one length. These counts give the half bound. They force $h=N$ without the centre at odd equality, and either $h=N,N+1$ without the centre or $h=N-1$ with the centre at even equality.
+\end{proof}
+
+\subsection{Additional structure from a large circle}
+\begin{lemma}\label{lem:circle}
+Under the hypotheses of Theorem~\ref{thm:aim}, its conclusion holds if some circle contains at least $KN^{7/8}$ points, for sufficiently large $K=K(\rho_0)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:pre-circle} the number $t$ of positive radii is at most two. We use Kneser's addition theorem~\cite{Kneser}. For nonempty finite sets $X,Y$ and $H=\operatorname{Stab}(X-Y)$, the group of translations preserving $X-Y$, it gives
+\[
+ |X-Y|\ge |X+H|+|Y+H|-|H|.
+\]
+Here $H$ is finite since a translate of it is contained in $X-Y$. In the case $t=1$ apply this to the angles $A$ on the circle with $X=Y=A$. Write $h=|H|$ and $qh=|A+H|$. Then
+\[
+ (2q-1)h\le |A-A|\le 2\rho_0N+1<2|A|\le 2qh .
+\]
+As $|A-A|$ is a multiple of $h$, we obtain (i), including its deficit estimate since $|A|\ge N-1$.
+
+Let $t=2$. Denote the two angle sets by $A,B$, with sizes $a\ge b$ and $N-1\le a+b\le N$. Consider the \emph{full} positive squared distance lists from the three pairs of circles $AA,BB,AB$. We first prove that two such lists overlap in $O(N^{2/3})$ entries, without any lower bound on $b$. Put $U=A\cup B$. Since each entry determines a signed angle up to sign on the given pair, $|U-U|\le8D+2=O(N)$, while $|U|\ge(N-1)/2$.
+
+We recall why $|2U-2U|=O(N)$, where $2U=U+U$. Choose a nonempty $X\subset -U$ minimizing $C=|X+U|/|X|$, so $C=O(1)$. Add the translates $X+u$ for $u\in U$ in any order. If $X_u\subset X$ gives the already covered points of $X+u$, the corresponding step for $X+U+u$ adds at most $|X+U|-|X_u+U|\le C(|X|-|X_u|)$ new points. Summing gives $|X+2U|\le C^2|X|$. Fixing one representation $d=p_d-q_d$ for each $d\in 2U-2U$, the map $(d,x)\mapsto (p_d+x,q_d+x)$ is injective. This proves the claim.
+
+All the signed angle offsets of these three lists are in $U-U$. Repeat the arc argument above, now translating the two signed offsets independently by the negatives of elements of $U-U$. Equivalently one can reflect each axis to fix the sign on the arc. The grid has size $O(N^2)$ by the bound on $2U-2U$, and we have $\gg N^2$ translates. This gives the claimed overlap bound. Thus, writing $\pm E=E\cup(-E)$ and $c=1-\rho_0$,
+\begin{equation}\label{eq:fullcircle}
+ |A-A|+|B-B|+|\pm(A-B)|
+ \le 2D+2+O(N^{2/3})\le 2(a+b)-cN .
+\end{equation}
+
+Now let $H=\operatorname{Stab}(A-B)$ have order $h$, with $A,B$ meeting $u,v$ cosets respectively. In~\eqref{eq:fullcircle} the self-differences have sizes at least $a,b$. Kneser's theorem therefore gives
+\[
+ (uh-a)+(vh-b)\le h-cN.
+\]
+In particular $h\ge cN$ and $b\ge cN$. Suppose $u\ge 2$. Any two distinct occupied $A$-cosets carry together more than $h$ points of $A$, so their difference fills a whole $H$-coset. One coset also has more than $h/2$ points, filling $H$ by self-differences. In the quotient by $H$ the image $\bar A$ has at least $u+1$ differences. Indeed, equality $|\bar A-\bar A|=u$ would make every translate $\bar A-x$ for $x\in\bar A$ coincide, giving a nonzero period of $\bar A-\bar B$ in the quotient. Thus $|A-A|\ge (u+1)h$. With $|A-B|\ge (u+v-1)h$ and $|B-B|\ge b$, the left side of~\eqref{eq:fullcircle} is at least $2(a+b)$, impossible. The same argument applies if $v\ge2$.
+
+Consequently $u=v=1$, $a+b\ge h+cN$ and $A-B$ is a whole coset of $H$. Its negative must coincide with it, since otherwise $|\pm(A-B)|=2h\ge a+b$. The relative angular shift is $0$ or $\pi/h$ modulo $2\pi/h$. The centre is absent. Indeed $a>h/2$ forces antipodal vertices if $h$ is even. If $h$ is odd the two polygons use the same $h$ unoriented lines through the centre, with at least one line used twice. In either case the centre would complete a collinear triple. In particular $a+b=N$ and $h<N$.
+
+One can also describe the less populated circle more closely. Put $J=\operatorname{Stab}(B-B)\le H$, $j=|J|$ and $|B+J|=rj$. Since $A-A=H$, \eqref{eq:fullcircle} gives $2h+|B-B|\le 2(a+b)-cN$. Kneser's bound $(2r-1)j\le |B-B|$ and divisibility by $j$ give
+\[
+ |B-B|=(2r-1)j,\qquad 2\big((h-a)+(rj-b)\big)\le j-cN .
+\]
+
+For a constant error in (ii) we use the theorem of Beukers and Smyth~\cite[Section 4.1]{BS}. For any two of the three full lists with parameters $(u_i,v_i)$ and $(u_j,v_j)$ we have $u_i\ne u_j$. Each common entry gives solutions with both coordinates roots of unity to
+\[
+ u_i-u_j-\tfrac12 v_i(X+X^{-1})+\tfrac12 v_j(Y+Y^{-1})=0 .
+\]
+The Newton polygon has area two. There is no factor $X^pY^q-\omega$ for $(p,q)\ne(0,0)$ and $\omega$ a root of unity. On a parametrization $X=x_0z^q$, $Y=y_0z^{-p}$ of such a curve, if $pq\ne0$ the constant term is nonzero, and otherwise a nonconstant term survives. Thus there are at most $44$ torsion solutions. A common entry gives four of them by independent inversion, losing at most two for each angle at $0$ or $\pi$. There are at most three such endpoint occurrences combined, since each internal list excludes angle zero and only one list can be the cross list. Different entries give disjoint solutions. Hence the overlap is at most $\lfloor(44+6)/4\rfloor=12$.
+
+The $AA$ list has $\lfloor h/2\rfloor$ lengths, the $BB$ list has at least $\lfloor b/2\rfloor$, and $AB$ has at least $\lceil h/2\rceil$. We conclude
+\[
+ D\ge h+\lfloor b/2\rfloor-36\ge 3N/4-37
+\]
+since $h\ge a\ge N/2$. This proves (ii).
+\end{proof}
+
+This proves Theorem~\ref{thm:aim} subject to Theorem~\ref{thm:sparse}. For the remainder of the paper suppose, towards a contradiction to Theorem~\ref{thm:sparse}, that $K>0$ and $0<\rho_0<1$ are fixed, $N\to\infty$, $D(P)\le\rho_0 N$, no three sites are collinear, and every circle contains at most $KN^{7/8}$ sites.
